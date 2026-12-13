@@ -1,0 +1,420 @@
+:root {
+  --bg: #ffffff;
+  --surface: #fafafa;
+  --ink: #111111;
+  --muted: #666666;
+  --border: #e5e5e5;
+  --border-strong: #111111;
+  --link-hover: #0055cc;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg);
+  color: var(--ink);
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background-color: var(--bg);
+  color: var(--ink);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.font-mono-label {
+  font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+/* Understated editorial links */
+.editorial-link {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: #b5b5b5;
+  text-underline-offset: 3px;
+  transition: color 0.15s ease, text-decoration-color 0.15s ease;
+}
+
+.editorial-link:hover {
+  color: var(--link-hover);
+  text-decoration-color: var(--link-hover);
+}
+
+/* Surface & borders */
+.box {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+}
+
+.box-white {
+  background-color: var(--bg);
+  border: 1px solid var(--border);
+}
+
+.hairline {
+  border-color: var(--border);
+}
+
+/* Navigation */
+.nav-link {
+  color: var(--muted);
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+.nav-link:hover {
+  color: var(--ink);
+}
+
+.nav-link.active {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 5px;
+  text-decoration-thickness: 1.5px;
+}
+
+/* Buttons & pills */
+.btn-outline {
+  background: var(--bg);
+  color: var(--ink);
+  border: 1px solid var(--border);
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.btn-outline:hover {
+  border-color: var(--ink);
+  background: var(--surface);
+}
+
+.btn-solid {
+  background: var(--ink);
+  color: var(--bg);
+  border: 1px solid var(--ink);
+  transition: opacity 0.15s ease;
+}
+
+.btn-solid:hover {
+  opacity: 0.85;
+}
+
+.pill-btn {
+  background: var(--bg);
+  color: var(--muted);
+  border: 1px solid var(--border);
+  transition: all 0.15s ease;
+}
+
+.pill-btn:hover {
+  color: var(--ink);
+  border-color: #a3a3a3;
+}
+
+.pill-btn.active {
+  background: var(--ink);
+  color: var(--bg);
+  border-color: var(--ink);
+}
+
+/* Page transitions */
+.page-view {
+  display: none;
+}
+
+.page-view.active {
+  display: block;
+  animation: fadeSlide 0.18s ease-out;
+}
+
+@keyframes fadeSlide {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Clean range sliders */
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 2px;
+  background: #d4d4d4;
+  outline: none;
+  cursor: pointer;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: var(--ink);
+  border: 2px solid var(--bg);
+  box-shadow: 0 0 0 1px var(--ink);
+  cursor: pointer;
+}
+
+input[type="range"]::-moz-range-thumb {
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: var(--ink);
+  border: 2px solid var(--bg);
+  box-shadow: 0 0 0 1px var(--ink);
+  cursor: pointer;
+}
+
+/* Clean inputs */
+.field-input {
+  width: 100%;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  color: var(--ink);
+  padding: 0.55rem 0.75rem;
+  font-size: 0.875rem;
+  outline: none;
+  transition: border-color 0.15s ease;
+}
+
+.field-input:focus {
+  border-color: var(--ink);
+}
+
+/* Print container & @media print */
+#print-container {
+  display: none;
+}
+
+/* Monochrome Ticker Tape */
+.ticker-wrap {
+  width: 100%;
+  overflow: hidden;
+  background-color: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+
+.ticker-track {
+  display: flex;
+  width: max-content;
+  animation: tickerScroll 42s linear infinite;
+}
+
+.ticker-wrap:hover .ticker-track {
+  animation-play-state: paused;
+}
+
+@keyframes tickerScroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ticker-track {
+    animation: none;
+  }
+}
+
+/* Portfolio 1.0x Multiple Bar Chart */
+.mult-bar-track {
+  position: relative;
+  width: 100%;
+  height: 14px;
+  background: #f3f3f3;
+  border: 1px solid var(--border);
+}
+
+.mult-bar-fill {
+  height: 100%;
+  background: #111111;
+}
+
+.mult-bar-1x {
+  position: absolute;
+  top: -2px;
+  bottom: -2px;
+  width: 1.5px;
+  background: #666666;
+  z-index: 2;
+}
+
+/* Interactive Q&A Beliefs */
+.qa-card {
+  background-color: var(--bg);
+  border: 1px solid var(--border);
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.qa-card[data-open="true"] {
+  background-color: var(--surface);
+  border-color: var(--ink);
+}
+
+.qa-answer {
+  display: none;
+}
+
+.qa-card[data-open="true"] .qa-answer {
+  display: block;
+  animation: fadeSlide 0.16s ease-out;
+}
+
+/* Interactive CV Cards */
+.cv-block {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+.cv-block:hover {
+  border-color: #a3a3a3;
+}
+
+/* Market Visuals: Value Chain Nodes & Market Map Quadrants */
+.chain-node {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  color: var(--ink);
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.chain-node:hover {
+  border-color: var(--ink);
+  background: var(--surface);
+}
+
+.chain-node.active {
+  background: var(--ink);
+  color: var(--bg);
+  border-color: var(--ink);
+}
+
+.chain-node.active .chain-muted {
+  color: #d4d4d4;
+}
+
+.quadrant-card {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.quadrant-card:hover {
+  border-color: var(--ink);
+}
+
+.quadrant-card.active {
+  background: var(--surface);
+  border-color: var(--ink);
+}
+
+/* Private Workspace & Note '+' Icon Button */
+.note-plus-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'IBM Plex Mono', ui-monospace, monospace;
+  font-size: 13px;
+  line-height: 1;
+  transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+}
+
+.note-plus-btn:hover {
+  background: var(--ink);
+  color: var(--bg);
+  border-color: var(--ink);
+}
+
+.private-badge {
+  font-family: 'IBM Plex Mono', ui-monospace, monospace;
+  font-size: 10px;
+  text-transform: uppercase;
+  padding: 1px 5px;
+  border: 1px solid var(--ink);
+  background: var(--ink);
+  color: var(--bg);
+}
+
+/* Floating Back to Top Button */
+#back-to-top {
+  position: fixed;
+  right: 1.25rem;
+  bottom: 1.25rem;
+  z-index: 45;
+  background: var(--ink);
+  color: var(--bg);
+  border: 1px solid var(--ink);
+  padding: 0.45rem 0.75rem;
+  font-family: 'IBM Plex Mono', ui-monospace, monospace;
+  font-size: 0.75rem;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(8px);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+#back-to-top.visible {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+#back-to-top:hover {
+  opacity: 0.85;
+}
+
+@media print {
+  #back-to-top {
+    display: none !important;
+  }
+  @page {
+    margin: 16mm 14mm;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #111111 !important;
+  }
+
+  body > *:not(#print-container) {
+    display: none !important;
+  }
+
+  #print-container {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    background: #ffffff !important;
+    color: #111111 !important;
+    font-size: 10.5pt !important;
+    line-height: 1.5 !important;
+  }
+
+  #print-container * {
+    color: #111111 !important;
+    border-color: #d4d4d4 !important;
+    box-shadow: none !important;
+  }
+
+  #print-container .print-muted {
+    color: #555555 !important;
+  }
+
+  #print-container a {
+    text-decoration: none !important;
+  }
+}

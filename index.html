@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ruben Legrandjacques — Biomedical Engineering &amp; Digital Health</title>
+  <meta name="description" content="Ruben Legrandjacques — Biomedical Engineering and Digital Health at ISEP, Université Paris Cité and Arts et Métiers." />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body class="bg-white text-[#111111] min-h-screen flex flex-col">
+
+  <!-- Sticky Top Navbar -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b hairline">
+    <div class="max-w-3xl mx-auto px-5 h-14 flex items-center justify-between">
+      <a href="#home" class="font-mono-label text-xs tracking-wider uppercase text-[#111111] font-medium whitespace-nowrap">
+        RUBEN LEGRANDJACQUES
+      </a>
+
+      <nav class="hidden md:flex items-center gap-4 text-[13px]">
+        <a href="#home" data-nav="home" class="nav-link">Home</a>
+        <a href="#market" data-nav="market" class="nav-link">Market</a>
+        <a href="#beliefs" data-nav="beliefs" class="nav-link">Beliefs</a>
+        <a href="#memos" data-nav="memos" class="nav-link">Memos</a>
+        <a href="#sourcing" data-nav="sourcing" class="nav-link">Sourcing</a>
+        <a href="#notes" data-nav="notes" class="nav-link">Notes</a>
+        <a href="#cv" data-nav="cv" class="nav-link">CV</a>
+        <a href="#coffee" data-nav="coffee" class="nav-link">Get in Touch</a>
+      </nav>
+
+      <button type="button" onclick="toggleMobileMenu()" aria-label="Toggle Menu"
+        class="md:hidden btn-outline px-2.5 py-1 text-xs font-mono-label">
+        Menu
+      </button>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="hidden md:hidden border-t hairline bg-[#fafafa] px-5 py-3">
+      <div class="flex flex-col gap-2.5 text-sm">
+        <a href="#home" data-nav="home" class="nav-link">Home</a>
+        <a href="#market" data-nav="market" class="nav-link">Market</a>
+        <a href="#beliefs" data-nav="beliefs" class="nav-link">Beliefs</a>
+        <a href="#memos" data-nav="memos" class="nav-link">Memos</a>
+        <a href="#sourcing" data-nav="sourcing" class="nav-link">Sourcing</a>
+        <a href="#notes" data-nav="notes" class="nav-link">Notes &amp; Workspace</a>
+        <a href="#cv" data-nav="cv" class="nav-link">CV</a>
+        <a href="#coffee" data-nav="coffee" class="nav-link">Get in Touch &amp; Coffee</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Single-Column Container -->
+  <main class="flex-1 w-full max-w-3xl mx-auto px-5 py-10 sm:py-14">
+
+    <!-- Subtle ?fund= Personalization Note -->
+    <p id="fund-note" class="hidden text-xs font-mono-label text-[#666666] mb-6 pb-3 border-b hairline"></p>
+
+    <!-- ==================== VIEW: HOME ==================== -->
+    <section id="view-home" class="page-view active">
+      <div class="mb-8">
+        <h1 class="text-2xl sm:text-3xl font-semibold tracking-tight text-[#111111]">RUBEN LEGRANDJACQUES</h1>
+        <p class="font-mono-label text-xs text-[#666666] mt-1">Last updated December 12, 2026</p>
+        <p class="font-mono-label text-xs uppercase tracking-widest text-[#666666] mt-4">OFFICIAL WEBSITE</p>
+      </div>
+
+      <div class="space-y-4 text-[15px] leading-relaxed text-[#222222] mb-8">
+        <p>
+          Hello, I'm Ruben. I'm completing a degree in Biomedical Engineering and Digital Health at ISEP, in collaboration with Université Paris Cité and Arts et Métiers in Paris.
+        </p>
+        <p>
+          I'm naturally drawn to technology, innovation, and being at the forefront of what's next. I believe in continuous learning, pushing beyond my comfort zone, and taking on difficult challenges simply because they offer an opportunity to grow. I often associate this mindset with Japanese philosophy: discipline, curiosity, self-improvement, and the belief that there is always room to get better.
+        </p>
+        <p>
+          I'm fascinated by different cultures, ways of thinking, and philosophies. I enjoy constantly learning something new and exploring different perspectives. I'm currently learning Japanese, with Arabic next on my list.
+        </p>
+        <p>
+          What draws me to investing is the opportunity to see the bigger picture: how technology, medicine, business models, and market trends intersect.
+        </p>
+        <p>
+          I spent 12 years growing up across the US, Japan, and South Korea before continuing my studies in Prague and Paris. Along the way, I've explored electronics, AI, medicine, and business, developing a natural curiosity for how different ecosystems operate and evolve.
+        </p>
+        <p>
+          Beyond academics, I'm eager to discover new perspectives, meet people with different ways of thinking, and immerse myself in dynamic, ambitious environments, particularly across the US and Asia, as well as emerging ecosystems such as India.
+        </p>
+        <p>
+          What interests me most is translational science: helping promising technologies move beyond the lab and become meaningful solutions for doctors and patients.
+        </p>
+        <p>
+          Outside of work and startups, I play competitive tournament chess, love music, enjoy comedy podcasts, previously competed in climbing, and lead my school's MMA and Brazilian Jiu-Jitsu club.
+        </p>
+      </div>
+
+      <div class="mb-10">
+        <p class="text-sm font-medium text-[#111111] mb-2">Get in touch:</p>
+        <ul class="list-disc pl-5 space-y-1.5 text-sm text-[#222222]">
+          <li><a href="#coffee" class="editorial-link">Get in Touch &amp; Coffee</a> — Personal details, contact info, and a coffee/call invitation</li>
+          <li><button type="button" onclick="copyEmail()" class="editorial-link text-left">Contact (Copy Email)</button></li>
+          <li><a href="https://www.linkedin.com/in/legrandjacques-ruben/" target="_blank" rel="noopener" class="editorial-link">LinkedIn</a></li>
+          <li><a href="#cv" class="editorial-link">CV &amp; Background</a></li>
+          <li><a href="#beliefs" class="editorial-link">Core Beliefs</a></li>
+        </ul>
+      </div>
+
+      <hr class="hairline my-8" />
+
+      <div>
+        <h2 class="font-mono-label text-xs uppercase tracking-widest text-[#666666] mb-5">MY WORK</h2>
+
+        <div class="space-y-5 text-sm text-[#222222]">
+          <div>
+            <h3 class="font-semibold text-[#111111] mb-1.5">Personal Journal &amp; Workspace</h3>
+            <ul class="list-disc pl-5 space-y-1.5">
+              <li><a href="#notes" class="editorial-link">Notes &amp; Thoughts</a> — Reflections, Learning, Languages, and a private interactive workspace</li>
+              <li><a href="#beliefs" class="editorial-link">Core Beliefs</a> — Written perspectives on translational science, founders, and venture capital</li>
+            </ul>
+          </div>
+
+          <div>
+            <h3 class="font-semibold text-[#111111] mb-1.5">Market &amp; Research Workspace</h3>
+            <ul class="list-disc pl-5 space-y-1.5">
+              <li><a href="#market" class="editorial-link">Visual Healthcare &amp; VC Market Intelligence</a> — Ecosystem diagrams, market maps, live charts, and public API feeds</li>
+              <li><a href="#memos" class="editorial-link">Investment Memos</a> — Structured IC memo templates ready for personal research</li>
+              <li><a href="#sourcing" class="editorial-link">Sourcing &amp; Ecosystem Map</a> — Clean workspace for personal deal tracking</li>
+              <li><a href="tools.html" class="editorial-link">Finance &amp; VC Tools</a> — Standalone calculator suite (valuation, dilution, cap table, ROI/IRR/MOIC, fund metrics, unit economics)</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW: MARKET INTELLIGENCE ==================== -->
+    <section id="view-market" class="page-view">
+      <div class="mb-8">
+        <p class="font-mono-label text-xs uppercase tracking-widest text-[#666666] mb-1">MARKET INTELLIGENCE</p>
+        <h1 class="text-2xl font-semibold text-[#111111]">VC, Startup &amp; Healthcare Ecosystem</h1>
+        <p class="text-sm text-[#444444] mt-2 leading-relaxed">
+          Visual frameworks, ecosystem maps, and real-time charts powered by public registries to make healthcare market dynamics easy to grasp at a glance.
+        </p>
+      </div>
+
+      <!-- 0. Live Telemetry KPI Strip & Real-Time Data Visualizations -->
+      <div class="mb-10">
+        <div class="flex flex-wrap items-baseline justify-between gap-2 mb-3">
+          <h2 class="text-lg font-semibold text-[#111111]">Live Ecosystem Pulse &amp; Data Visualizations</h2>
+          <span id="market-pulse-topic" class="font-mono-label text-xs text-[#666666]">Topic: digital health</span>
+        </div>
+
+        <div id="market-kpi-strip" class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-4"></div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+          <div class="box p-4">
+            <div class="flex items-baseline justify-between gap-2 mb-2 pb-2 border-b hairline">
+              <h3 class="font-mono-label text-xs uppercase text-[#111111]">Research Velocity (OpenAlex / Yr)</h3>
+              <span class="font-mono-label text-[10px] text-[#666666]">Live API</span>
+            </div>
+            <div id="chart-openalex-trend" class="min-h-[155px] flex items-center justify-center text-xs text-[#666666]">Loading chart...</div>
+          </div>
+
+          <div class="box p-4">
+            <div class="flex items-baseline justify-between gap-2 mb-2 pb-2 border-b hairline">
+              <h3 class="font-mono-label text-xs uppercase text-[#111111]">France Clinical Trial Phases</h3>
+              <span class="font-mono-label text-[10px] text-[#666666]">ClinicalTrials.gov</span>
+            </div>
+            <div id="chart-ct-phases" class="min-h-[155px] flex items-center justify-center text-xs text-[#666666]">Loading chart...</div>
+          </div>
+        </div>
+
+        <div class="box p-4">
+          <div class="flex flex-wrap items-baseline justify-between gap-2 mb-2 pb-2 border-b hairline">
+            <h3 class="font-mono-label text-xs uppercase text-[#111111]">Regulatory Clearance Pulse (openFDA 510(k) by Year)</h3>
+            <span class="font-mono-label text-[10px] text-[#666666]">openFDA Device API</span>
+          </div>
+          <div id="chart-fda-trend" class="min-h-[130px] flex items-center justify-center text-xs text-[#666666]">Loading chart...</div>
+        </div>
+      </div>
+
+      <!-- 0B. Visual Storytelling: Translational Value Chain & Valley of Death -->
+      <div class="mb-10">
+        <div class="flex flex-wrap items-baseline justify-between gap-2 mb-3">
+          <h2 class="text-lg font-semibold text-[#111111]">Ecosystem Diagram: From Lab Bench to Hospital Workflow</h2>
+          <span class="font-mono-label text-xs text-[#666666]">Click any stage</span>
+        </div>
+
+        <div id="market-value-chain" class="grid grid-cols-1 sm:grid-cols-5 gap-2 mb-3"></div>
+        <div id="market-stage-detail" class="box p-4 mb-4"></div>
+
+        <div class="box-white p-4">
+          <div class="flex flex-wrap items-baseline justify-between gap-2 mb-2 pb-2 border-b hairline">
+            <h3 class="font-mono-label text-xs uppercase text-[#111111]">Translational "Valley of Death" — Risk &amp; Capital Dynamics</h3>
+            <span class="font-mono-label text-[10px] text-[#666666]">Conceptual VC Framework</span>
+          </div>
+          <div id="chart-valley-of-death"></div>
+        </div>
+      </div>
+
+      <!-- 0C. Healthcare Sector Market Map -->
+      <div class="mb-10">
+        <div class="flex flex-wrap items-baseline justify-between gap-2 mb-3">
+          <h2 class="text-lg font-semibold text-[#111111]">HealthTech &amp; Biotech Sector Market Map</h2>
+          <span class="font-mono-label text-xs text-[#666666]">Buyer · Sales Cycle · Regulation · Capital</span>
+        </div>
+        <div id="market-sector-map" class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4"></div>
+
+        <div class="box-white p-4">
+          <div class="flex flex-wrap items-baseline justify-between gap-2 mb-3 pb-2 border-b hairline">
+            <h3 class="font-mono-label text-xs uppercase text-[#111111]">Reimbursement &amp; Market Access Pathways (EU vs. US)</h3>
+            <span class="font-mono-label text-[10px] text-[#666666]">Commercial Gateways</span>
+          </div>
+          <div id="market-reimbursement-matrix" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+        </div>
+      </div>
+
+      <!-- 1. Verified Primary Sources -->
+      <div class="mb-10">
+        <div class="flex flex-wrap items-baseline justify-between gap-2 mb-3">
+          <h2 class="text-lg font-semibold text-[#111111]">Trusted Primary Sources</h2>
+          <span class="font-mono-label text-xs text-[#666666]">Clickable references</span>
+        </div>
+        <div id="market-sources" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+      </div>
+
+      <!-- 2. Tracked Startup Funding Rounds (Ready for personal additions) -->
+      <div class="mb-10">
+        <div class="flex flex-wrap items-baseline justify-between gap-2 mb-3">
+          <h2 class="text-lg font-semibold text-[#111111]">Tracked Startup Funding Rounds</h2>
+          <span class="font-mono-label text-xs text-[#666666]">Name · Sector · Investors · Date · Source</span>
+        </div>
+
+        <div class="mb-3">
+          <input id="funding-search" type="text" oninput="renderFundingRounds()" placeholder="Filter logged rounds..." class="field-input sm:max-w-xs" />
+        </div>
+
+        <div class="overflow-x-auto border hairline">
+          <table class="w-full text-left text-xs border-collapse">
+            <thead class="bg-[#fafafa] border-b hairline font-mono-label text-[11px] text-[#666666]">
+              <tr>
+                <th class="p-2.5">Startup</th>
+                <th class="p-2.5">Sector</th>
+                <th class="p-2.5">Amount</th>
+                <th class="p-2.5">Investors</th>
+                <th class="p-2.5">Date</th>
+                <th class="p-2.5">Source</th>
+              </tr>
+            </thead>
+            <tbody id="funding-rounds-body" class="divide-y divide-[#e5e5e5]"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <hr class="hairline my-8" />
+
+      <!-- 3. Live Multi-Source Public Feeds -->
+      <div>
+        <div class="flex flex-wrap items-baseline justify-between gap-2 mb-2">
+          <h2 class="text-lg font-semibold text-[#111111]">Live Ecosystem Feeds</h2>
+          <span class="font-mono-label text-xs text-[#666666]">ClinicalTrials.gov · Europe PMC · openFDA · OpenAlex · HN</span>
+        </div>
+        <p class="text-xs text-[#666666] mb-4">
+          Queries trusted public APIs directly from your browser with publication dates and clickable source links.
+        </p>
+
+        <form onsubmit="event.preventDefault(); runLiveHealthcareApis();" class="flex flex-col sm:flex-row gap-2 mb-3">
+          <input id="api-query" type="text" value="digital health" placeholder="Search condition, molecule, device, or startup trend..." class="field-input flex-1" />
+          <button type="submit" class="btn-solid px-4 py-2 text-xs font-mono-label whitespace-nowrap">Refresh Live Data</button>
+        </form>
+
+        <div class="flex flex-wrap items-center gap-2 mb-4">
+          <span class="font-mono-label text-[11px] text-[#666666]">Topics:</span>
+          <button type="button" onclick="runPresetApiSearch('digital health')" class="btn-outline px-2.5 py-1 text-xs font-mono-label">digital health</button>
+          <button type="button" onclick="runPresetApiSearch('biotech')" class="btn-outline px-2.5 py-1 text-xs font-mono-label">biotech</button>
+          <button type="button" onclick="runPresetApiSearch('GLP-1 obesity')" class="btn-outline px-2.5 py-1 text-xs font-mono-label">GLP-1 obesity</button>
+          <button type="button" onclick="runPresetApiSearch('AI radiology')" class="btn-outline px-2.5 py-1 text-xs font-mono-label">AI radiology</button>
+        </div>
+
+        <p id="api-status" class="font-mono-label text-[11px] text-[#666666] mb-3"></p>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="box p-4">
+            <h3 class="font-mono-label text-xs uppercase text-[#111111] mb-3 pb-2 border-b hairline">ClinicalTrials.gov v2 (France · Recruiting)</h3>
+            <div id="ct-results" class="space-y-3"></div>
+          </div>
+          <div class="box p-4">
+            <h3 class="font-mono-label text-xs uppercase text-[#111111] mb-3 pb-2 border-b hairline">Europe PMC (Peer-Reviewed &amp; Preprints)</h3>
+            <div id="epmc-results" class="space-y-3"></div>
+          </div>
+          <div class="box p-4">
+            <h3 class="font-mono-label text-xs uppercase text-[#111111] mb-3 pb-2 border-b hairline">openFDA 510(k) Medical Device Clearances</h3>
+            <div id="fda-results" class="space-y-3"></div>
+          </div>
+          <div class="box p-4">
+            <h3 class="font-mono-label text-xs uppercase text-[#111111] mb-3 pb-2 border-b hairline">Startup &amp; Tech Ecosystem Wire (HN Algolia)</h3>
+            <div id="hn-results" class="space-y-3"></div>
+          </div>
+          <div class="box p-4 md:col-span-2">
+            <h3 class="font-mono-label text-xs uppercase text-[#111111] mb-3 pb-2 border-b hairline">OpenAlex Research Works (Latest Publications)</h3>
+            <div id="oa-results" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW: BELIEFS (WRITTEN PERSPECTIVE) ==================== -->
+    <section id="view-beliefs" class="page-view">
+      <div class="mb-8 pb-5 border-b hairline">
+        <p class="font-mono-label text-xs uppercase tracking-widest text-[#666666] mb-1">PERSPECTIVE &amp; CONVICTIONS</p>
+        <h1 class="text-2xl font-semibold text-[#111111]">Core Beliefs</h1>
+        <p id="beliefs-intro" class="text-sm text-[#444444] mt-2 leading-relaxed max-w-2xl"></p>
+      </div>
+
+      <div id="beliefs-toc" class="flex flex-wrap gap-2 mb-8"></div>
+      <div id="beliefs-content" class="space-y-8"></div>
+    </section>
+
+    <!-- ==================== VIEW: MEMOS ==================== -->
+    <section id="view-memos" class="page-view">
+      <div class="flex flex-wrap items-baseline justify-between gap-3 mb-5">
+        <div>
+          <p class="font-mono-label text-xs uppercase tracking-widest text-[#666666] mb-1">INVESTMENT MEMOS</p>
+          <h1 class="text-2xl font-semibold text-[#111111]">IC Memo Workspace</h1>
+        </div>
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="copyMemoLink()" class="btn-outline px-3 py-1.5 text-xs font-mono-label">Copy Direct Link</button>
+          <button type="button" onclick="printActiveMemo()" class="btn-solid px-3 py-1.5 text-xs font-mono-label">Print / Save PDF</button>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap gap-2 mb-6">
+        <button type="button" data-memo-tab="memo-1" onclick="switchMemo('memo-1')" class="pill-btn active px-3.5 py-1.5 text-xs font-mono-label">Memo 01 · [Template]</button>
+        <button type="button" data-memo-tab="memo-2" onclick="switchMemo('memo-2')" class="pill-btn px-3.5 py-1.5 text-xs font-mono-label">Memo 02 · [Template]</button>
+        <button type="button" data-memo-tab="memo-3" onclick="switchMemo('memo-3')" class="pill-btn px-3.5 py-1.5 text-xs font-mono-label">Memo 03 · [Template]</button>
+      </div>
+
+      <div id="memo-content"></div>
+    </section>
+
+    <!-- ==================== VIEW: SOURCING & MAP ==================== -->
+    <section id="view-sourcing" class="page-view">
+      <div class="mb-8">
+        <p class="font-mono-label text-xs uppercase tracking-widest text-[#666666] mb-1">DEAL FLOW</p>
+        <h1 class="text-2xl font-semibold text-[#111111]">Sourcing &amp; Ecosystem Map</h1>
+      </div>
+
+      <div class="mb-10">
+        <h2 class="text-lg font-semibold text-[#111111] mb-3">Sourcing Watchlist</h2>
+        <div id="sourcing-list" class="space-y-4"></div>
+      </div>
+
+      <hr class="hairline my-8" />
+
+      <div>
+        <div class="flex flex-wrap items-baseline justify-between gap-2 mb-3">
+          <h2 class="text-lg font-semibold text-[#111111]">Ecosystem Map</h2>
+          <span class="font-mono-label text-xs text-[#666666]">Ready for tracked companies</span>
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-3 mb-4">
+          <input id="map-search" type="text" oninput="renderMarketMap()" placeholder="Filter startups..." class="field-input sm:max-w-xs" />
+          <div class="flex flex-wrap gap-1.5">
+            <button type="button" data-map-cat="All" onclick="setMapCategory('All')" class="pill-btn active px-2.5 py-1 text-xs font-mono-label">All</button>
+            <button type="button" data-map-cat="Ops AI" onclick="setMapCategory('Ops AI')" class="pill-btn px-2.5 py-1 text-xs font-mono-label">Ops AI</button>
+            <button type="button" data-map-cat="Diagnostics & TechBio" onclick="setMapCategory('Diagnostics & TechBio')" class="pill-btn px-2.5 py-1 text-xs font-mono-label">Diagnostics &amp; TechBio</button>
+            <button type="button" data-map-cat="Prevention" onclick="setMapCategory('Prevention')" class="pill-btn px-2.5 py-1 text-xs font-mono-label">Prevention</button>
+          </div>
+        </div>
+
+        <div id="market-map-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW: NOTES & THOUGHTS ==================== -->
+    <section id="view-notes" class="page-view">
+      <div class="flex flex-wrap items-end justify-between gap-3 mb-5">
+        <div>
+          <p class="font-mono-label text-xs uppercase tracking-widest text-[#666666] mb-1">PERSONAL JOURNAL &amp; WORKSPACE</p>
+          <h1 class="text-2xl font-semibold text-[#111111]">Notes &amp; Thoughts</h1>
+          <p class="text-sm text-[#444444] mt-1.5">
+            Public essays alongside a private local workspace for Learning, Languages, and capturing thoughts.
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" onclick="openNoteEditor(null)" class="btn-solid px-3 py-1.5 text-xs font-mono-label inline-flex items-center gap-1.5" title="Create a new private note">
+            <span>+</span> New Private Note
+          </button>
+          <button id="notes-privacy-btn" type="button" onclick="togglePrivateNotesVisibility()" class="btn-outline px-3 py-1.5 text-xs font-mono-label" title="Toggle visibility of private browser-only notes">
+            Private: Visible
+          </button>
+          <button type="button" onclick="exportPrivateNotes()" class="btn-outline px-2.5 py-1.5 text-xs font-mono-label" title="Export private notes as JSON">
+            Export
+          </button>
+        </div>
+      </div>
+
+      <div class="box p-3 mb-5 flex flex-wrap items-center justify-between gap-3">
+        <span id="notes-workspace-status" class="font-mono-label text-[11px] text-[#666666]">
+          Private notes stay strictly in your browser (localStorage) and are invisible to other visitors.
+        </span>
+        <div class="flex items-center gap-2">
+          <button id="notes-pin-btn" type="button" onclick="managePrivatePin()" class="btn-outline px-2.5 py-1 text-[11px] font-mono-label">
+            Set Lock PIN
+          </button>
+        </div>
+      </div>
+
+      <div class="flex flex-col sm:flex-row gap-3 mb-4">
+        <input id="notes-search" type="text" oninput="renderNotes()" placeholder="Search notes, topics, or keywords..." class="field-input sm:max-w-xs" />
+        <div class="flex flex-wrap gap-1.5 items-center">
+          <button type="button" data-note-cat="All" onclick="setNoteCategory('All')" class="pill-btn active px-2.5 py-1 text-xs font-mono-label">All</button>
+          <button type="button" data-note-cat="Private" onclick="setNoteCategory('Private')" class="pill-btn px-2.5 py-1 text-xs font-mono-label">Private Only</button>
+          <button type="button" data-note-cat="Learning" onclick="setNoteCategory('Learning')" class="pill-btn px-2.5 py-1 text-xs font-mono-label">Learning</button>
+          <button type="button" data-note-cat="Languages" onclick="setNoteCategory('Languages')" class="pill-btn px-2.5 py-1 text-xs font-mono-label">Languages</button>
+          <button type="button" data-note-cat="Conversations" onclick="setNoteCategory('Conversations')" class="pill-btn px-2.5 py-1 text-xs font-mono-label">Conversations</button>
+          <button type="button" data-note-cat="Ecosystem" onclick="setNoteCategory('Ecosystem')" class="pill-btn px-2.5 py-1 text-xs font-mono-label">Ecosystem</button>
+          <button type="button" data-note-cat="Entrepreneurship" onclick="setNoteCategory('Entrepreneurship')" class="pill-btn px-2.5 py-1 text-xs font-mono-label">Entrepreneurship</button>
+          <button type="button" data-note-cat="Reflection" onclick="setNoteCategory('Reflection')" class="pill-btn px-2.5 py-1 text-xs font-mono-label">Reflection</button>
+          <button type="button" data-note-cat="AI & Education" onclick="setNoteCategory('AI & Education')" class="pill-btn px-2.5 py-1 text-xs font-mono-label">AI &amp; Education</button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-5 items-start">
+        <div id="notes-list" class="md:col-span-5 space-y-2.5"></div>
+        <article id="note-reader" class="md:col-span-7 box p-6"></article>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW: CV ==================== -->
+    <section id="view-cv" class="page-view">
+      <div class="flex flex-wrap items-end justify-between gap-3 mb-5">
+        <div>
+          <p class="font-mono-label text-xs uppercase tracking-widest text-[#666666] mb-1">CURRICULUM VITAE</p>
+          <h1 class="text-2xl font-semibold text-[#111111]">Experience, Projects &amp; Background</h1>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <a href="https://www.linkedin.com/in/legrandjacques-ruben/" target="_blank" rel="noopener"
+            class="btn-solid px-4 py-1.5 text-xs font-mono-label inline-flex items-center gap-1.5">
+            LinkedIn Profile ↗
+          </a>
+          <button type="button" onclick="printCV()" class="btn-outline px-3.5 py-1.5 text-xs font-mono-label">Print / Save PDF</button>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap gap-1.5 mb-5">
+        <button type="button" data-cv-filter="All" onclick="setCvSection('All')" class="pill-btn active px-2.5 py-1 text-xs font-mono-label">All Sections</button>
+        <button type="button" data-cv-filter="Professional" onclick="setCvSection('Professional')" class="pill-btn px-2.5 py-1 text-xs font-mono-label">Professional</button>
+        <button type="button" data-cv-filter="Entrepreneurship" onclick="setCvSection('Entrepreneurship')" class="pill-btn px-2.5 py-1 text-xs font-mono-label">Entrepreneurship</button>
+        <button type="button" data-cv-filter="Projects" onclick="setCvSection('Projects')" class="pill-btn px-2.5 py-1 text-xs font-mono-label">Key Projects</button>
+        <button type="button" data-cv-filter="Education" onclick="setCvSection('Education')" class="pill-btn px-2.5 py-1 text-xs font-mono-label">Education</button>
+        <button type="button" data-cv-filter="Skills" onclick="setCvSection('Skills')" class="pill-btn px-2.5 py-1 text-xs font-mono-label">Skills &amp; Achievements</button>
+      </div>
+
+      <div id="cv-printable" class="box p-6 sm:p-8"></div>
+    </section>
+
+    <!-- ==================== VIEW: GET IN TOUCH / COFFEE ==================== -->
+    <section id="view-coffee" class="page-view">
+      <div class="mb-6">
+        <p class="font-mono-label text-xs uppercase tracking-widest text-[#666666] mb-1">GET IN TOUCH</p>
+        <h1 class="text-2xl font-semibold text-[#111111]">Get in Touch &amp; Coffee</h1>
+        <p class="text-sm text-[#444444] mt-2 leading-relaxed">
+          Always glad to meet founders, investors, researchers, and operators in healthcare and technology—whether over a coffee in Paris or a quick call.
+        </p>
+      </div>
+
+      <!-- My Information + Contact + LinkedIn + CV -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+        <div class="box p-5">
+          <div class="font-mono-label text-[11px] uppercase text-[#666666] mb-1.5">My Information</div>
+          <h2 class="text-base font-semibold text-[#111111] mb-2">Ruben Legrandjacques</h2>
+          <p class="text-xs text-[#333333] leading-relaxed">
+            Biomedical Engineering &amp; Digital Health student at ISEP × Université Paris Cité × Arts et Métiers. Previously Business Development at Vigie AI (Station F) and Executive Board at Junior ISEP (€245k turnover). Raised across the US, Japan, and South Korea; now based in Paris.
+          </p>
+        </div>
+
+        <div class="box p-5 flex flex-col justify-between gap-4">
+          <div>
+            <div class="font-mono-label text-[11px] uppercase text-[#666666] mb-1.5">Contact &amp; Direct Links</div>
+            <div class="space-y-2 text-xs text-[#222222]">
+              <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b hairline">
+                <span class="text-[#666666]">Email</span>
+                <div class="flex items-center gap-2">
+                  <span id="contact-email-display" class="font-mono-label text-[#111111]"></span>
+                  <button type="button" onclick="copyEmail()" class="btn-outline px-2 py-0.5 text-[11px] font-mono-label">Copy</button>
+                </div>
+              </div>
+              <div class="flex items-center justify-between gap-2 pb-2 border-b hairline">
+                <span class="text-[#666666]">Location</span>
+                <span class="font-mono-label text-[#111111]">Paris, France</span>
+              </div>
+              <div class="flex items-center justify-between gap-2 pb-2 border-b hairline">
+                <span class="text-[#666666]">LinkedIn</span>
+                <a href="https://www.linkedin.com/in/legrandjacques-ruben/" target="_blank" rel="noopener" class="editorial-link font-mono-label">in/legrandjacques-ruben ↗</a>
+              </div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[#666666]">CV / Resume</span>
+                <div class="flex items-center gap-2">
+                  <a href="#cv" class="editorial-link font-mono-label">View CV</a>
+                  <span class="text-[#d4d4d4]">·</span>
+                  <button type="button" onclick="printCV()" class="editorial-link font-mono-label">Print / PDF</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Coffee Invitation & Form -->
+      <div class="mb-3">
+        <div class="font-mono-label text-[11px] uppercase text-[#666666] mb-1">Coffee Invitation</div>
+        <h2 class="text-lg font-semibold text-[#111111]">Grab a Coffee or Jump on a Call</h2>
+        <p class="text-sm text-[#444444] mt-1">
+          If you're building in healthcare, exploring translational science, or open to exchanging perspectives, I'd love to buy you a coffee in Paris or connect online.
+        </p>
+      </div>
+
+      <form onsubmit="submitCoffeeForm(event)" class="box p-6 space-y-5">
+        <div>
+          <label class="block font-mono-label text-xs uppercase text-[#666666] mb-2">Option</label>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" data-contact-type onclick="selectContactType('Coffee', this)" class="pill-btn active px-4 py-1.5 text-xs font-mono-label">Coffee</button>
+            <button type="button" data-contact-type onclick="selectContactType('Call', this)" class="pill-btn px-4 py-1.5 text-xs font-mono-label">Call</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="c-name" class="block font-mono-label text-xs uppercase text-[#666666] mb-1">Name</label>
+            <input id="c-name" type="text" required placeholder="Your name" class="field-input" />
+          </div>
+          <div>
+            <label for="c-social" class="block font-mono-label text-xs uppercase text-[#666666] mb-1">Social profile / LinkedIn</label>
+            <input id="c-social" type="text" required placeholder="https://linkedin.com/in/..." class="field-input" />
+          </div>
+        </div>
+
+        <div>
+          <label for="c-datetime" class="block font-mono-label text-xs uppercase text-[#666666] mb-1">Preferred date and time</label>
+          <input id="c-datetime" type="text" required placeholder="e.g. Thursday Dec 17 around 10:30 CET" class="field-input" />
+        </div>
+
+        <div>
+          <label for="c-note" class="block font-mono-label text-xs uppercase text-[#666666] mb-1">Short note explaining the reason for reaching out</label>
+          <textarea id="c-note" rows="3" required placeholder="A quick sentence on what you'd like to talk about..." class="field-input"></textarea>
+        </div>
+
+        <div class="pt-1">
+          <button id="coffee-submit-btn" type="submit" class="btn-solid px-5 py-2 text-xs font-mono-label">Send request</button>
+        </div>
+
+        <p id="coffee-status" class="hidden text-xs font-mono-label text-[#111111] pt-2 border-t hairline"></p>
+      </form>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t hairline py-6 mt-8">
+    <div class="max-w-3xl mx-auto px-5 flex flex-wrap items-center justify-between gap-3 text-xs text-[#666666]">
+      <span>Ruben Legrandjacques · Paris, France</span>
+      <div class="flex items-center gap-4">
+        <a href="tools.html" class="editorial-link">Finance &amp; VC Tools</a>
+        <button type="button" onclick="copyEmail()" class="editorial-link">Email</button>
+        <a href="https://www.linkedin.com/in/legrandjacques-ruben/" target="_blank" rel="noopener" class="editorial-link">LinkedIn</a>
+        <a href="#coffee" class="editorial-link">Get in Touch</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating Back to Top Button -->
+  <button id="back-to-top" type="button" onclick="scrollToTop()" aria-label="Back to top" title="Back to top">
+    ↑ Top
+  </button>
+
+  <!-- Private Note Modal Editor -->
+  <div id="note-modal" class="hidden fixed inset-0 z-50 bg-black/40 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white border border-[#111111] max-w-lg w-full p-6 shadow-2xl relative">
+      <div class="flex items-center justify-between pb-3 border-b hairline mb-4">
+        <div class="flex items-center gap-2">
+          <span class="font-mono-label text-xs uppercase tracking-wider text-[#111111] font-semibold" id="modal-title-heading">New Private Note</span>
+          <span class="private-badge">Private</span>
+        </div>
+        <button type="button" onclick="closeNoteEditor()" class="font-mono-label text-sm text-[#666666] hover:text-[#111111]" aria-label="Close">✕</button>
+      </div>
+
+      <form id="note-form" onsubmit="saveNoteFromEditor(event)" class="space-y-3.5">
+        <input type="hidden" id="edit-note-id" value="" />
+
+        <div>
+          <label for="edit-note-title" class="block font-mono-label text-[11px] uppercase text-[#666666] mb-1">Title</label>
+          <input id="edit-note-title" type="text" required placeholder="Note title..." class="field-input" />
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="edit-note-cat" class="block font-mono-label text-[11px] uppercase text-[#666666] mb-1">Category</label>
+            <select id="edit-note-cat" class="field-input">
+              <option value="Learning">Learning</option>
+              <option value="Languages">Languages</option>
+              <option value="Conversations">Conversations</option>
+              <option value="Ecosystem">Ecosystem</option>
+              <option value="Entrepreneurship">Entrepreneurship</option>
+              <option value="Reflection">Reflection</option>
+              <option value="AI & Education">AI &amp; Education</option>
+              <option value="General">General</option>
+            </select>
+          </div>
+          <div>
+            <label for="edit-note-summary" class="block font-mono-label text-[11px] uppercase text-[#666666] mb-1">Summary (1-sentence)</label>
+            <input id="edit-note-summary" type="text" placeholder="Key takeaway or brief note..." class="field-input" />
+          </div>
+        </div>
+
+        <div>
+          <label for="edit-note-body" class="block font-mono-label text-[11px] uppercase text-[#666666] mb-1">Content</label>
+          <textarea id="edit-note-body" rows="7" required placeholder="Write your private note, reflections, ideas, or discoveries here..." class="field-input font-mono text-xs"></textarea>
+        </div>
+
+        <div class="flex items-center justify-between pt-2 border-t hairline">
+          <p class="font-mono-label text-[10px] text-[#666666]">Saved to this device only (localStorage).</p>
+          <div class="flex gap-2">
+            <button type="button" onclick="closeNoteEditor()" class="btn-outline px-3 py-1.5 text-xs font-mono-label">Cancel</button>
+            <button type="submit" class="btn-solid px-4 py-1.5 text-xs font-mono-label">Save Note</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Dedicated Print Container -->
+  <div id="print-container"></div>
+
+  <!-- Minimal Toast -->
+  <div id="toast" class="fixed bottom-14 right-5 z-50 bg-[#111111] text-white font-mono-label text-xs px-3.5 py-2 opacity-0 pointer-events-none transition-opacity duration-200"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
