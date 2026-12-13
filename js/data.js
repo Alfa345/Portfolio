@@ -428,86 +428,109 @@ const PORTFOLIO_DATA = {
     }
   ],
 
-  // CV: structured strictly from Ruben's verified background & credentials
-  cv: {
-    summary: "Completing a dual engineering degree in Biomedical Engineering and Digital Health at ISEP in collaboration with Université Paris Cité and Arts et Métiers (Paris). Spent 12 years growing up across the US, Japan, and South Korea before continuing studies in Prague and Paris. Experience in B2B SaaS sales at Vigie AI (Station F) and executive commercial leadership at Junior ISEP.",
-    professional: [
-      {
-        role: "Business Development",
-        org: "Vigie AI",
-        location: "Station F, Paris",
-        period: "B2B SaaS",
-        metrics: ["End-to-end B2B sales cycle", "Outbound to close"],
-        bullets: [
-          "Ran full end-to-end B2B SaaS sales cycles from outbound prospecting and technical discovery calls to contract closure."
-        ]
-      }
-    ],
-    entrepreneurship: [
-      {
-        role: "Executive Board & Commercial Leadership",
-        org: "Junior ISEP (Junior-Enterprise)",
-        location: "Paris",
-        period: "Top 3 in France",
-        metrics: ["€245k annual turnover", "27 project managers", "€18k personally signed"],
-        bullets: [
-          "Executive Board leadership inside a Top 3 Junior-Enterprise in France (€245k annual turnover, 27 project managers).",
-          "Personally scoped and signed €18k in client contracts."
-        ]
-      }
-    ],
-    projects: [
-      {
-        title: "Chronix Podcast",
-        tag: "Media",
-        metric: "Co-Host",
-        desc: "Co-hosted podcast interviewing tech founders."
-      },
-      {
-        title: "Prix de l'Innovation & IA Saint-Gobain",
-        tag: "Award",
-        metric: "Finalist",
-        desc: "Finalist for the Saint-Gobain Innovation & AI Award."
-      },
-      {
-        title: "Prix Alten du Meilleur Développement Commercial",
-        tag: "Award",
-        metric: "Finalist",
-        desc: "Finalist for the Alten Best Commercial Development Award."
-      }
-    ],
-    education: [
-      {
-        degree: "Dual Engineering Degree — Biomedical Engineering & Digital Health",
-        school: "ISEP × Université Paris Cité / Arts et Métiers",
-        location: "Paris, France",
-        details: "Interdisciplinary engineering curriculum bridging biomedical science, electronics, AI, medicine, and digital health."
-      },
-      {
-        degree: "International Upbringing & Academic Path",
-        school: "Studies in Prague & Paris · 12 Years Abroad",
-        location: "United States · Japan · South Korea",
-        details: "Cross-cultural background across North America, East Asia, and Central/Western Europe."
-      }
-    ],
-    skillsAndAchievements: [
-      {
-        group: "Languages",
-        items: [
-          "French (Native)",
-          "English (Bilingual)",
-          "Japanese (Currently learning)",
-          "Arabic (Next on list)"
-        ]
-      },
-      {
-        group: "Athletics & Extracurriculars",
-        items: [
-          "President of school combat sports club (MMA / Brazilian Jiu-Jitsu)",
-          "Former departmental climbing champion",
-          "Competitive tournament chess player"
-        ]
-      }
-    ]
-  }
-};
+
+// CV: structured strictly from Ruben's verified background & credentials
+cv: {
+  summary: "Completing a dual engineering degree in Biomedical Engineering and Digital Health at ISEP in collaboration with Université Paris Cité and Arts et Métiers (Paris). Spent 12 years growing up across the US, Japan, and South Korea before continuing studies in Prague and Paris. Experience in B2B SaaS sales at Vigie AI (Station F) and executive commercial leadership at Junior ISEP.",
+
+  professional: [
+    {
+      role: "Business Development",
+      org: "Vigie AI",
+      location: "Station F, Paris · B2B SaaS",
+      period: "Dates not specified",
+      logo: "/logos/vigie-ai.png",
+      link: null,
+      metrics: [
+        "End-to-end B2B sales cycle",
+        "Outbound prospecting to close",
+        "Technical discovery"
+      ],
+      bullets: [
+        "Managed full-cycle B2B SaaS sales, from outbound prospecting and technical discovery calls to negotiations and contract closure."
+      ]
+    }
+  ],
+
+  entrepreneurship: [
+    {
+      role: "Executive Board & Commercial Leadership",
+      org: "Junior ISEP",
+      location: "Paris · Junior-Enterprise",
+      period: "Dates not specified",
+      logo: "/logos/junior-isep.png",
+      link: null,
+      metrics: [
+        "€245k annual turnover",
+        "27 project managers",
+        "€18k personally signed"
+      ],
+      bullets: [
+        "Executive Board leadership within a Top 3 Junior-Enterprise in France.",
+        "Contributed to commercial development and personally scoped and signed €18k in client contracts."
+      ]
+    }
+  ],
+
+  projects: [
+    {
+      title: "Chronix Podcast",
+      tag: "Media",
+      metric: "Co-Host",
+      desc: "Co-hosted a podcast interviewing technology founders.",
+      link: null
+    },
+    {
+      title: "Prix de l'Innovation & IA Saint-Gobain",
+      tag: "Award",
+      metric: "Finalist",
+      desc: "Finalist for the Saint-Gobain Innovation & AI Award.",
+      link: null
+    },
+    {
+      title: "Prix Alten du Meilleur Développement Commercial",
+      tag: "Award",
+      metric: "Finalist",
+      desc: "Finalist for the Alten Best Commercial Development Award.",
+      link: null
+    }
+  ],
+
+  education: [
+    {
+      degree: "Dual Engineering Degree — Biomedical Engineering & Digital Health",
+      school: "ISEP × Université Paris Cité / Arts et Métiers",
+      location: "Paris, France",
+      period: "Currently enrolled",
+      details: "Interdisciplinary engineering curriculum bridging biomedical science, electronics, AI, medicine, and digital health."
+    },
+    {
+      degree: "International Upbringing & Academic Path",
+      school: "Studies in Prague & Paris · 12 Years Abroad",
+      location: "United States · Japan · South Korea",
+      period: "12 years abroad",
+      details: "Cross-cultural background across North America, East Asia, and Central/Western Europe."
+    }
+  ],
+
+  skillsAndAchievements: [
+    {
+      group: "Languages",
+      items: [
+        "French (Native)",
+        "English (Bilingual)",
+        "Japanese (Currently learning)",
+        "Arabic (Next on list)"
+      ]
+    },
+    {
+      group: "Athletics & Extracurriculars",
+      items: [
+        "President of school combat sports club (MMA / Brazilian Jiu-Jitsu)",
+        "Former departmental climbing champion",
+        "Competitive tournament chess player"
+      ]
+    }
+  ]
+ }
+}

@@ -737,7 +737,7 @@ function renderSourcing() {
       <div class="box p-6">
         <div class="font-mono-label text-xs uppercase text-[#666666] mb-1">Personal Deal Sourcing</div>
         <p class="text-sm text-[#333333] leading-relaxed">
-          This section is intentionally kept clear of invented examples. As I meet founders and review early-stage companies, I will log my own sourcing notes, thesis rationale, and diligence questions here via <code>js/data.js</code>.
+          This section is intentionally kept clear of invented examples. As I meet founders and review early-stage companies, I will log my own sourcing notes, thesis rationale, and diligence questions here.
         </p>
       </div>
     `;
@@ -882,6 +882,74 @@ function setCvSection(section) {
   renderCV();
 }
 
+function getCvInitials(name) {
+  if (!name) return 'CV';
+  const parts = name.trim().split(/\s+/);
+  if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+  return (parts[0][0] + parts[1][0]).toUpperCase();
+}
+
+function formatCvLinkLabel(url, fallback) {
+  if (!url) return fallback || '';
+  try {
+    const host = new URL(url).hostname.replace(/^www\./, '');
+    return `${host} ↗`;
+  } catch (_) {
+    return fallback ? `${fallback} ↗` : 'Link ↗';
+  }
+}
+
+function renderCvRightCol(link, fallbackText) {
+  if (link) {
+    return `<a href="${link}" target="_blank" rel="noopener" class="cv-entry-teal">${formatCvLinkLabel(link, fallbackText)}</a>`;
+  }
+  if (fallbackText) {
+    return `<span class="cv-entry-teal">${fallbackText}</span>`;
+  }
+  return '';
+}
+
+function renderCvExperienceEntry(e) {
+  const initials = getCvInitials(e.org);
+  const logoHtml = e.logo
+    ? `<span class="cv-entry-logo"><img src="${e.logo}" alt="${e.org} logo" class="cv-entry-logo-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-flex';" /><span class="cv-entry-logo-fallback" style="display:none;">${initials}</span></span>`
+    : `<span class="cv-entry-logo"><span class="cv-entry-logo-fallback" style="display:inline-flex;">${initials}</span></span>`;
+  const bullets = Array.isArray(e.bullets) ? e.bullets : [];
+  const descHtml = bullets.length === 1
+    ? `<p class="cv-entry-desc">${bullets[0]}</p>`
+    : bullets.length > 1
+      ? `<ul class="cv-entry-desc list-disc pl-4 space-y-0.5">${bullets.map(b => `<li>${b}</li>`).join('')}</ul>`
+      : '';
+  const metrics = Array.isArray(e.metrics) ? e.metrics : [];
+  const rightFallback = metrics.length > 0 ? metrics[0] : e.org;
+  const remainingMetrics = e.link ? metrics : metrics.slice(1);
+  const metricsHtml = remainingMetrics.length > 0
+    ? `<div class="cv-entry-metrics">${remainingMetrics.map(m => `<span class="cv-entry-metric">${m}</span>`).join('')}</div>`
+    : '';
+
+  return `
+    <div class="cv-entry">
+      <div class="cv-entry-date">${e.period || ''}</div>
+      <div class="cv-entry-main">
+        <div class="cv-entry-header">
+          ${logoHtml}
+          <div class="min-w-0">
+            <div class="cv-entry-org">${e.org}</div>
+            <div class="cv-entry-meta">
+              <span class="cv-entry-role">${e.role}</span>${e.location ? ` · <span>${e.location}</span>` : ''}
+            </div>
+          </div>
+        </div>
+        ${descHtml}
+        ${metricsHtml}
+      </div>
+      <div class="cv-entry-right">
+        ${renderCvRightCol(e.link, rightFallback)}
+      </div>
+    </div>
+  `;
+}
+
 function renderCV() {
   const el = document.getElementById('cv-printable');
   if (!el) return;
@@ -905,58 +973,39 @@ function renderCV() {
     <div class="space-y-6">
       ${show('Professional') ? `
       <section>
-        <div class="font-mono-label text-xs uppercase tracking-wider text-[#666666] mb-2.5">01. Professional Experience</div>
-        <div class="space-y-3">
-          ${cv.professional.map(e => `
-            <div class="cv-block p-4">
-              <div class="flex flex-wrap items-baseline justify-between gap-2 mb-1">
-                <strong class="text-sm font-semibold text-[#111111]">${e.role} — ${e.org}</strong>
-                <span class="font-mono-label text-xs text-[#666666]">${e.location} · ${e.period}</span>
-              </div>
-              <div class="flex flex-wrap gap-1.5 my-2">
-                ${e.metrics.map(m => `<span class="font-mono-label text-[11px] px-2 py-0.5 bg-[#fafafa] border hairline text-[#111111]">${m}</span>`).join('')}
-              </div>
-              <ul class="list-disc pl-5 space-y-1 text-sm text-[#333333]">
-                ${e.bullets.map(b => `<li>${b}</li>`).join('')}
-              </ul>
-            </div>
-          `).join('')}
+        <div class="font-mono-label text-xs uppercase tracking-wider text-[#666666] mb-2">01. Professional Experience</div>
+        <div class="cv-list">
+          ${cv.professional.map(renderCvExperienceEntry).join('')}
         </div>
       </section>` : ''}
 
       ${show('Entrepreneurship') ? `
       <section>
-        <div class="font-mono-label text-xs uppercase tracking-wider text-[#666666] mb-2.5">02. Entrepreneurship &amp; Startup Experience</div>
-        <div class="space-y-3">
-          ${cv.entrepreneurship.map(e => `
-            <div class="cv-block p-4">
-              <div class="flex flex-wrap items-baseline justify-between gap-2 mb-1">
-                <strong class="text-sm font-semibold text-[#111111]">${e.role} — ${e.org}</strong>
-                <span class="font-mono-label text-xs text-[#666666]">${e.location} · ${e.period}</span>
-              </div>
-              <div class="flex flex-wrap gap-1.5 my-2">
-                ${e.metrics.map(m => `<span class="font-mono-label text-[11px] px-2 py-0.5 bg-[#fafafa] border hairline text-[#111111]">${m}</span>`).join('')}
-              </div>
-              <ul class="list-disc pl-5 space-y-1 text-sm text-[#333333]">
-                ${e.bullets.map(b => `<li>${b}</li>`).join('')}
-              </ul>
-            </div>
-          `).join('')}
+        <div class="font-mono-label text-xs uppercase tracking-wider text-[#666666] mb-2">02. Entrepreneurship &amp; Startup Experience</div>
+        <div class="cv-list">
+          ${cv.entrepreneurship.map(renderCvExperienceEntry).join('')}
         </div>
       </section>` : ''}
 
       ${show('Projects') ? `
       <section>
-        <div class="font-mono-label text-xs uppercase tracking-wider text-[#666666] mb-2.5">03. Key Projects &amp; Honors</div>
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <div class="font-mono-label text-xs uppercase tracking-wider text-[#666666] mb-2">03. Key Projects &amp; Honors</div>
+        <div class="cv-list">
           ${cv.projects.map(p => `
-            <div class="cv-block p-4">
-              <div class="flex items-baseline justify-between gap-2 mb-1">
-                <span class="font-mono-label text-[11px] uppercase text-[#666666]">${p.tag}</span>
-                <span class="font-mono-label text-[11px] px-1.5 py-0.5 border hairline text-[#111111]">${p.metric}</span>
+            <div class="cv-entry">
+              <div class="cv-entry-date">${p.tag || ''}</div>
+              <div class="cv-entry-main">
+                <div class="cv-entry-header">
+                  <span class="cv-entry-logo"><span class="cv-entry-logo-fallback" style="display:inline-flex;">${getCvInitials(p.title)}</span></span>
+                  <div class="min-w-0">
+                    <div class="cv-entry-org">${p.title}</div>
+                  </div>
+                </div>
+                <p class="cv-entry-desc">${p.desc || ''}</p>
               </div>
-              <h4 class="text-sm font-semibold text-[#111111] mb-1">${p.title}</h4>
-              <p class="text-xs text-[#333333] leading-relaxed">${p.desc}</p>
+              <div class="cv-entry-right">
+                ${renderCvRightCol(p.link, p.metric)}
+              </div>
             </div>
           `).join('')}
         </div>
@@ -964,14 +1013,26 @@ function renderCV() {
 
       ${show('Education') ? `
       <section>
-        <div class="font-mono-label text-xs uppercase tracking-wider text-[#666666] mb-2.5">04. Education</div>
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div class="font-mono-label text-xs uppercase tracking-wider text-[#666666] mb-2">04. Education</div>
+        <div class="cv-list">
           ${cv.education.map(ed => `
-            <div class="cv-block p-4">
-              <div class="font-mono-label text-[11px] text-[#666666] mb-1">${ed.location}</div>
-              <h4 class="text-sm font-semibold text-[#111111]">${ed.degree}</h4>
-              <div class="text-xs font-mono-label text-[#444444] mt-0.5 mb-1.5">${ed.school}</div>
-              <p class="text-xs text-[#333333] leading-relaxed">${ed.details}</p>
+            <div class="cv-entry">
+              <div class="cv-entry-date">${ed.period || ''}</div>
+              <div class="cv-entry-main">
+                <div class="cv-entry-header">
+                  <span class="cv-entry-logo"><span class="cv-entry-logo-fallback" style="display:inline-flex;">${getCvInitials(ed.school)}</span></span>
+                  <div class="min-w-0">
+                    <div class="cv-entry-org">${ed.school}</div>
+                    <div class="cv-entry-meta">
+                      <span class="cv-entry-role">${ed.degree}</span>${ed.location ? ` · <span>${ed.location}</span>` : ''}
+                    </div>
+                  </div>
+                </div>
+                <p class="cv-entry-desc">${ed.details || ''}</p>
+              </div>
+              <div class="cv-entry-right">
+                ${renderCvRightCol(ed.link, ed.location)}
+              </div>
             </div>
           `).join('')}
         </div>
@@ -979,14 +1040,19 @@ function renderCV() {
 
       ${show('Skills') ? `
       <section>
-        <div class="font-mono-label text-xs uppercase tracking-wider text-[#666666] mb-2.5">05. Skills &amp; Achievements</div>
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div class="font-mono-label text-xs uppercase tracking-wider text-[#666666] mb-2">05. Skills &amp; Achievements</div>
+        <div class="cv-list">
           ${cv.skillsAndAchievements.map(s => `
-            <div class="cv-block p-4">
-              <div class="font-mono-label text-xs uppercase text-[#111111] mb-2">${s.group}</div>
-              <ul class="list-disc pl-5 space-y-1 text-xs text-[#333333] leading-relaxed">
-                ${s.items.map(i => `<li>${i}</li>`).join('')}
-              </ul>
+            <div class="cv-entry">
+              <div class="cv-entry-date">${s.group}</div>
+              <div class="cv-entry-main">
+                <ul class="cv-entry-desc list-disc pl-4 space-y-0.5" style="margin-top: 0;">
+                  ${s.items.map(i => `<li>${i}</li>`).join('')}
+                </ul>
+              </div>
+              <div class="cv-entry-right">
+                <span class="cv-entry-teal">${s.items.length} items</span>
+              </div>
             </div>
           `).join('')}
         </div>
