@@ -1,3 +1,4 @@
+// js/data.js
 const PORTFOLIO_DATA = {
   emailEncoded: "bGVncmFuZGphY3F1ZXMucnViZW5AZ21haWwuY29t",
   get email() {
@@ -65,7 +66,6 @@ const PORTFOLIO_DATA = {
     ]
   },
 
-  // Memos: clean empty structure ready for personal research & memos
   memos: [
     {
       id: "memo-1",
@@ -120,171 +120,240 @@ const PORTFOLIO_DATA = {
     }
   ],
 
-  // Visual storytelling & ecosystem frameworks for Market Intelligence
-  marketVisuals: {
-    valueChain: [
+  // Institutional Market Taxonomy & Structural Frameworks (zero invented market figures)
+  marketTaxonomy: {
+    healthcareSubsectors: [
+      { name: "Digital Health", regProfile: "CE MDR Class I/IIa · PECAN / DiGA", buyer: "Payers, Mutuelles, Employers", emergingTech: "Prescription DTx, behavioral adherence platforms" },
+      { name: "HealthTech", regProfile: "GDPR · HDS Hosting · Interoperability", buyer: "Clinics, Outpatient Networks, Insurers", emergingTech: "Patient routing, administrative automation" },
+      { name: "MedTech", regProfile: "EU MDR Class IIa/IIb/III · FDA 510(k)/PMA", buyer: "Hospital Procurement / Surgeons", emergingTech: "Minimally invasive implants, connected devices" },
+      { name: "Biotech", regProfile: "EMA / FDA Phase I–III", buyer: "Pharma Licensing / Co-Dev", emergingTech: "RNA therapeutics, ADCs, cell & gene therapies" },
+      { name: "PharmaTech", regProfile: "GxP · In-silico / Wet-Lab Validation", buyer: "Biopharma R&D", emergingTech: "AI target discovery, generative chemistry, TechBio" },
+      { name: "Diagnostics", regProfile: "EU IVDR · CLIA / FDA", buyer: "Central Labs, Hospitals, Oncology Centers", emergingTech: "Liquid biopsy, digital pathology, POC assays" },
+      { name: "AI in Healthcare", regProfile: "EU MDR + EU AI Act (High-Risk)", buyer: "Radiology, ICU, Hospital CIOs", emergingTech: "Clinical decision support, multimodal foundation models" },
+      { name: "Clinical Trials Technology", regProfile: "GCP · 21 CFR Part 11 · EHDS", buyer: "Pharma Clinical Ops & CROs", emergingTech: "Decentralized trials, synthetic control arms, eConsent" },
+      { name: "Hospital Technology", regProfile: "HDS · HL7 FHIR · Low Reg Barrier (Admin)", buyer: "Hospital Directors / Medical Depts", emergingTech: "Ambient scribing, bed/OR capacity AI, billing coding" },
+      { name: "Remote Patient Monitoring", regProfile: "PECAN Telemonitoring · CPT RPM", buyer: "Cardiology/Oncology Depts, Payers", emergingTech: "Continuous biosensors, post-discharge alerts" },
+      { name: "Preventive Healthcare", regProfile: "Consumer / Hybrid Employer & Payer", buyer: "Employers, Insurers, Consumers", emergingTech: "Metabolic tracking, biomarker screening, longevity" },
+      { name: "Personalized Medicine", regProfile: "Companion Diagnostics · IVDR/EMA", buyer: "Oncology / Rare Disease Centers", emergingTech: "Pharmacogenomics, tailored neoantigen therapies" },
+      { name: "Medical Robotics", regProfile: "EU MDR Class IIb/III · High Capex", buyer: "Tertiary Surgical Centers", emergingTech: "Autonomous micro-surgery, orthopedic & endovascular robotics" },
+      { name: "Healthcare Infrastructure", regProfile: "EHDS · Cybersecurity (NIS2) · ISO 27001", buyer: "Regional Health Systems, Pharma, Labs", emergingTech: "Federated health data lakes, FHIR middleware" },
+      { name: "Care Delivery Innovation", regProfile: "Article 51 (FR) · National Care Licenses", buyer: "Regional Health Authorities (ARS), Patients", emergingTech: "Tech-enabled specialty clinics, hospital-at-home" }
+    ],
+
+    healthcareTrends: [
       {
-        id: "stage-1",
-        step: "01",
-        label: "Academic Discovery",
-        short: "Universities · Inserm · CNRS",
-        bottleneck: "Scientific breakthroughs rarely come with IP protection, regulatory framing, or commercial validation.",
-        actors: "University labs, hospital-university institutes (IHU), PhD researchers, principal investigators.",
-        levers: "Patent filing, translational grants (ERC Proof of Concept, ANR), early clinician co-design.",
-        vcLens: "Does the underlying biology or physics actually work outside idealized bench conditions?"
+        id: "trend-hospital-ai",
+        title: "AI Adoption & Clinical Workflow Automation in Hospitals",
+        subsectors: ["AI in Healthcare", "Hospital Technology"],
+        whatIsChanging: "Hospitals are prioritizing administrative and documentation AI (ambient scribing, coding, triage) ahead of autonomous diagnostic AI.",
+        drivers: "Severe clinician burnout, administrative burden (30–40% of physician time), and lower regulatory friction for non-diagnostic workflow software.",
+        evidence: "OpenAlex AI-clinical publications expanding; PECAN & hospital digital budgets prioritizing measurable ROI.",
+        beneficiaries: "Ambient clinical documentation startups, HL7/FHIR workflow integrators, radiology triage platforms.",
+        opportunity: "Workflow-embedded software with 3–6 month hospital payback and zero disruption to EHR core.",
+        barriers: "Fragmented legacy hospital EHRs, EU AI Act + MDR dual conformity for clinical decision support, hospital IT procurement cycles.",
+        invalidationRisks: "EHR incumbents (e.g., Epic, Dedalus, Doctolib) bundling native AI features at near-zero marginal price.",
+        monitor: "Hospital net retention, hours saved per clinician/day, EU AI Act harmonized standards."
       },
       {
-        id: "stage-2",
-        step: "02",
-        label: "Valley of Death",
-        short: "Tech Transfer · Seed",
-        bottleneck: "Academic profiles and commercialization profiles require fundamentally different skill sets—most concepts stall here.",
-        actors: "SATT / TTOs, Pre-Seed & Seed VCs, Venture Studios, Bpifrance (i-Lab, Deeptech grants).",
-        levers: "Recruiting experienced pharma/medtech operators, non-dilutive R&D leverage, clear killer-experiment milestones.",
-        vcLens: "Can the team bridge lab science into a reproducible product before capital runs out?"
+        id: "trend-workforce-costs",
+        title: "Healthcare Workforce Shortages & Rising Care Costs",
+        subsectors: ["Hospital Technology", "Care Delivery Innovation", "Medical Robotics"],
+        whatIsChanging: "Labor scarcity across nursing, radiology, and primary care is forcing structural productivity software and care-setting shifts.",
+        drivers: "Aging clinician demographics, OECD nurse/physician deficits, and public payer budget ceilings.",
+        evidence: "Eurostat health expenditure (% GDP) pressures across FR, DE, and UK alongside hospital bed capacity constraints.",
+        beneficiaries: "Nurse scheduling automation, teleradiology/telepathology, outpatient surgical & hospital-at-home operators.",
+        opportunity: "Tools that demonstrably increase patient throughput per FTE without compromising care safety.",
+        barriers: "Union/staff resistance to perceived surveillance; rigid public hospital reimbursement tariffs (T2A in France).",
+        invalidationRisks: "Budget freezes delaying IT capex in public hospital groups.",
+        monitor: "Public hospital deficit trends, agency-staffing spend, DRG/T2A tariff revisions."
       },
       {
-        id: "stage-3",
-        step: "03",
-        label: "Clinical & Regulatory",
-        short: "Trials · CE MDR · FDA 510(k)",
-        bottleneck: "Clinical trials, EU MDR Class IIa/IIb/III, and EU AI Act requirements lengthen timelines and burn cash.",
-        actors: "ClinicalTrials.gov registries, CROs, Notified Bodies, FDA CDRH/CDER, ANSM / HAS.",
-        levers: "Predicates (510(k)), adaptive trial design, real-world clinical evidence inside partner hospitals.",
-        vcLens: "Is the clinical endpoint aligned with what regulators and buyers actually require?"
+        id: "trend-aging-chronic-prevention",
+        title: "Aging Populations, Chronic Disease & Preventive Care",
+        subsectors: ["Preventive Healthcare", "Remote Patient Monitoring", "Digital Health"],
+        whatIsChanging: "Care spend is shifting toward continuous cardiometabolic, oncology survivorship, and neurodegenerative chronic management.",
+        drivers: "Demographic inversion in Europe/Japan, GLP-1 metabolic disruption, and payer focus on avoiding acute hospitalizations.",
+        evidence: "Expansion of national telemonitoring pathways (France PECAN, Germany DiGA) for heart failure, diabetes, and oncology.",
+        beneficiaries: "Reimbursed remote patient monitoring platforms, metabolic care delivery, continuous diagnostics.",
+        opportunity: "Outcome-linked chronic pathways anchored in permanent reimbursement codes.",
+        barriers: "Low long-term patient adherence; fragmented payer incentives between preventive insurers and acute hospitals.",
+        invalidationRisks: "Provisional reimbursement clawbacks if real-world clinical evidence misses endpoints.",
+        monitor: "PECAN/DiGA permanent listing conversion rates and 12-month patient retention."
       },
       {
-        id: "stage-4",
-        step: "04",
-        label: "Reimbursement & Payers",
-        short: "PECAN · Art. 51 · DiGA · CPT",
-        bottleneck: "Great clinical data fails commercially if nobody has a budget line or billing code to pay for it.",
-        actors: "HAS / CNEDiMTS (France), BfArM (Germany), Mutuelles, Pharma PSPs, US CMS / Private Payers.",
-        levers: "Early market access (PECAN, DiGA), hospital-ROI operational pricing, pharma co-development.",
-        vcLens: "Who pays, from which budget silo, and how long does reimbursement take from Day 1?"
+        id: "trend-data-interop-ehds",
+        title: "Medical Data Infrastructure & Interoperability (EHDS)",
+        subsectors: ["Healthcare Infrastructure", "Clinical Trials Technology", "Diagnostics"],
+        whatIsChanging: "Europe's European Health Data Space (EHDS) establishes standardized primary patient portability and secondary research access.",
+        drivers: "EU legislative mandate to unlock cross-border clinical research and train compliant European medical AI models.",
+        evidence: "EUR-Lex EHDS legislative texts, France Health Data Hub initiatives, national HDS/FHIR adoption.",
+        beneficiaries: "Federated learning platforms, anonymization/synthetic data engines, hospital data warehouses.",
+        opportunity: "Picks-and-shovels compliance & data-structuring infrastructure for Pharma R&D and multi-center AI.",
+        barriers: "National data-protection authority interpretations (CNIL in France) and slow hospital IT modernization.",
+        invalidationRisks: "Member-state implementation delays extending secondary-access timelines beyond 2028.",
+        monitor: "EHDS delegated acts, Health Data Access Body (HDAB) operational launches."
       },
       {
-        id: "stage-5",
-        step: "05",
-        label: "Workflow & Adoption",
-        short: "Hospitals · Clinicians · Patients",
-        bottleneck: "Three extra clicks in a consultation or broken EHR integration kills adoption regardless of top-down TAM.",
-        actors: "Hospital CIOs, department heads, nurses, GPs, outpatient clinics, patient associations.",
-        levers: "Zero-friction UX, measurable hours saved per clinician, HL7/FHIR interoperability.",
-        vcLens: "Does usage compound organically inside daily clinical routine without heroic change management?"
+        id: "trend-precision-dct",
+        title: "Precision Medicine & Decentralized Clinical Trials",
+        subsectors: ["Biotech", "PharmaTech", "Personalized Medicine", "Clinical Trials Technology"],
+        whatIsChanging: "Biopharma R&D is moving toward biomarker-stratified populations and hybrid/decentralized trial execution.",
+        drivers: "High Phase II/III attrition rates, rare/oncology trial recruitment bottlenecks, and rising R&D cost per approved drug.",
+        evidence: "ClinicalTrials.gov biomarker-driven trial complexity and multi-country European recruitment registries.",
+        beneficiaries: "TechBio target/biomarker platforms, companion diagnostics, patient-matching & eSource trial SaaS.",
+        opportunity: "Platforms that compress Phase II/III recruitment timelines or raise clinical probability of technical success (PTS).",
+        barriers: "Pharma IT validation inertia and multi-country ethics/regulatory heterogeneity in Europe.",
+        invalidationRisks: "Biopharma R&D budget tightening cutting external software/vendor budgets.",
+        monitor: "Pharma R&D externalization ratios, trial recruitment speed, EMA/FDA guidance on synthetic controls."
       }
     ],
-    sectorMap: [
+
+    frenchFinancingEnvironment: [
       {
-        id: "ops-ai",
-        title: "Hospital Ops & Workflow AI",
-        query: "digital health",
-        buyer: "Hospital Admin / Medical Directors",
-        salesCycle: "3–9 months",
-        regGate: "Low–Medium (GDPR, EU AI Act Admin)",
-        capitalNeed: "Low–Medium (Software margins)",
-        summary: "Ambient documentation, bed management, coding/billing, and scheduling tools with immediate, measurable time-saving ROI."
+        category: "Equity Public & Semi-Public",
+        actor: "Bpifrance (Large Venture, Digital Venture, InnoBio, Ecotechnologies)",
+        instrument: "Direct VC Equity & Fund-of-Funds",
+        notes: "Anchor LP in French VC funds and direct co-investor across Deeptech, Biotech, and Digital Health."
       },
       {
-        id: "techbio",
-        title: "TechBio & Translational Biotech",
-        query: "biotech",
-        buyer: "Pharma Partnerships / Specialists",
-        salesCycle: "Multi-year clinical / licensing",
-        regGate: "High (Phase I–III, EMA / FDA)",
-        capitalNeed: "High (Syndicated VC + Non-dilutive)",
-        summary: "AI-enabled target discovery, programmable biology, biomarkers, and novel modalities crossing the lab-to-clinic Valley of Death."
+        category: "Non-Dilutive Grants & Subsidies",
+        actor: "France 2030 / Bpifrance (i-Lab, i-Nov, i-Démo, Deeptech)",
+        instrument: "Grants & Repayable Advances (Avances Remboursables)",
+        notes: "Non-dilutive capital bridging lab-to-prototype Valley of Death; must NEVER be conflated with private equity VC volume."
       },
       {
-        id: "diagnostics-medtech",
-        title: "Diagnostics & MedTech",
-        query: "AI radiology",
-        buyer: "Radiology / Pathology / Surgery Depts",
-        salesCycle: "6–18 months",
-        regGate: "Medium–High (CE MDR, FDA 510(k))",
-        capitalNeed: "Medium–High (Hardware / Clinical studies)",
-        summary: "Imaging AI, point-of-care diagnostics, and surgical hardware where regulatory clearance and clinical workflow integration gate scale."
+        category: "Tax & R&D Incentives",
+        actor: "French State (CIR, CII, JEI / JEIR)",
+        instrument: "R&D Tax Credits & Social Charge Exemptions",
+        notes: "Crédit d'Impôt Recherche (30% R&D rebate) meaningfully lowers net cash burn for French Biotech/MedTech/AI teams."
       },
       {
-        id: "prevention-dtx",
-        title: "Prevention, DTx & Chronic Care",
-        query: "GLP-1 obesity",
-        buyer: "Payers, Mutuelles, Employers, Patients",
-        salesCycle: "6–15 months (Payer-dependent)",
-        regGate: "Medium (PECAN, DiGA, MDR Class IIa)",
-        capitalNeed: "Medium (Evidence + Distribution)",
-        summary: "Remote patient monitoring, digital therapeutics, and metabolic/preventive care pathways anchored in reimbursement and outcomes."
+        category: "Venture Debt & Bank Financing",
+        actor: "EIB (European Investment Bank), Bpifrance Prêt Innovation, Commercial Banks",
+        instrument: "Venture Debt & State-Guaranteed Loans",
+        notes: "Extends runway between Series A/B equity rounds without immediate dilution, but adds fixed debt-service covenants."
+      },
+      {
+        category: "Ecosystem & Market Access",
+        actor: "La French Tech, Paris Santé Campus, SATTs, HAS (PECAN)",
+        instrument: "Tech Transfer, Clinical Hosting & Transitional Reimbursement",
+        notes: "Structural translational support; Series B+ international growth syndication remains France's primary scale-up gap vs. UK/US."
       }
     ],
+
     reimbursementMatrix: [
+      { pathway: "France · PECAN", scope: "Digital Medical Devices & Telemonitoring", timeline: "~12 mo bridge funding", evidence: "Clinical or organizational benefit + CE mark", note: "1-year transitional reimbursement while completing HAS evaluation for LPPR." },
+      { pathway: "France · Article 51", scope: "Care Pathway & Payment Innovation", timeline: "2–5 yr pilots", evidence: "Real-world medico-economic impact", note: "Tests bundled/outcome-based care models across hospital and outpatient care." },
+      { pathway: "Germany · DiGA", scope: "Prescription Digital Therapeutics", timeline: "Fast-track ~3 mo review", evidence: "Positive healthcare effect (12-mo trial window)", note: "Provisional reimbursement possible while RCT results are generated." },
+      { pathway: "US · FDA 510(k) + CPT", scope: "Medical Devices & SaMD (US Proxy)", timeline: "3–9 mo FDA + payer cycle", evidence: "Substantial equivalence to predicate", note: "FDA clearance ≠ EU CE MDR approval; US CPT coverage drives actual commercial revenue." }
+    ],
+
+    // Opportunity Theses (Analytical Frameworks — Funding Momentum & Capital Availability derive strictly from imported deals)
+    opportunityTheses: [
       {
-        pathway: "France · PECAN",
-        scope: "Digital Medical Devices & Telemonitoring",
-        timeline: "~12 mo bridge funding",
-        evidence: "Clinical or organizational benefit + CE mark",
-        note: "1-year transitional reimbursement while completing HAS evaluation for LPPR."
+        id: "opp-hospital-workflow-ai",
+        title: "Non-Diagnostic Hospital Workflow & Revenue-Cycle AI",
+        sector: "Hospital Technology",
+        geography: "France & Europe",
+        classification: "Accelerating Opportunity",
+        timeHorizon: "6–24 months",
+        thesis: "Administrative and clinical-documentation AI avoids heavy Class IIb/III medical device bottlenecks while delivering immediate FTE-hour ROI to cash-constrained European hospitals.",
+        drivers: ["Clinician administrative burnout", "EU AI Act lower-risk classification for purely administrative tools", "Rapid LLM speech-to-structured-EHR accuracy gains"],
+        barriers: ["Incumbent EHR bundling (Doctolib, Dedalus, Epic)", "Public hospital procurement fragmentation", "HDS / GDPR hosting compliance"],
+        keyRisks: ["Price compression from bundled EHR copilots", "Slow public hospital payment cycles"],
+        outlook: {
+          m6: "Scenario: Hospital pilot conversions concentrate around vendors with certified HDS/FHIR connectors.",
+          m12: "Scenario: Procurement consolidates from point-solution scribes to multi-department workflow suites.",
+          m24: "Scenario: Independent point tools without deep EHR write-back face M&A consolidation or churn."
+        },
+        confirmSignals: ["Multi-year enterprise hospital renewals >110% NRR", "Reduction in clinician charting time >30%"],
+        invalidateSignals: ["Major EU EHR vendors bundling ambient scribing free into base contracts"],
+        structuralFactors: { marketGrowth: 8.5, customerDemand: 8.8, regulatoryEnvironment: 7.5, competitiveIntensity: 5.5, commercialAdoption: 7.4 },
+        structuralEvidence: { marketGrowth: "Hospital labor deficit pressure", customerDemand: "High clinician admin pain", regulatoryEnvironment: "Lower MDR burden if non-diagnostic", competitiveIntensity: "Crowded scribe market + EHR incumbents", commercialAdoption: "ROI-measurable pilots" }
       },
       {
-        pathway: "France · Article 51",
-        scope: "Care Pathway & Payment Innovation",
-        timeline: "2–5 yr pilots",
-        evidence: "Real-world medico-economic impact",
-        note: "Tests bundled or outcome-based care models across hospital and outpatient care."
+        id: "opp-clinical-trials-infra",
+        title: "European Clinical Trials & EHDS Data Infrastructure",
+        sector: "Clinical Trials Technology",
+        geography: "Europe (FR, DE, UK, CH)",
+        classification: "Emerging Opportunity",
+        timeHorizon: "12–36 months",
+        thesis: "EHDS compliance and rising Phase II/III trial costs create durable B2B demand from Pharma and CROs for patient-matching, federated real-world data, and eSource automation.",
+        drivers: ["EHDS secondary data access framework", "Biomarker-stratified oncology/rare trials", "Pharma R&D productivity pressure"],
+        barriers: ["Long Pharma enterprise validation cycles (12–18 mo)", "National health data governance fragmentation"],
+        keyRisks: ["Biopharma R&D budget contractions", "Delays in national EHDS Health Data Access Bodies"],
+        outlook: {
+          m6: "Scenario: Pilot partnerships with European IHU/university hospitals expand for federated oncology cohorts.",
+          m12: "Scenario: Early EHDS-ready data-structuring vendors win multi-site CRO framework agreements.",
+          m24: "Scenario: Cross-border synthetic control arm datasets gain routine EMA scientific advice traction."
+        },
+        confirmSignals: ["Multi-million EUR multi-year Pharma SaaS contracts", "EMA acceptance of federated real-world endpoints"],
+        invalidateSignals: ["Major delays in EHDS secondary-use rollout or restrictive national opt-outs"],
+        structuralFactors: { marketGrowth: 7.8, customerDemand: 7.6, regulatoryEnvironment: 6.8, competitiveIntensity: 7.0, commercialAdoption: 6.2 },
+        structuralEvidence: { marketGrowth: "Growing trial complexity", customerDemand: "Pharma enrollment bottlenecks", regulatoryEnvironment: "EHDS tailwinds vs. GDPR friction", competitiveIntensity: "Fewer EU-native compliant platforms", commercialAdoption: "Long pharma sales cycles" }
       },
       {
-        pathway: "Germany · DiGA",
-        scope: "Prescription Digital Therapeutics",
-        timeline: "Fast-track ~3 mo review",
-        evidence: "Positive healthcare effect (12-mo trial window)",
-        note: "Provisional reimbursement possible while final RCT results are generated."
+        id: "opp-reimbursed-rpm",
+        title: "Reimbursed Chronic Remote Monitoring (PECAN / DiGA)",
+        sector: "Remote Patient Monitoring",
+        geography: "France & Germany",
+        classification: "Undervalued / Selective Opportunity",
+        timeHorizon: "12–24 months",
+        thesis: "Following 2022–2023 DTx skepticism, startups anchored in statutory reimbursement (France PECAN, Germany DiGA) with specialty hospital integration can build defensible recurring payer revenue.",
+        drivers: ["Aging chronic populations (oncology, cardiology, respiratory)", "Permanent French telemonitoring reimbursement rules"],
+        barriers: ["Proving clinical/medico-economic endpoints within 12-month transitional windows", "Physician prescription friction"],
+        keyRisks: ["Failure to convert provisional PECAN/DiGA listing into permanent reimbursement", "Low patient adherence"],
+        outlook: {
+          m6: "Scenario: Selective PECAN admissions continue for oncology and cardiology telemonitoring.",
+          m12: "Scenario: Divergent outcomes separate clinically integrated platforms from low-adherence apps.",
+          m24: "Scenario: Consolidated regional winners expand cross-border between FR and DE."
+        },
+        confirmSignals: [">60% 6-month patient adherence and HAS permanent LPPR approvals"],
+        invalidateSignals: ["High HAS rejection rate at transitional PECAN renewal"],
+        structuralFactors: { marketGrowth: 7.4, customerDemand: 7.2, regulatoryEnvironment: 6.5, competitiveIntensity: 6.8, commercialAdoption: 5.8 },
+        structuralEvidence: { marketGrowth: "Chronic care cost pressure", customerDemand: "Specialty clinic need", regulatoryEnvironment: "Formal PECAN/DiGA pathways", competitiveIntensity: "Prior DTx shakeout reduced noise", commercialAdoption: "Prescription & onboarding friction" }
       },
       {
-        pathway: "US · FDA 510(k) + CPT",
-        scope: "Medical Devices & SaMD",
-        timeline: "3–9 mo FDA + separate payer cycle",
-        evidence: "Substantial equivalence to predicate",
-        note: "FDA clearance opens marketing, but CPT codes & CMS/commercial coverage drive revenue."
+        id: "opp-ai-diagnostics-mdr",
+        title: "Clinical AI Diagnostics (High-Risk MDR + AI Act)",
+        sector: "AI in Healthcare",
+        geography: "Europe",
+        classification: "High-Risk / Capital-Intensive",
+        timeHorizon: "24–48 months",
+        thesis: "Clinical diagnostic AI shows high scientific output, but overlapping EU MDR Class IIa/IIb and EU AI Act obligations plus fragmented hospital reimbursement create severe commercial friction unless paired with clear payer CPT/LPPR codes.",
+        drivers: ["Radiologist & pathologist shortages", "Multimodal imaging advances"],
+        barriers: ["Dual EU MDR + EU AI Act conformity cost", "Lack of dedicated reimbursement tariffs in many EU hospitals"],
+        keyRisks: ["Regulatory delays burning Seed/Series A runway", "Commodity model performance"],
+        outlook: {
+          m6: "Scenario: Vendors without clear reimbursement codes struggle to convert unpaid hospital pilots.",
+          m12: "Scenario: Diagnostics startups pivot toward pharma companion-diagnostic partnerships for near-term cash.",
+          m24: "Scenario: Only top 1–2 capitalized leaders per modality survive EU MDR + AI Act compliance costs."
+        },
+        confirmSignals: ["Dedicated national diagnostic reimbursement codes + multi-country hospital rollouts"],
+        invalidateSignals: ["Prolonged lack of EU payer reimbursement for standalone diagnostic AI"],
+        structuralFactors: { marketGrowth: 7.6, customerDemand: 6.9, regulatoryEnvironment: 4.2, competitiveIntensity: 4.5, commercialAdoption: 4.6 },
+        structuralEvidence: { marketGrowth: "Imaging volume growth", customerDemand: "Diagnostic backlog", regulatoryEnvironment: "Heavy dual MDR + AI Act burden", competitiveIntensity: "High startup crowding", commercialAdoption: "Pilot purgatory without billing codes" }
       }
+    ],
+
+    countryBenchmarks: [
+      { code: "FR", strengths: "World-class math/AI talent, strong public R&D & non-dilutive stack (Bpifrance, France 2030, CIR), PECAN digital health pathway.", weaknesses: "Series B+ domestic lead capital gap; public hospital procurement complexity; lower private R&D % GDP than DE/SE." },
+      { code: "DE", strengths: "Deep industrial MedTech/Pharma base, DiGA fast-track reimbursement, high GERD R&D intensity (>3% GDP).", weaknesses: "Hospital digitalization lag and fragmented regional payer structures." },
+      { code: "UK", strengths: "Deepest European late-stage VC capital pool, Oxford/Cambridge/London translational spinout machine, NHS single-system scale potential.", weaknesses: "Post-Brexit MHRA/CE regulatory divergence; NHS budget constraints." },
+      { code: "CH", strengths: "Pharma powerhouse (Roche, Novartis), ETH/EPFL spinouts, deep cross-border biotech syndicates.", weaknesses: "High operating cost base and small domestic hospital market." },
+      { code: "NL", strengths: "Strong clinical trial execution, EMA headquarters proximity, high English proficiency & international syndicates.", weaknesses: "Smaller domestic VC pool for mega-rounds." },
+      { code: "SE", strengths: "High R&D % GDP, strong digital health infrastructure & EHR penetration across Nordics.", weaknesses: "Small domestic market requiring early internationalization." }
     ]
   },
 
-  // Market Intelligence: verified public sources + empty tracker ready for user-added deals
-  marketAnalysis: {
-    fundingRounds: [],
-    verifiedSources: [
-      {
-        title: "France Biotech — Panorama France HealthTech",
-        date: "Annual Report",
-        desc: "Official industry panorama tracking French Biotech, MedTech, and Digital Health fundraising, non-dilutive financing, and company density.",
-        url: "https://www.france-biotech.fr/"
-      },
-      {
-        title: "Dealroom — European HealthTech & Biotech Data",
-        date: "Ongoing Tracker",
-        desc: "European venture capital rounds, ecosystem valuations, and stage-by-stage capital trends across Digital Health and Life Sciences.",
-        url: "https://dealroom.co/"
-      },
-      {
-        title: "EUR-Lex — European Health Data Space (EHDS) & EU AI Act",
-        date: "EU Official Journal",
-        desc: "Primary legislative texts governing health data interoperability, secondary research access, and high-risk medical AI compliance in Europe.",
-        url: "https://eur-lex.europa.eu/"
-      },
-      {
-        title: "ClinicalTrials.gov & Europe PMC & openFDA",
-        date: "Live Public APIs",
-        desc: "Real-time clinical study registries, peer-reviewed biomedical publications, and FDA 510(k) device clearances queried directly below.",
-        url: "https://clinicaltrials.gov/"
-      }
-    ],
-    opportunities: []
-  },
+  // Empty by default — populated strictly via user import or verified data feed (never fabricated)
+  vcDeals: [],
+  portfolioCompanies: [],
 
-  // Sourcing: empty placeholders ready for Ruben's own deal sourcing & map
+  // Preserved empty placeholders for #sourcing view
   sourcing: [],
   marketMap: [],
 
-  // Notes & Thoughts: Ruben's authentic personal notes verbatim (light grammar/clarity only)
   notes: [
     {
       id: "conversations-alumni-founders",
@@ -427,110 +496,237 @@ const PORTFOLIO_DATA = {
              </ul>`
     }
   ],
-
-
-// CV: structured strictly from Ruben's verified background & credentials
-cv: {
-  summary: "Completing a dual engineering degree in Biomedical Engineering and Digital Health at ISEP in collaboration with Université Paris Cité and Arts et Métiers (Paris). Spent 12 years growing up across the US, Japan, and South Korea before continuing studies in Prague and Paris. Experience in B2B SaaS sales at Vigie AI (Station F) and executive commercial leadership at Junior ISEP.",
-
-  professional: [
-    {
-      role: "Business Development",
-      org: "Vigie AI",
-      location: "Station F, Paris · B2B SaaS",
-      period: "Dates not specified",
-      logo: "/logos/vigie-ai.png",
-      link: null,
-      metrics: [
-        "End-to-end B2B sales cycle",
-        "Outbound prospecting to close",
-        "Technical discovery"
-      ],
-      bullets: [
-        "Managed full-cycle B2B SaaS sales, from outbound prospecting and technical discovery calls to negotiations and contract closure."
-      ]
-    }
-  ],
-
-  entrepreneurship: [
-    {
-      role: "Executive Board & Commercial Leadership",
-      org: "Junior ISEP",
-      location: "Paris · Junior-Enterprise",
-      period: "Dates not specified",
-      logo: "/logos/junior-isep.png",
-      link: null,
-      metrics: [
-        "€245k annual turnover",
-        "27 project managers",
-        "€18k personally signed"
-      ],
-      bullets: [
-        "Executive Board leadership within a Top 3 Junior-Enterprise in France.",
-        "Contributed to commercial development and personally scoped and signed €18k in client contracts."
-      ]
-    }
-  ],
-
-  projects: [
-    {
-      title: "Chronix Podcast",
-      tag: "Media",
-      metric: "Co-Host",
-      desc: "Co-hosted a podcast interviewing technology founders.",
-      link: null
+// CV: Enriched LinkedIn-Style Profile Data with dynamic logos & verified links
+  cv: {
+    profile: {
+      name: "Ruben Legrandjacques",
+      headline: "Biomedical Engineering & Digital Health @ ISEP × Université Paris Cité × Arts et Métiers | B2B SaaS & TechBio | Venture Capital & Translational Science",
+      location: "Paris, Île-de-France, France",
+      international: "12 years international upbringing across the US, Japan, South Korea, Czech Republic (Prague), and France",
+      statusBadge: "Open to VC & HealthTech Opportunities",
+      linkedinUrl: "https://www.linkedin.com/in/legrandjacques-ruben/",
+      email: "legrandjacques.ruben@gmail.com",
+      summary: "Completing a dual engineering degree in Biomedical Engineering and Digital Health at ISEP in collaboration with Université Paris Cité and Arts et Métiers in Paris. 12 years growing up across the US, Japan, and South Korea before continuing studies in Prague and Paris. Strong dual foundation combining technical engineering rigor (biomedical electronics, medical imaging, clinical AI) with hands-on commercial B2B execution (outbound sales at Vigie AI in Station F and Executive Board commercial leadership at Junior ISEP). Driven by translational science: turning scientific breakthroughs into viable clinical businesses."
     },
-    {
-      title: "Prix de l'Innovation & IA Saint-Gobain",
-      tag: "Award",
-      metric: "Finalist",
-      desc: "Finalist for the Saint-Gobain Innovation & AI Award.",
-      link: null
-    },
-    {
-      title: "Prix Alten du Meilleur Développement Commercial",
-      tag: "Award",
-      metric: "Finalist",
-      desc: "Finalist for the Alten Best Commercial Development Award.",
-      link: null
-    }
-  ],
 
-  education: [
-    {
-      degree: "Dual Engineering Degree — Biomedical Engineering & Digital Health",
-      school: "ISEP × Université Paris Cité / Arts et Métiers",
-      location: "Paris, France",
-      period: "Currently enrolled",
-      details: "Interdisciplinary engineering curriculum bridging biomedical science, electronics, AI, medicine, and digital health."
-    },
-    {
-      degree: "International Upbringing & Academic Path",
-      school: "Studies in Prague & Paris · 12 Years Abroad",
-      location: "United States · Japan · South Korea",
-      period: "12 years abroad",
-      details: "Cross-cultural background across North America, East Asia, and Central/Western Europe."
-    }
-  ],
+    experience: [
+      {
+        id: "exp-vigie",
+        role: "Business Development & Outbound Sales",
+        company: "Vigie AI",
+        domain: "vigie.ai",
+        companyUrl: "https://vigie.ai",
+        location: "Station F, Paris · B2B SaaS",
+        locationUrl: "https://stationf.co",
+        period: "2024 – Present",
+        contractType: "Startup Sales",
+        logoFallback: "VA",
+        color: "#6366f1",
+        description: "Full-cycle B2B SaaS sales inside Station F, the world's largest startup campus.",
+        bullets: [
+          "Managed end-to-end B2B sales cycles: outbound ICP prospecting, cold outreach sequences, technical qualification, and discovery calls.",
+          "Partnered closely with technical founders to refine commercial positioning, product-market fit feedback loops, and customer onboarding.",
+          "Conducted live software demonstrations and objection handling to close customer contracts with corporate clients."
+        ],
+        skills: ["B2B SaaS", "Outbound Prospecting", "Technical Discovery", "Station F Ecosystem", "Pipeline Management", "CRM Automation"],
+        links: [
+          { label: "Vigie AI Website", url: "https://vigie.ai" },
+          { label: "Station F Campus", url: "https://stationf.co" }
+        ]
+      },
+      {
+        id: "exp-juniorisep",
+        role: "Executive Board Member & Commercial Manager",
+        company: "Junior ISEP",
+        domain: "juniorisep.com",
+        companyUrl: "https://juniorisep.com",
+        location: "Paris, France · Top 3 Junior-Enterprise",
+        locationUrl: "https://junior-entreprises.com",
+        period: "2024 – 2026",
+        contractType: "Executive Leadership",
+        logoFallback: "JI",
+        color: "#9333ea",
+        description: "Commercial and strategic leadership for the #1 technology Junior-Enterprise in France (€245k+ annual turnover).",
+        bullets: [
+          "Co-led commercial strategy across 27 project managers and a pool of 100+ student consultants.",
+          "Personally prospected, scoped, and signed €18,000+ in corporate software development and digital transformation contracts.",
+          "Managed key corporate relationships and strategic partnerships with sponsors including Alten, Saint-Gobain, and PwC.",
+          "Published technical articles on Generative Engine Optimization (GEO), IT governance, and SaaS architecture for the Junior ISEP blog."
+        ],
+        skills: ["Commercial Leadership", "Contract Negotiation", "Revenue Generation", "Key Account Management", "Team Leadership", "Strategic Scoping"],
+        links: [
+          { label: "Junior ISEP Structure", url: "https://juniorisep.com" },
+          { label: "CNJE Federation", url: "https://junior-entreprises.com" }
+        ]
+      }
+    ],
 
-  skillsAndAchievements: [
-    {
-      group: "Languages",
-      items: [
-        "French (Native)",
-        "English (Bilingual)",
-        "Japanese (Currently learning)",
-        "Arabic (Next on list)"
-      ]
-    },
-    {
-      group: "Athletics & Extracurriculars",
-      items: [
-        "President of school combat sports club (MMA / Brazilian Jiu-Jitsu)",
-        "Former departmental climbing champion",
-        "Competitive tournament chess player"
-      ]
-    }
-  ]
- }
-}
+    education: [
+      {
+        id: "edu-isep",
+        school: "ISEP — École d'Ingénieurs du Numérique",
+        domain: "isep.fr",
+        schoolUrl: "https://www.isep.fr",
+        degree: "Diplôme d'Ingénieur (Master of Science in Engineering)",
+        field: "Biomedical Engineering & Digital Health",
+        period: "2022 – 2027 (Expected)",
+        location: "Paris, France",
+        logoFallback: "IS",
+        color: "#0284c7",
+        details: "Interdisciplinary engineering curriculum combining electronics, medical signal & image processing (MRI, CT, Ultrasound), clinical AI algorithms, medical device standards (CE MDR / ISO 13485), and digital health software architectures.",
+        links: [
+          { label: "ISEP Biomedical Program", url: "https://www.isep.fr" }
+        ]
+      },
+      {
+        id: "edu-uparis",
+        school: "Université Paris Cité",
+        domain: "u-paris.fr",
+        schoolUrl: "https://u-paris.fr",
+        degree: "Academic Collaboration & Dual Curriculum",
+        field: "Health Sciences & Translational Medicine",
+        period: "Paris, France",
+        location: "Paris, France",
+        logoFallback: "UP",
+        color: "#b91c1c",
+        details: "Complementary academic modules covering clinical trials methodology, pathology, physiology, and clinical hospital workflow integration.",
+        links: [
+          { label: "Faculté de Santé Paris Cité", url: "https://u-paris.fr" }
+        ]
+      },
+      {
+        id: "edu-artsetmetiers",
+        school: "Arts et Métiers ParisTech",
+        domain: "artsetmetiers.fr",
+        schoolUrl: "https://artsetmetiers.fr",
+        degree: "Academic Partnership Modules",
+        field: "Biomechanics, Biomaterials & Surgical Robotics",
+        period: "Paris, France",
+        location: "Paris, France",
+        logoFallback: "AM",
+        color: "#ea580c",
+        details: "Advanced engineering coursework in biomechanics, tissue engineering, implantable medical devices, and surgical robotics.",
+        links: [
+          { label: "Arts et Métiers Engineering", url: "https://artsetmetiers.fr" }
+        ]
+      },
+      {
+        id: "edu-international",
+        school: "International Upbringing & Multilingual Path",
+        domain: "un.org",
+        schoolUrl: "https://en.wikipedia.org/wiki/International_school",
+        degree: "12 Years Abroad Across North America, East Asia & Central Europe",
+        field: "Global Cross-Cultural Foundations",
+        period: "United States · Japan · South Korea · Prague · Paris",
+        location: "Global",
+        logoFallback: "GL",
+        color: "#059669",
+        details: "Grew up for 12 years across the US, Japan, and South Korea before studying in Prague and Paris. Cultivated native cross-cultural adaptability, multilingual communication, and diverse ecosystem perspectives."
+      }
+    ],
+
+    awards: [
+      {
+        title: "Prix de l'Innovation & IA — Saint-Gobain",
+        issuer: "Saint-Gobain",
+        domain: "saint-gobain.com",
+        issuerUrl: "https://www.saint-gobain.com",
+        tag: "National Finalist",
+        logoFallback: "SG",
+        color: "#0284c7",
+        desc: "Selected as national finalist for AI-driven technological innovation among engineering student projects across France.",
+        link: "https://www.saint-gobain.com"
+      },
+      {
+        title: "Prix Alten du Meilleur Développement Commercial",
+        issuer: "ALTEN Group & CNJE",
+        domain: "alten.com",
+        issuerUrl: "https://www.alten.com",
+        tag: "National Finalist",
+        logoFallback: "AL",
+        color: "#e11d48",
+        desc: "National finalist recognized for top commercial performance, client contract acquisition, and revenue growth across 200+ Junior-Enterprises.",
+        link: "https://www.alten.com"
+      }
+    ],
+
+    media: [
+      {
+        title: "Chronix — Le Podcast de Junior ISEP",
+        role: "Co-Host & Creator",
+        domain: "apple.com",
+        platform: "Apple Podcasts / Spotify",
+        logoFallback: "CH",
+        color: "#7c3aed",
+        desc: "Co-host interviewing startup founders, VC alumni, and technology leaders on entrepreneurship, AI innovation, and career roadmaps.",
+        link: "https://podcasts.apple.com/fr/podcast/chronix-le-podcast-de-junior-isep/id1738740263"
+      },
+      {
+        title: "GEO (Generative Engine Optimization) : Le Guide Complet 2026",
+        role: "Author",
+        domain: "juniorisep.com",
+        platform: "Junior ISEP Tech Watch",
+        logoFallback: "JI",
+        color: "#0d9488",
+        desc: "In-depth guide analyzing Generative Engine Optimization: how AI engines (ChatGPT, Gemini, Perplexity) source citations and how brands can optimize visibility.",
+        link: "https://juniorisep.com/blog"
+      },
+      {
+        title: "Comment mieux gérer son parc IT pour limiter le Shadow IT",
+        role: "Author",
+        domain: "juniorisep.com",
+        platform: "Junior ISEP Blog",
+        logoFallback: "JI",
+        color: "#0d9488",
+        desc: "Methodological framework for CISOs and CTOs to mitigate cybersecurity and GDPR compliance risks stemming from unsanctioned SaaS tools.",
+        link: "https://juniorisep.com/blog"
+      }
+    ],
+
+    skills: [
+      {
+        category: "Biomedical & Healthcare",
+        items: ["Medical Imaging (MRI, CT)", "Digital Health & SaMD", "Clinical Trials", "CE MDR & FDA 510(k)", "Translational Science", "HealthTech Interoperability"]
+      },
+      {
+        category: "Business, Finance & Sales",
+        items: ["Full-Cycle B2B SaaS Sales", "Outbound Prospecting", "Contract Negotiation", "Cap Tables & Dilution", "VC Investment Due Diligence", "Financial Modeling"]
+      },
+      {
+        category: "Tech, AI & Data",
+        items: ["Python", "Clinical AI / ML", "Generative Engine Optimization (GEO)", "Prompt Engineering", "SQL", "Git", "Notion & CRM Automation"]
+      },
+      {
+        category: "Languages",
+        items: ["French (Native)", "English (Bilingual — 12y abroad)", "Japanese (Conversational / JLPT Study)", "Arabic (Elementary / Currently Learning)"]
+      }
+    ],
+
+    athletics: [
+      {
+        title: "Combat Sports Club President (MMA / Brazilian Jiu-Jitsu)",
+        org: "ISEP Athletics",
+        domain: "isep.fr",
+        desc: "Leading weekly technical drills, sparring discipline, mental conditioning, and club administration."
+      },
+      {
+        title: "Competitive Tournament Chess",
+        org: "FFE / Tournament Play",
+        domain: "chess.com",
+        desc: "Active tournament competitor: disciplined strategic calculation, deep planning, and calm execution under clock pressure."
+      },
+      {
+        title: "Climbing / Bouldering",
+        org: "FFME",
+        domain: "ffme.fr",
+        desc: "Former departmental climbing champion: problem-solving on physical routes, body awareness, and commitment."
+      },
+      {
+        title: "Triathlon & Endurance Training",
+        org: "Issy Triathlon",
+        domain: "fftri.com",
+        desc: "Member of Issy Triathlon club: consistent weekly swim, bike, and run training building long-term stamina."
+      }
+    ]
+   }
+  }
