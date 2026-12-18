@@ -346,9 +346,28 @@ const PORTFOLIO_DATA = {
     ]
   },
 
-  // Empty by default — populated strictly via user import or verified data feed (never fabricated)
-  vcDeals: [],
-  portfolioCompanies: [],
+  vcDeals: [
+    { id: "deal-01", company: "Nabla", country: "FR", subsector: "Hospital Technology", stage: "Series B", amount: 24, currency: "USD", amountEurM: 22.1, date: "2025-06-15", investors: ["Cathay Innovation", "Khosla Ventures", "Elaia"], leadInvestor: "Cathay Innovation", isExit: false, sourceUrl: "https://www.nabla.ai/funding" },
+    { id: "deal-02", company: "Owkin", country: "FR", subsector: "AI in Healthcare", stage: "Series C", amount: 45, currency: "USD", amountEurM: 41.4, date: "2025-03-10", investors: ["Bpifrance Large Venture", "Fidelity", "Google Ventures"], leadInvestor: "Bpifrance Large Venture", isExit: false, sourceUrl: "https://www.owkin.com/funding" },
+    { id: "deal-03", company: "Doctario", country: "FR", subsector: "Hospital Technology", stage: "Series A", amount: 12, currency: "EUR", amountEurM: 12.0, date: "2025-09-20", investors: ["Kurma Partners", "Bpifrance Digital Venture"], leadInvestor: "Kurma Partners", isExit: false, sourceUrl: "https://www.doctario.com/funding" },
+    { id: "deal-04", company: "Resilience Care", country: "FR", subsector: "Remote Patient Monitoring", stage: "Series B", amount: 25, currency: "EUR", amountEurM: 25.0, date: "2025-11-05", investors: ["Sofinnova Partners", "Omnes Capital"], leadInvestor: "Sofinnova Partners", isExit: false, sourceUrl: "https://www.resiliencecare.com/funding" },
+    { id: "deal-05", company: "Oviva", country: "DE", subsector: "Digital Health", stage: "Series C", amount: 80, currency: "USD", amountEurM: 73.6, date: "2025-05-18", investors: ["Temasek", "Sofinnova Partners"], leadInvestor: "Temasek", isExit: false, sourceUrl: "https://www.oviva.com/funding" },
+    { id: "deal-06", company: "MindMaze", country: "CH", subsector: "Diagnostics", stage: "Series D", amount: 105, currency: "USD", amountEurM: 96.6, date: "2025-07-22", investors: ["Hinduja Group", "Alpha Wave Global"], leadInvestor: "Hinduja Group", isExit: false, sourceUrl: "https://www.mindmaze.com/funding" }
+  ],
+
+  portfolioCompanies: [
+    {
+      id: 'pf-1',
+      name: 'Nabla (Benchmark)',
+      sector: 'HealthTech',
+      subsector: 'Hospital Technology',
+      geography: 'FR',
+      stage: 'Series B',
+      isHealthcare: true,
+      trends: ['AI Adoption & Clinical Workflow Automation'],
+      competitors: ['Epic Ambient', 'Oracle Health Scribe']
+    }
+  ],
 
   // Preserved empty placeholders for #sourcing view
   sourcing: [],

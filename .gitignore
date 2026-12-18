@@ -1,5 +1,9 @@
 .env
-.env.local
+.env.*
+*.pem
+*.key
+AGENTS.md
+notes/
 .vercel
 .DS_Store
 .clinerules
