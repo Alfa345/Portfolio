@@ -547,7 +547,6 @@ const PORTFOLIO_DATA = {
           "Partnered closely with technical founders to refine commercial positioning, product-market fit feedback loops, and customer onboarding.",
           "Conducted live software demonstrations and objection handling to close customer contracts with corporate clients."
         ],
-        skills: ["B2B SaaS", "Outbound Prospecting", "Technical Discovery", "Station F Ecosystem", "Pipeline Management", "CRM Automation"],
         links: [
           { label: "Vigie AI Website", url: "https://vigie.ai" },
           { label: "Station F Campus", url: "https://stationf.co" }
@@ -572,7 +571,6 @@ const PORTFOLIO_DATA = {
           "Managed key corporate relationships and strategic partnerships with sponsors including Alten, Saint-Gobain, and PwC.",
           "Published technical articles on Generative Engine Optimization (GEO), IT governance, and SaaS architecture for the Junior ISEP blog."
         ],
-        skills: ["Commercial Leadership", "Contract Negotiation", "Revenue Generation", "Key Account Management", "Team Leadership", "Strategic Scoping"],
         links: [
           { label: "Junior ISEP Structure", url: "https://juniorisep.com" },
           { label: "CNJE Federation", url: "https://junior-entreprises.com" }
@@ -702,25 +700,6 @@ const PORTFOLIO_DATA = {
       }
     ],
 
-    skills: [
-      {
-        category: "Biomedical & Healthcare",
-        items: ["Medical Imaging (MRI, CT)", "Digital Health & SaMD", "Clinical Trials", "CE MDR & FDA 510(k)", "Translational Science", "HealthTech Interoperability"]
-      },
-      {
-        category: "Business, Finance & Sales",
-        items: ["Full-Cycle B2B SaaS Sales", "Outbound Prospecting", "Contract Negotiation", "Cap Tables & Dilution", "VC Investment Due Diligence", "Financial Modeling"]
-      },
-      {
-        category: "Tech, AI & Data",
-        items: ["Python", "Clinical AI / ML", "Generative Engine Optimization (GEO)", "Prompt Engineering", "SQL", "Git", "Notion & CRM Automation"]
-      },
-      {
-        category: "Languages",
-        items: ["French (Native)", "English (Bilingual — 12y abroad)", "Japanese (Conversational / JLPT Study)", "Arabic (Elementary / Currently Learning)"]
-      }
-    ],
-
     athletics: [
       {
         title: "Combat Sports Club President (MMA / Brazilian Jiu-Jitsu)",
@@ -743,7 +722,7 @@ const PORTFOLIO_DATA = {
       {
         title: "Triathlon & Endurance Training",
         org: "Issy Triathlon",
-        domain: "fftri.com",
+        domain: "triathlon.org",
         desc: "Member of Issy Triathlon club: consistent weekly swim, bike, and run training building long-term stamina."
       }
     ]

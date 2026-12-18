@@ -274,19 +274,19 @@ function setCvSection(filter) {
 }
 
 function getDynamicLogoHtml(domain, fallbackText, bgColor, altName) {
-  const fallback = fallbackText || (altName ? altName.slice(0, 2).toUpperCase() : 'CV');
-  const bg = bgColor || '#111111';
+  const fallback = escapeHtml(fallbackText || (altName ? altName.slice(0, 2).toUpperCase() : 'CV'));
   const faviconUrl = domain ? `https://www.google.com/s2/favicons?domain=${encodeURIComponent(domain)}&sz=128` : '';
+  const logoUrl = domain ? `https://unavatar.io/${encodeURIComponent(domain)}?fallback=${encodeURIComponent(faviconUrl)}` : '';
 
   if (!domain) {
-    return `<div class="linkedin-logo-box"><div class="linkedin-logo-fallback" style="background:${bg};">${fallback}</div></div>`;
+    return `<div class="linkedin-logo-box"><div class="linkedin-logo-fallback">${fallback}</div></div>`;
   }
 
   return `
     <div class="linkedin-logo-box">
-      <img src="${faviconUrl}" alt="${escapeHtml(altName || 'Logo')}" class="linkedin-logo-img"
+      <img src="${logoUrl}" alt="${escapeHtml(altName || 'Logo')}" class="linkedin-logo-img"
         onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
-      <div class="linkedin-logo-fallback" style="display:none; background:${bg};">${fallback}</div>
+      <div class="linkedin-logo-fallback" style="display:none;">${fallback}</div>
     </div>
   `;
 }
@@ -338,13 +338,6 @@ function renderCV() {
     <div class="linkedin-block p-6 mb-5">
       <h2 class="text-base font-semibold text-[#111111] mb-2.5 pb-2 border-b hairline">About</h2>
       <p class="text-xs sm:text-[13px] text-[#333333] leading-relaxed">${p.summary}</p>
-      <div class="mt-4 pt-3 border-t hairline flex flex-wrap gap-2 text-xs">
-        <span class="intel-badge badge-actual">Biomedical Engineering</span>
-        <span class="intel-badge badge-actual">B2B SaaS Sales</span>
-        <span class="intel-badge badge-actual">Translational Science</span>
-        <span class="intel-badge badge-actual">Venture Capital Diligence</span>
-        <span class="intel-badge badge-actual">Station F Ecosystem</span>
-      </div>
     </div>` : ''}
 
     <!-- 2. EXPERIENCE BLOCK -->
@@ -390,9 +383,6 @@ function renderCV() {
               <ul class="list-disc pl-4 mt-2 space-y-1 text-xs text-[#333333]">
                 ${exp.bullets.map(b => `<li>${b}</li>`).join('')}
               </ul>
-              <div class="flex flex-wrap gap-1.5 mt-3">
-                ${exp.skills.map(s => `<span class="intel-badge badge-interp">${s}</span>`).join('')}
-              </div>
             </div>
           </div>
         `).join('')}
@@ -496,23 +486,7 @@ function renderCV() {
       </div>
     </div>` : ''}
 
-    <!-- 6. SKILLS BLOCK -->
-    ${show('Skills') ? `
-    <div class="linkedin-block p-6 mb-5">
-      <h2 class="text-base font-semibold text-[#111111] mb-4 pb-2 border-b hairline">Skills &amp; Competencies</h2>
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        ${cv.skills.map(sc => `
-          <div class="box-white p-3.5 border hairline">
-            <h3 class="font-mono-label text-[11px] uppercase tracking-wider text-[#666666] mb-2">${sc.category}</h3>
-            <div class="flex flex-wrap gap-1.5">
-              ${sc.items.map(it => `<span class="intel-badge badge-interp text-[10px]">${it}</span>`).join('')}
-            </div>
-          </div>
-        `).join('')}
-      </div>
-    </div>` : ''}
-
-    <!-- 7. ATHLETICS & EXTRACURRICULARS BLOCK -->
+    <!-- 6. ATHLETICS & EXTRACURRICULARS BLOCK -->
     ${show('Activities') ? `
     <div class="linkedin-block p-6">
       <div class="flex items-center justify-between pb-2 mb-4 border-b hairline">

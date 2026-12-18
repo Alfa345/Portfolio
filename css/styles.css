@@ -694,12 +694,13 @@ input[type="range"]::-moz-range-thumb {
 }
 
 .linkedin-logo-box {
-  width: 48px;
-  height: 48px;
+  width: 32px;
+  height: 32px;
   flex-shrink: 0;
-  border-radius: 8px;
+  border-radius: 6px;
   border: 1px solid #e5e5e5;
   background: #fafafa;
+  padding: 2px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -707,10 +708,11 @@ input[type="range"]::-moz-range-thumb {
 }
 
 .linkedin-logo-img {
-  width: 32px;
-  height: 32px;
+  width: 100%;
+  height: 100%;
   object-fit: contain;
   display: block;
+  border-radius: 4px;
 }
 
 .linkedin-logo-fallback {
@@ -720,8 +722,9 @@ input[type="range"]::-moz-range-thumb {
   align-items: center;
   justify-content: center;
   font-family: 'IBM Plex Mono', monospace;
-  font-size: 14px;
+  font-size: 11px;
   font-weight: 600;
+  background: #111111;
   color: #ffffff;
 }
 
