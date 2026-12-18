@@ -356,21 +356,37 @@ function renderCV() {
       </div>
       <div class="space-y-6">
         ${cv.experience.map(exp => `
-          <div class="flex items-start gap-4 pb-5 border-b hairline last:border-b-0 last:pb-0">
-            ${getDynamicLogoHtml(exp.domain, exp.logoFallback, exp.color, exp.company)}
-            <div class="flex-1 min-w-0">
-              <div class="flex flex-wrap items-baseline justify-between gap-1">
-                <h3 class="text-sm font-semibold text-[#111111]">${exp.role}</h3>
-                <span class="font-mono-label text-[11px] text-[#666666] shrink-0">${exp.period}</span>
+          <div class="p-5 bg-white border border-[#e5e5e5] rounded-xl shadow-xs transition-all hover:border-[#111111]">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <!-- Left: Date in Monospace -->
+              <div class="font-mono text-xs font-medium text-[#666666] shrink-0 sm:w-44">
+                ${exp.period}
               </div>
-              <div class="text-xs font-medium text-[#222222]">
-                <a href="${exp.companyUrl}" target="_blank" rel="noopener" class="linkedin-link">${exp.company} ↗</a>
-                <span class="text-[#666666] font-normal"> · ${exp.contractType}</span>
+              
+              <!-- Center: Rounded Logo Badge + Company + Role -->
+              <div class="flex items-center gap-3.5 flex-1 min-w-0">
+                ${getDynamicLogoHtml(exp.domain, exp.logoFallback, exp.color, exp.company)}
+                <div class="min-w-0 flex-1">
+                  <div class="text-xs font-mono text-[#666666] uppercase tracking-wider">${exp.company} · ${exp.contractType}</div>
+                  <h3 class="text-sm font-bold text-[#111111] mt-0.5">${exp.role}</h3>
+                  <div class="text-[11px] text-[#555555] font-mono-label mt-0.5">
+                    <a href="${exp.locationUrl}" target="_blank" rel="noopener" class="hover:underline">${exp.location} ↗</a>
+                  </div>
+                </div>
               </div>
-              <div class="text-[11px] text-[#666666] font-mono-label mt-0.5">
-                <a href="${exp.locationUrl}" target="_blank" rel="noopener" class="hover:underline">${exp.location} ↗</a>
+
+              <!-- Right: Link -->
+              <div class="shrink-0 sm:text-right">
+                <a href="${exp.companyUrl}" target="_blank" rel="noopener" class="inline-flex items-center gap-1 text-xs font-mono font-medium text-[#111111] border border-[#111111] px-3 py-1.5 rounded-md hover:bg-[#111111] hover:text-white transition-colors">
+                  <span>View</span>
+                  <span>↗</span>
+                </a>
               </div>
-              <p class="text-xs text-[#333333] mt-2 leading-relaxed">${exp.description}</p>
+            </div>
+
+            <!-- Details & Bullets -->
+            <div class="mt-4 pt-4 border-t border-[#f0f0f0]">
+              <p class="text-xs text-[#333333] leading-relaxed">${exp.description}</p>
               <ul class="list-disc pl-4 mt-2 space-y-1 text-xs text-[#333333]">
                 ${exp.bullets.map(b => `<li>${b}</li>`).join('')}
               </ul>
