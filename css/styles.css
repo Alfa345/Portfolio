@@ -582,7 +582,9 @@ input[type="range"]::-moz-range-thumb {
   #print-container a {
     text-decoration: none !important;
   }
-  /* ============================================================
+}
+
+/* ============================================================
    INSTITUTIONAL MARKET INTELLIGENCE TERMINAL STYLES
    ============================================================ */
 
@@ -752,5 +754,4 @@ input[type="range"]::-moz-range-thumb {
   border-radius: 50%;
   font-size: 10px;
   margin-left: 4px;
-}
 }
