@@ -408,18 +408,38 @@ function renderCV() {
       </div>
       <div class="space-y-6">
         ${cv.education.map(edu => `
-          <div class="flex items-start gap-4 pb-5 border-b hairline last:border-b-0 last:pb-0">
-            ${getDynamicLogoHtml(edu.domain, edu.logoFallback, edu.color, edu.school)}
-            <div class="flex-1 min-w-0">
-              <div class="flex flex-wrap items-baseline justify-between gap-1">
-                <h3 class="text-sm font-semibold text-[#111111]">
-                  ${edu.schoolUrl ? `<a href="${edu.schoolUrl}" target="_blank" rel="noopener" class="linkedin-link">${edu.school} ↗</a>` : edu.school}
-                </h3>
-                <span class="font-mono-label text-[11px] text-[#666666] shrink-0">${edu.period}</span>
+          <div class="p-5 bg-white border border-[#e5e5e5] rounded-xl shadow-xs transition-all hover:border-[#111111]">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <!-- Left: Date in Monospace -->
+              <div class="font-mono text-xs font-medium text-[#666666] shrink-0 sm:w-44">
+                ${edu.period}
               </div>
-              <div class="text-xs font-medium text-[#222222]">${edu.degree}</div>
-              <div class="text-[11px] text-[#666666] font-mono-label">${edu.field} · ${edu.location}</div>
-              <p class="text-xs text-[#333333] mt-2 leading-relaxed">${edu.details}</p>
+              
+              <!-- Center: Rounded Logo Badge + School + Degree -->
+              <div class="flex items-center gap-3.5 flex-1 min-w-0">
+                ${getDynamicLogoHtml(edu.domain, edu.logoFallback, edu.color, edu.school)}
+                <div class="min-w-0 flex-1">
+                  <div class="text-xs font-mono text-[#666666] uppercase tracking-wider">${edu.field} · ${edu.location}</div>
+                  <h3 class="text-sm font-bold text-[#111111] mt-0.5">${edu.degree}</h3>
+                  <div class="text-[11px] text-[#555555] font-mono-label mt-0.5">
+                    ${edu.school}
+                  </div>
+                </div>
+              </div>
+
+              <!-- Right: Link -->
+              <div class="shrink-0 sm:text-right">
+                ${edu.schoolUrl ? `
+                <a href="${edu.schoolUrl}" target="_blank" rel="noopener" class="inline-flex items-center gap-1 text-xs font-mono font-medium text-[#111111] border border-[#111111] px-3 py-1.5 rounded-md hover:bg-[#111111] hover:text-white transition-colors">
+                  <span>View</span>
+                  <span>↗</span>
+                </a>` : ''}
+              </div>
+            </div>
+
+            <!-- Details -->
+            <div class="mt-4 pt-4 border-t border-[#f0f0f0]">
+              <p class="text-xs text-[#333333] leading-relaxed">${edu.details}</p>
             </div>
           </div>
         `).join('')}
