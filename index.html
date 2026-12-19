@@ -7,7 +7,7 @@
   <meta name="description" content="Portfolio & Institutional Market Intelligence Dashboard for European HealthTech, VC financing, and translational science." />
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
 
-  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="css/utilities.css" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -293,17 +293,18 @@
           <p class="text-sm text-[#444444] mt-1.5">Reflections on conversations, ecosystem dynamics, and learning.</p>
         </div>
       </div>
-      <div class="flex flex-wrap gap-1.5 mb-5">
-        <button type="button" data-note-cat="All" onclick="setNoteCategory('All')" class="pill-btn active px-2.5 py-1 text-xs font-mono-label">All</button>
-        <button type="button" data-note-cat="Conversations" onclick="setNoteCategory('Conversations')" class="pill-btn px-2.5 py-1 text-xs font-mono-label">Conversations</button>
-        <button type="button" data-note-cat="Ecosystem" onclick="setNoteCategory('Ecosystem')" class="pill-btn px-2.5 py-1 text-xs font-mono-label">Ecosystem</button>
-        <button type="button" data-note-cat="Entrepreneurship" onclick="setNoteCategory('Entrepreneurship')" class="pill-btn px-2.5 py-1 text-xs font-mono-label">Entrepreneurship</button>
-        <button type="button" data-note-cat="Reflection" onclick="setNoteCategory('Reflection')" class="pill-btn px-2.5 py-1 text-xs font-mono-label">Reflection</button>
-        <button type="button" data-note-cat="AI & Education" onclick="setNoteCategory('AI & Education')" class="pill-btn px-2.5 py-1 text-xs font-mono-label">AI &amp; Education</button>
+      <div class="flex flex-wrap items-center gap-3 mb-3">
+        <div class="flex-1 min-w-[12rem] max-w-md">
+          <label for="note-search" class="sr-only">Search notes</label>
+          <input type="search" id="note-search" placeholder="Search notes…" class="field-input" aria-controls="notes-list" />
+        </div>
+        <span id="note-count" role="status" class="font-mono-label text-xs text-[#666666]"></span>
+        <button type="button" id="note-clear" class="editorial-link text-sm" hidden>Clear filters</button>
       </div>
+      <div id="note-filters" role="group" aria-label="Filter notes by category" class="flex flex-wrap gap-1.5 mb-5"></div>
       <div class="grid grid-cols-1 md:grid-cols-12 gap-5 items-start">
         <div id="notes-list" class="md:col-span-5 space-y-2.5"></div>
-        <article id="note-reader" class="md:col-span-7 box p-6"></article>
+        <article id="note-reader" tabindex="-1" class="md:col-span-7 box p-6 scroll-mt-20"></article>
       </div>
     </section>
 <!-- ==================== VIEW: CV ==================== -->

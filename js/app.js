@@ -52,9 +52,7 @@ function navigateTo(route) {
   if (page === 'memos' && parts[1] && PORTFOLIO_DATA.memos.some(m => m.id === parts[1])) {
     activeMemoId = parts[1];
   }
-  if (page === 'notes' && parts[1] && PORTFOLIO_DATA.notes.some(n => n.id === parts[1])) {
-    activeNoteId = parts[1];
-  }
+  const linkedNote = page === 'notes' && PORTFOLIO_DATA.notes.find(n => n.id === parts[1]);
 
   document.querySelectorAll('.page-view').forEach(sec => {
     sec.classList.toggle('active', sec.id === `view-${page}`);
@@ -75,7 +73,8 @@ function navigateTo(route) {
     }
   }
   if (page === 'memos') renderMemo(activeMemoId);
-  if (page === 'notes') renderNotes();
+  if (page === 'notes') renderNotes(linkedNote);
+  if (linkedNote) return focusNote();
 
   window.scrollTo({ top: 0, behavior: 'instant' });
 }
@@ -213,47 +212,93 @@ function renderSourcing() {
 }
 
 // ---------- NOTES JOURNAL ----------
-function setNoteCategory(cat) {
-  activeNoteCategory = cat;
-  document.querySelectorAll('[data-note-cat]').forEach(btn => {
-    btn.classList.toggle('active', btn.dataset.noteCat === cat);
-  });
-  const filtered = activeNoteCategory === 'All' ? PORTFOLIO_DATA.notes : PORTFOLIO_DATA.notes.filter(n => n.category === cat);
-  if (filtered.length && !filtered.some(n => n.id === activeNoteId)) {
-    activeNoteId = filtered[0].id;
+const noteIndex = new Map();
+
+function initNotes() {
+  const filters = document.getElementById('note-filters');
+  const search = document.getElementById('note-search');
+  const template = document.createElement('template');
+  for (const note of PORTFOLIO_DATA.notes) {
+    // Index editorial text, not markup or attribute values.
+    template.innerHTML = note.body;
+    noteIndex.set(note.id, [note.title, note.summary, note.category, template.content.textContent].join(' ').toLowerCase());
   }
-  renderNotes();
+  for (const category of new Set(['All', ...PORTFOLIO_DATA.notes.map(n => n.category)])) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'pill-btn px-2.5 py-1.5 text-xs font-mono-label';
+    button.dataset.noteCat = category;
+    button.textContent = category;
+    button.addEventListener('click', () => {
+      activeNoteCategory = category;
+      renderNotes();
+    });
+    filters.append(button);
+  }
+  search.addEventListener('input', () => renderNotes());
+  document.getElementById('note-clear').addEventListener('click', () => {
+    activeNoteCategory = 'All';
+    search.value = '';
+    renderNotes();
+    search.focus();
+  });
+  document.getElementById('notes-list').addEventListener('click', event => {
+    const link = event.target.closest('a');
+    if (link && link.hash === location.hash && !event.ctrlKey && !event.metaKey && !event.shiftKey) {
+      event.preventDefault();
+      focusNote();
+    }
+  });
 }
 
-function selectNote(id) {
-  activeNoteId = id;
-  window.location.hash = `#notes/${id}`;
+function focusNote() {
+  const reader = document.getElementById('note-reader');
+  reader.focus({ preventScroll: true });
+  reader.scrollIntoView({ behavior: 'instant', block: 'start' });
 }
 
-function renderNotes() {
+function renderNotes(linkedNote) {
   const listEl = document.getElementById('notes-list');
   const readerEl = document.getElementById('note-reader');
-  if (!listEl || !readerEl) return;
-
-  const notes = activeNoteCategory === 'All' ? PORTFOLIO_DATA.notes : PORTFOLIO_DATA.notes.filter(n => n.category === activeNoteCategory);
-  if (!notes.length) {
-    listEl.innerHTML = `<p class="text-xs text-[#666666]">No notes in this category.</p>`;
-    readerEl.innerHTML = '';
+  const search = document.getElementById('note-search');
+  const query = search.value.trim().toLowerCase();
+  let notes = PORTFOLIO_DATA.notes.filter(note =>
+    (activeNoteCategory === 'All' || note.category === activeNoteCategory) && noteIndex.get(note.id).includes(query)
+  );
+  // An explicit deep link takes precedence over a previous search.
+  if (linkedNote && !notes.includes(linkedNote)) {
+    activeNoteCategory = 'All';
+    search.value = '';
+    notes = PORTFOLIO_DATA.notes;
+  }
+  const current = linkedNote || notes.find(n => n.id === activeNoteId) || notes[0];
+  if (location.hash.startsWith('#notes/') && location.hash !== `#notes/${current?.id}`) {
+    history.replaceState(history.state, '', '#notes');
+  }
+  document.querySelectorAll('[data-note-cat]').forEach(button => {
+    const selected = button.dataset.noteCat === activeNoteCategory;
+    button.classList.toggle('active', selected);
+    button.setAttribute('aria-pressed', String(selected));
+  });
+  document.getElementById('note-count').textContent = `${notes.length} ${notes.length === 1 ? 'note' : 'notes'}`;
+  document.getElementById('note-clear').hidden = activeNoteCategory === 'All' && !search.value;
+  readerEl.hidden = !current;
+  if (!current) {
+    listEl.innerHTML = '<p class="text-sm text-[#666666]">No matching notes. Try another term or clear the filters.</p>';
+    readerEl.replaceChildren();
     return;
   }
-
-  const current = notes.find(n => n.id === activeNoteId) || notes[0];
   activeNoteId = current.id;
 
   listEl.innerHTML = notes.map(n => `
-    <button type="button" onclick="selectNote('${n.id}')" class="w-full text-left p-4 border hairline transition-colors ${n.id === current.id ? 'bg-[#fafafa] border-[#111111]' : 'bg-white hover:bg-[#fafafa]'}">
+    <a href="#notes/${n.id}" ${n === current ? 'aria-current="true"' : ''} class="block w-full text-left p-4 border transition-colors ${n === current ? 'bg-[#fafafa] border-[#111111]' : 'hairline bg-white hover:bg-[#fafafa]'}">
       <div class="flex items-center justify-between gap-2 font-mono-label text-[11px] text-[#666666]">
         <span>Entry ${n.order}</span>
         <span>${n.category}</span>
       </div>
       <div class="text-sm font-semibold text-[#111111] mt-1">${n.title}</div>
       <p class="text-xs text-[#666666] mt-1">${n.summary}</p>
-    </button>
+    </a>
   `).join('');
 
   readerEl.innerHTML = `
@@ -273,12 +318,11 @@ function setCvSection(filter) {
   renderCV();
 }
 
-function getDynamicLogoHtml(domain, fallbackText, bgColor, altName) {
+function getDynamicLogoHtml(domain, fallbackText, bgColor, altName, customLogoPath = null) {
   const fallback = escapeHtml(fallbackText || (altName ? altName.slice(0, 2).toUpperCase() : 'CV'));
-  const faviconUrl = domain ? `https://www.google.com/s2/favicons?domain=${encodeURIComponent(domain)}&sz=128` : '';
-  const logoUrl = domain ? `https://unavatar.io/${encodeURIComponent(domain)}?fallback=${encodeURIComponent(faviconUrl)}` : '';
+  const logoUrl = customLogoPath || (domain ? `https://unavatar.io/${encodeURIComponent(domain)}?fallback=https://www.google.com/s2/favicons?domain=${encodeURIComponent(domain)}&sz=128` : '');
 
-  if (!domain) {
+  if (!logoUrl) {
     return `<div class="linkedin-logo-box"><div class="linkedin-logo-fallback">${fallback}</div></div>`;
   }
 
@@ -358,7 +402,7 @@ function renderCV() {
               
               <!-- Center: Rounded Logo Badge + Company + Role -->
               <div class="flex items-center gap-3.5 flex-1 min-w-0">
-                ${getDynamicLogoHtml(exp.domain, exp.logoFallback, exp.color, exp.company)}
+                ${getDynamicLogoHtml(exp.domain, exp.logoFallback, exp.color, exp.company, exp.logoPath)}
                 <div class="min-w-0 flex-1">
                   <div class="text-xs font-mono text-[#666666] uppercase tracking-wider">${exp.company} · ${exp.contractType}</div>
                   <h3 class="text-sm font-bold text-[#111111] mt-0.5">${exp.role}</h3>
@@ -407,7 +451,7 @@ function renderCV() {
               
               <!-- Center: Rounded Logo Badge + School + Degree -->
               <div class="flex items-center gap-3.5 flex-1 min-w-0">
-                ${getDynamicLogoHtml(edu.domain, edu.logoFallback, edu.color, edu.school)}
+                ${getDynamicLogoHtml(edu.domain, edu.logoFallback, edu.color, edu.school, edu.logoPath)}
                 <div class="min-w-0 flex-1">
                   <div class="text-xs font-mono text-[#666666] uppercase tracking-wider">${edu.field} · ${edu.location}</div>
                   <h3 class="text-sm font-bold text-[#111111] mt-0.5">${edu.degree}</h3>
@@ -575,7 +619,7 @@ document.addEventListener('DOMContentLoaded', () => {
   renderBeliefs();
   renderMemo('memo-1');
   renderSourcing();
-  renderNotes();
+  initNotes();
   renderCV();
   handleHashChange();
   window.addEventListener('hashchange', handleHashChange);

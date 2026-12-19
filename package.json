@@ -1,0 +1,14 @@
+{
+  "name": "portfolio",
+  "private": true,
+  "scripts": {
+    "build": "tailwindcss -i css/tailwind.css -o css/utilities.css --minify",
+    "test": "node --test",
+    "test:browser": "node scripts/smoke.mjs",
+    "verify": "npm run build && npm test && npm run test:browser"
+  },
+  "devDependencies": {
+    "playwright-core": "1.66.1",
+    "tailwindcss": "3.4.19"
+  }
+}

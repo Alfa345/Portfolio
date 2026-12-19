@@ -541,6 +541,7 @@ const PORTFOLIO_DATA = {
         contractType: "Startup Sales",
         logoFallback: "VA",
         color: "#6366f1",
+        logoPath: "assets/cv/as_isep.jpg",
         description: "Full-cycle B2B SaaS sales inside Station F, the world's largest startup campus.",
         bullets: [
           "Managed end-to-end B2B sales cycles: outbound ICP prospecting, cold outreach sequences, technical qualification, and discovery calls.",
