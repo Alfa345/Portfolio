@@ -9,16 +9,7 @@
 
   const safeUrl = u => (/^https?:\/\//i.test(String(u || '')) ? esc(u) : '');
 
- const supabaseRepo = {
-  async list() {
-    const { data } = await supabase.from('portfolio_companies').select('*');
-    return data;
-  },
-  async upsert(record) {
-    const { data } = await supabase.from('portfolio_companies').upsert(record).select();
-    return data;
-  }
-};
+  const store = root.StorageRepository.createLocalStore();
 
   const state = {
     initialized: false,

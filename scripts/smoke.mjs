@@ -44,6 +44,17 @@ try {
       await page.waitForSelector(`#view-${route}.active`);
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${route} overflows at ${width}px`);
     }
+    await page.evaluate(() => { location.hash = 'market'; });
+    await page.waitForFunction(() => window.MarketDashboard && document.querySelector('#mkt-panel-briefing').textContent.trim());
+    const brief = page.locator('#research-brief');
+    await brief.getByRole('heading', { name: /France-first/ }).waitFor();
+    assert.ok(await brief.locator('a[href^="https://"]').count() >= 5);
+    await brief.getByRole('link', { name: 'Owkin financial diligence' }).click();
+    await page.waitForURL('**#memos/owkin');
+    await page.getByRole('heading', { name: 'Owkin', exact: true }).waitFor();
+    assert.match(await page.locator('#memo-content').textContent(), /Not disclosed/);
+    await page.getByRole('link', { name: 'Sourcing watchlist' }).click();
+    await page.locator('#sourcing-list').getByRole('link', { name: 'Owkin financial diligence' }).waitFor();
     await page.goto(new URL('../tools.html', import.meta.url).href);
     await page.locator('#val-pre').fill('12');
     assert.equal(await page.locator('#out-val-post').textContent(), '€14.00M');

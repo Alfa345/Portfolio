@@ -1,0 +1,53 @@
+// Public, reviewed editorial data only. Private intake stays outside the repo.
+const HEALTH_RESEARCH = {
+  date: '2026-12-19',
+  sources: {
+    has: ['HAS · PECAN eligibility and process', 'https://www.has-sante.fr/jcms/p_3376633/fr/dispositifs-medicaux-numeriques-la-prise-en-charge-anticipee'],
+    drees: ['DREES · 2024 health expenditure accounts', 'https://drees.solidarites-sante.gouv.fr/publications-communique-de-presse/panoramas-de-la-drees/les-depenses-de-sante-en-2024'],
+    eu: ['EUR-Lex · AI Act', 'https://eur-lex.europa.eu/eli/reg/2024/1689/oj/eng'],
+    fda: ['FDA · AI-enabled medical device guidance and listings', 'https://www.fda.gov/medical-devices/digital-health-center-excellence/artificial-intelligence-enabled-medical-devices'],
+    hsa: ['Singapore HSA · Digital health', 'https://www.hsa.gov.sg/medical-devices/digital-health'],
+    india: ['India CDSCO · Medical devices and diagnostics', 'https://cdsco.gov.in/opencms/opencms/en/Medical-Device-Diagnostics/Medical-Device-Diagnostics/'],
+    gemma: ['Google · MedGemma research models', 'https://developers.google.com/health-ai-developer-foundations/medgemma'],
+    claude: ['Anthropic · Claude for Healthcare', 'https://www.anthropic.com/news/healthcare-life-sciences'],
+    funding: ['Owkin · Funding FAQ', 'https://www.owkin.com/faqs/how-much-investment-has-owkin-recieved'],
+    sanofi: ['Owkin · June 2026 Sanofi K Pro announcement', 'https://www.owkin.com/newsfeed/owkin-to-build-ai-agents-as-part-of-a-multi-year-k-pro-collaboration-with-sanofi'],
+    bms: ['Owkin · June 2022 Bristol Myers Squibb release', 'https://www.owkin.com/newsfeed/owkin-announces-multi-year-clinical-data-science-strategic-collaboration-with-bristol-myers-squibb'],
+    partners: ['50 Partners · Portfolio', 'https://www.50partners.fr/startups/toutes'],
+    olva: ['Olva · Product overview', 'https://olva-medical.com/'],
+    doctor: ['Doctor.One · Patient support programs', 'https://www.doctor.one/en/pharma'],
+    boli: ['Boli Care · Product features', 'https://boli.care/fr/fonctionnalites/'],
+    surge: ['SurgeCare · Product overview', 'https://www.surge.care/'],
+    eclibrary: ['European Commission Library · Data guide', 'https://ec-europa-eu.libguides.com/startups-and-scaleups/data/find-more'],
+  },
+  brief: [
+    ['France & Europe · Reimbursement is not market size', 'DREES put French consumption of healthcare and medical goods at about €255bn in 2024. That is macro context, not a startup TAM. Screen digital devices for PECAN eligibility without assuming permanent reimbursement. For ambient documentation and billing automation, start with the actual buyer, budget, and measurable workflow ROI.', ['drees', 'has', 'eu', 'eclibrary']],
+    ['Regulatory benchmarks · US, Singapore, India', 'Use FDA listings for product-specific US precedents, HSA’s guidance for Singapore, and CDSCO for India. Do not copy a US clearance, payer model, or valuation into another geography. Compare intended use, local clinical evidence, buyer budget, and distribution separately.', ['fda', 'hsa', 'india']],
+    ['Clinical AI · Benchmark models, underwrite workflows', 'Track Claude and MedGemma as vendor and research signals, not authorization or clinical effectiveness. For diagnostic copilots, diligence external validation by site and subgroup, false negatives, clinician overrides, deployment costs, and post-deployment monitoring before extrapolating from a benchmark.', ['claude', 'gemma', 'fda']],
+    ['Transaction watch · Owkin / Sanofi', 'Owkin announced a five-year K Pro license with Sanofi in June 2026. Treat duration and named buyer as commercial signals. The release does not establish contract value, recurring revenue, margin, or cash runway. Separate the software license from milestones and equity financing.', ['sanofi', 'funding', 'bms']],
+  ],
+  leads: [
+    ['Owkin', 'Pharma research AI', 'Diligence', 'Reconcile recurring software, research services, and contingent milestone economics before pricing the company.', ['sanofi', 'funding']],
+    ['Olva', 'Electrophysiology', 'Watch', 'Compare per-case economics, reprocessing, and regulatory evidence. Product positioning is not clearance evidence.', ['olva']],
+    ['Doctor.One', 'Patient support', 'Watch', 'Identify sponsoring budget, paid cohorts, retention, and patient outcomes versus baseline.', ['doctor']],
+    ['Boli Care', 'Clinical workflows', 'Watch', 'Check workflow adoption in paid deployments and determine who pays for ongoing use.', ['boli']],
+    ['SurgeCare', 'Perioperative prediction', 'Watch', 'Request independent validation and assess whether the result changes a funded clinical decision.', ['surge']],
+  ],
+  ecosystem: [
+    ['50 Partners', 'French accelerator · Intake channel', 'Scan the portfolio for buyer and deployment signals. An accelerator listing does not establish financing or traction.', ['partners']],
+    ['European Commission Library', 'EU data · Market triangulation', 'Follow the data references to primary reports; retain cohort, period and financing definitions.', ['eclibrary']],
+  ],
+  owkin: {
+    decision: 'Diligence only. A multi-year pharma license merits a follow-up, but public evidence does not support a priced recommendation. No current insolvency, valuation, or runway conclusion.',
+    metrics: [
+      ['Capital raised', 'US$304.1m cumulative', 'Company FAQ; not current cash or recurring revenue.', ['funding']],
+      ['2026 Sanofi K Pro license', 'Five years; price not disclosed', 'Term announced by Owkin. Do not annualize an unknown value.', ['sanofi']],
+      ['2022 BMS agreement', 'US$80m combined upfront payment and equity; over US$100m potential milestones', 'Separate equity, cash consideration and contingent milestones. Do not treat combined amounts as revenue.', ['bms']],
+      ['ARR / growth / gross margin', 'Not disclosed in cited sources', 'ARR = 12 × recurring monthly run rate; growth = current / prior − 1; gross margin = (revenue − COGS) / revenue.', []],
+      ['Cash burn / runway', 'Not disclosed in cited sources', 'Runway in months = unrestricted cash / normalized monthly net cash burn; require positive burn and reconcile cash flow.', []],
+      ['Enterprise value / ARR multiple', 'Not disclosed in cited sources', 'EV = fully diluted equity value + debt − cash; EV/ARR requires a period-matched recurring denominator.', []],
+      ['Bottom-up TAM / SAM / SOM', 'Not supportable from cited disclosures', 'Size eligible buyers × verified annual price, restrict to reachable buyers, then apply a defensible capture rate.', []],
+    ],
+    requests: 'Obtain entity-level accounts reconciled to consolidated results, monthly recurring revenue by customer, contract schedules and milestone triggers, delivery and compute COGS, unrestricted cash, debt, and a fully diluted cap table including preference terms. Build comparables only after separating software from services and risk-sharing economics.',
+  },
+};

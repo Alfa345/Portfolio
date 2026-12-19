@@ -49,7 +49,7 @@ function navigateTo(route) {
   const parts = clean.split('/');
   const page = VALID_PAGES.includes(parts[0]) ? parts[0] : 'home';
 
-  if (page === 'memos' && parts[1] && PORTFOLIO_DATA.memos.some(m => m.id === parts[1])) {
+  if (page === 'memos' && parts[1] && (parts[1] === 'owkin' || PORTFOLIO_DATA.memos.some(m => m.id === parts[1]))) {
     activeMemoId = parts[1];
   }
   const linkedNote = page === 'notes' && PORTFOLIO_DATA.notes.find(n => n.id === parts[1]);
@@ -131,16 +131,19 @@ function switchMemo(id) {
 }
 
 function renderMemo(id) {
-  const memo = PORTFOLIO_DATA.memos.find(m => m.id === id) || PORTFOLIO_DATA.memos[0];
-  if (!memo) return;
-  activeMemoId = memo.id;
-
-  document.querySelectorAll('[data-memo-tab]').forEach(btn => {
-    btn.classList.toggle('active', btn.dataset.memoTab === memo.id);
+  const target = id === 'owkin' ? id : (PORTFOLIO_DATA.memos.find(m => m.id === id) || PORTFOLIO_DATA.memos[0])?.id;
+  activeMemoId = target;
+  document.querySelectorAll('[data-memo-tab]').forEach(tab => {
+    const active = tab.dataset.memoTab === target;
+    tab.classList.toggle('active', active);
+    if (active) tab.setAttribute('aria-current', 'page');
+    else tab.removeAttribute('aria-current');
   });
-
   const container = document.getElementById('memo-content');
   if (!container) return;
+  if (target === 'owkin') return renderOwkinMemo(container);
+  const memo = PORTFOLIO_DATA.memos.find(m => m.id === id) || PORTFOLIO_DATA.memos[0];
+  if (!memo) return;
 
   container.innerHTML = `
     <div class="box p-6 mb-6">
@@ -175,7 +178,7 @@ function printActiveMemo() {
   const memoContent = document.getElementById('memo-content');
   const printEl = document.getElementById('print-container');
   if (!memoContent || !printEl) return;
-  printEl.innerHTML = `<div style="margin-bottom:16px; border-bottom:1px solid #d4d4d4; padding-bottom:8px;"><div style="font-family:monospace; font-size:10px; text-transform:uppercase;">Ruben Legrandjacques · Investment Memo Template</div></div>${memoContent.innerHTML}`;
+  printEl.innerHTML = `<div style="margin-bottom:16px; border-bottom:1px solid #d4d4d4; padding-bottom:8px;"><div style="font-family:monospace; font-size:10px; text-transform:uppercase;">Ruben Legrandjacques · Investment Memo</div></div>${memoContent.innerHTML}`;
   window.print();
 }
 
@@ -618,7 +621,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initBackToTop();
   renderBeliefs();
   renderMemo('memo-1');
-  renderSourcing();
+  renderResearch();
   initNotes();
   renderCV();
   handleHashChange();

@@ -1,0 +1,11 @@
+{
+  "currency": "USD",
+  "asOf": "2026-12-19",
+  "scenario": "Public-source only; financial calculation inputs not disclosed in cited sources",
+  "sources": [
+    "https://www.owkin.com/faqs/how-much-investment-has-owkin-recieved",
+    "https://www.owkin.com/newsfeed/owkin-to-build-ai-agents-as-part-of-a-multi-year-k-pro-collaboration-with-sanofi",
+    "https://www.owkin.com/newsfeed/owkin-announces-multi-year-clinical-data-science-strategic-collaboration-with-bristol-myers-squibb"
+  ],
+  "inputs": {}
+}
