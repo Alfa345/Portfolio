@@ -10,3 +10,4 @@ notes/
 .clinerules/
 memory-bank/
 node_modules/
+.env*
