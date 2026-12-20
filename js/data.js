@@ -346,14 +346,8 @@ const PORTFOLIO_DATA = {
     ]
   },
 
-  vcDeals: [
-    { id: "deal-01", company: "Nabla", country: "FR", subsector: "Hospital Technology", stage: "Series B", amount: 24, currency: "USD", amountEurM: 22.1, date: "2025-06-15", investors: ["Cathay Innovation", "Khosla Ventures", "Elaia"], leadInvestor: "Cathay Innovation", isExit: false, sourceUrl: "https://www.nabla.ai/funding" },
-    { id: "deal-02", company: "Owkin", country: "FR", subsector: "AI in Healthcare", stage: "Series C", amount: 45, currency: "USD", amountEurM: 41.4, date: "2025-03-10", investors: ["Bpifrance Large Venture", "Fidelity", "Google Ventures"], leadInvestor: "Bpifrance Large Venture", isExit: false, sourceUrl: "https://www.owkin.com/funding" },
-    { id: "deal-03", company: "Doctario", country: "FR", subsector: "Hospital Technology", stage: "Series A", amount: 12, currency: "EUR", amountEurM: 12.0, date: "2025-09-20", investors: ["Kurma Partners", "Bpifrance Digital Venture"], leadInvestor: "Kurma Partners", isExit: false, sourceUrl: "https://www.doctario.com/funding" },
-    { id: "deal-04", company: "Resilience Care", country: "FR", subsector: "Remote Patient Monitoring", stage: "Series B", amount: 25, currency: "EUR", amountEurM: 25.0, date: "2025-11-05", investors: ["Sofinnova Partners", "Omnes Capital"], leadInvestor: "Sofinnova Partners", isExit: false, sourceUrl: "https://www.resiliencecare.com/funding" },
-    { id: "deal-05", company: "Oviva", country: "DE", subsector: "Digital Health", stage: "Series C", amount: 80, currency: "USD", amountEurM: 73.6, date: "2025-05-18", investors: ["Temasek", "Sofinnova Partners"], leadInvestor: "Temasek", isExit: false, sourceUrl: "https://www.oviva.com/funding" },
-    { id: "deal-06", company: "MindMaze", country: "CH", subsector: "Diagnostics", stage: "Series D", amount: 105, currency: "USD", amountEurM: 96.6, date: "2025-07-22", investors: ["Hinduja Group", "Alpha Wave Global"], leadInvestor: "Hinduja Group", isExit: false, sourceUrl: "https://www.mindmaze.com/funding" }
-  ],
+  // Only user-imported, attributed deals feed the financing dashboard.
+  vcDeals: [],
 
   portfolioCompanies: [
     {
@@ -374,6 +368,14 @@ const PORTFOLIO_DATA = {
   marketMap: [],
 
   notes: [
+    {
+      id: "who-reads-the-alert", order: "Field note", category: "Learning",
+      title: "Who reads the alert?",
+      summary: "The question I’d ask before looking at a remote monitoring dashboard.",
+      body: `<p>Imagine a patient reporting a new symptom from home on Friday evening. As an engineer, I’m curious about how the software spots a change. If it were someone in my family, I’d want to know when somebody would call.</p>
+             <p class="mt-3">That changes the conversation I’d like to have with a founder. Walk me through one alert, from the patient’s phone to the person who can act. What happens when that person is off shift? And when the alert turns out to be nothing, whose time did it take to find out?</p>
+             <p class="mt-3">That’s why my <a href="#sourcing" class="editorial-link">sourcing notebook</a> starts with questions. I’d learn more from that one handoff than from another slide about the size of the market.</p>`
+    },
     {
       id: "conversations-alumni-founders",
       order: "01",

@@ -1,7 +1,7 @@
 // js/app.js — Core Application Router & View Controller
 const VALID_PAGES = ['home', 'market', 'beliefs', 'memos', 'sourcing', 'notes', 'cv', 'coffee'];
-let activeMemoId = 'memo-1';
-let activeNoteId = 'conversations-alumni-founders';
+let activeMemoId = 'owkin';
+let activeNoteId = 'who-reads-the-alert';
 let activeNoteCategory = 'All';
 let coffeeState = { type: 'Coffee' };
 
@@ -49,9 +49,7 @@ function navigateTo(route) {
   const parts = clean.split('/');
   const page = VALID_PAGES.includes(parts[0]) ? parts[0] : 'home';
 
-  if (page === 'memos' && parts[1] && (parts[1] === 'owkin' || PORTFOLIO_DATA.memos.some(m => m.id === parts[1]))) {
-    activeMemoId = parts[1];
-  }
+  if (page === 'memos') activeMemoId = parts[1] || 'owkin';
   const linkedNote = page === 'notes' && PORTFOLIO_DATA.notes.find(n => n.id === parts[1]);
 
   document.querySelectorAll('.page-view').forEach(sec => {
@@ -132,14 +130,8 @@ function scrollToBeliefSection(id) {
 }
 
 // ---------- MEMOS ----------
-function switchMemo(id) {
-  if (!PORTFOLIO_DATA.memos.some(m => m.id === id)) return;
-  activeMemoId = id;
-  window.location.hash = `#memos/${id}`;
-}
-
 function renderMemo(id) {
-  const target = id === 'owkin' ? id : (PORTFOLIO_DATA.memos.find(m => m.id === id) || PORTFOLIO_DATA.memos[0])?.id;
+  const target = Object.hasOwn(HEALTH_RESEARCH.memos, id) ? id : 'owkin';
   activeMemoId = target;
   document.querySelectorAll('[data-memo-tab]').forEach(tab => {
     const active = tab.dataset.memoTab === target;
@@ -149,32 +141,7 @@ function renderMemo(id) {
   });
   const container = document.getElementById('memo-content');
   if (!container) return;
-  if (target === 'owkin') return renderOwkinMemo(container);
-  const memo = PORTFOLIO_DATA.memos.find(m => m.id === id) || PORTFOLIO_DATA.memos[0];
-  if (!memo) return;
-
-  container.innerHTML = `
-    <div class="box p-6 mb-6">
-      <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-        <span class="font-mono-label text-xs uppercase tracking-wider text-[#666666]">${memo.sector}</span>
-        <span class="font-mono-label text-xs px-2 py-0.5 border hairline text-[#666666]">${memo.status}</span>
-      </div>
-      <h2 class="text-xl font-semibold text-[#111111] tracking-tight mb-4">${memo.company}</h2>
-      <div class="grid grid-cols-2 sm:grid-cols-3 gap-4 pt-4 border-t hairline text-xs">
-        <div><div class="font-mono-label text-[11px] uppercase text-[#666666]">Date</div><div class="text-[#666666] mt-0.5">${memo.date}</div></div>
-        <div><div class="font-mono-label text-[11px] uppercase text-[#666666]">Author</div><div class="text-[#111111] mt-0.5">Ruben Legrandjacques</div></div>
-        <div><div class="font-mono-label text-[11px] uppercase text-[#666666]">Source</div><div class="text-[#666666] mt-0.5">Personal IC Memo</div></div>
-      </div>
-    </div>
-    <div class="space-y-4">
-      ${memo.sections.map(heading => `
-        <section class="box-white p-5">
-          <h3 class="text-sm font-semibold text-[#111111] mb-1.5">${heading}</h3>
-          <p class="text-xs text-[#666666] italic">Ready for personal research, primary data, and investment analysis.</p>
-        </section>
-      `).join('')}
-    </div>
-  `;
+  renderInvestmentMemo(container, target);
 }
 
 function copyMemoLink() {
@@ -374,7 +341,6 @@ document.addEventListener('DOMContentLoaded', () => {
   initFundPersonalization();
   initBackToTop();
   renderBeliefs();
-  renderMemo('memo-1');
   renderResearch();
   initNotes();
   handleHashChange();

@@ -1,0 +1,13 @@
+# The project serves its root. Keep private intake and local tooling out.
+.git/
+.env*
+*.pem
+*.key
+AGENTS.md
+notes/
+memory-bank/
+.clinerules*
+docs/
+scripts/
+test/
+node_modules/
