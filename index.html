@@ -310,33 +310,118 @@
         <article id="note-reader" tabindex="-1" class="md:col-span-7 box p-6 scroll-mt-20"></article>
       </div>
     </section>
-<!-- ==================== VIEW: CV ==================== -->
-    <section id="view-cv" class="page-view max-w-4xl mx-auto">
-      <div class="flex flex-wrap items-baseline justify-between gap-3 mb-4">
-        <div>
-          <p class="font-mono-label text-xs uppercase tracking-widest text-[#666666] mb-1">CURRICULUM VITAE</p>
-          <h1 class="text-2xl font-semibold text-[#111111]">Experience, Projects &amp; Background</h1>
-        </div>
-        <div class="flex flex-wrap items-center gap-2">
-          <a href="https://www.linkedin.com/in/legrandjacques-ruben/" target="_blank" rel="noopener"
-            class="btn-solid px-3.5 py-1.5 text-xs font-mono-label inline-flex items-center gap-1.5">
-            LinkedIn Profile ↗
-          </a>
-          <button type="button" onclick="printCV()" class="btn-outline px-3.5 py-1.5 text-xs font-mono-label">Print PDF</button>
-        </div>
-      </div>
 
-      <!-- LinkedIn Filter Navigation Pills -->
-      <div class="flex flex-wrap gap-1.5 mb-6">
-        <button type="button" data-cv-filter="All" onclick="setCvSection('All')" class="pill-btn active px-3 py-1 text-xs font-mono-label">All Sections</button>
-        <button type="button" data-cv-filter="Experience" onclick="setCvSection('Experience')" class="pill-btn px-3 py-1 text-xs font-mono-label">Experience</button>
-        <button type="button" data-cv-filter="Education" onclick="setCvSection('Education')" class="pill-btn px-3 py-1 text-xs font-mono-label">Education</button>
-        <button type="button" data-cv-filter="Awards" onclick="setCvSection('Awards')" class="pill-btn px-3 py-1 text-xs font-mono-label">Honors &amp; Awards</button>
-        <button type="button" data-cv-filter="Media" onclick="setCvSection('Media')" class="pill-btn px-3 py-1 text-xs font-mono-label">Podcasts &amp; Media</button>
-        <button type="button" data-cv-filter="Activities" onclick="setCvSection('Activities')" class="pill-btn px-3 py-1 text-xs font-mono-label">Athletics</button>
-      </div>
-
-      <div id="cv-printable"></div>
+    <!-- ==================== VIEW: CV ==================== -->
+    <section id="view-cv" class="page-view max-w-4xl mx-auto" aria-label="Curriculum vitae">
+      <nav class="cv-index font-mono-label" aria-label="CV sections">
+        <a href="#cv/experience">Experience</a>
+        <a href="#cv/education">Education</a>
+        <a href="#cv/awards">Awards</a>
+        <a href="#cv/activities">Activities</a>
+        <a href="#cv/media">Media</a>
+      </nav>
+      <section id="cv-experience" tabindex="-1">
+        <h2>Experience</h2>
+        <article class="cv-row">
+          <img src="assets/cv/juniorisep.jpg" alt="" width="56" height="56">
+          <div>
+            <h3>Project Manager &amp; Head of Marketing</h3>
+            <p>Junior ISEP</p>
+            <p class="cv-dates">Sep 2024 – Jun 2026 · Paris, France</p>
+            <ul>
+              <li>Secured €18,000 in signed contracts through outbound prospecting and tailored proposals.</li>
+              <li>Managed 27 project managers, overseeing recruitment, training and sales performance.</li>
+              <li>Led marketing across LinkedIn, Google Ads, search and events.</li>
+            </ul>
+          </div>
+        </article>
+        <article class="cv-row">
+          <div>
+            <h3>AI Business Development Engineer</h3>
+            <p>Vigie AI</p>
+            <p class="cv-dates">Jun – Dec 2025 · Station F, Paris</p>
+            <ul>
+              <li>Managed the sales cycle for AI solutions, from prospecting to negotiation and closing.</li>
+              <li>Worked with engineers to identify where AI could address clients’ business needs and explain the value of each solution.</li>
+            </ul>
+          </div>
+        </article>
+      </section>
+      <section id="cv-education" tabindex="-1">
+        <h2>Education</h2>
+        <article class="cv-row">
+          <div class="cv-pair">
+            <img src="assets/cv/uparis.jpg" alt="" width="56" height="56">
+            <img src="assets/cv/artsetmetiers.jpg" alt="" width="56" height="56">
+          </div>
+          <div>
+            <h3>Université Paris Cité &amp; Arts et Métiers</h3>
+            <p>M.Sc. in Biomedical Engineering · e-Health</p>
+            <p class="cv-dates">Sep 2025 – Jul 2027 (expected) · Paris, France</p>
+            <p class="cv-detail">Connected medical devices, physiological signal processing and AI in healthcare.</p>
+          </div>
+        </article>
+        <article class="cv-row">
+          <img src="assets/cv/isep.jpg" alt="" width="56" height="56">
+          <div>
+            <h3>Institut Supérieur d’Électronique de Paris (ISEP)</h3>
+            <p>Diplôme d’Ingénieur · Biomedical Engineering &amp; e-Health</p>
+            <p class="cv-dates">Sep 2024 – Jul 2027 (expected) · Paris, France</p>
+            <p class="cv-detail">Embedded systems, signal acquisition and processing, and software development in C, C++ and Python.</p>
+          </div>
+        </article>
+        <article class="cv-row">
+          <img src="assets/cv/ctu.jpg" alt="" width="56" height="56">
+          <div>
+            <h3>Czech Technical University in Prague</h3>
+            <p>Six-month exchange</p>
+          </div>
+        </article>
+      </section>
+      <section id="cv-awards" tabindex="-1">
+        <h2>Honors &amp; Awards</h2>
+        <div class="cv-awards">
+          <article>
+            <p class="font-mono-label">Finalist · Junior ISEP</p>
+            <h3>AI &amp; Innovation</h3>
+            <p>Saint-Gobain</p>
+          </article>
+          <article>
+            <p class="font-mono-label">Finalist · Junior ISEP</p>
+            <h3>Best Business Development</h3>
+            <p>ALTEN</p>
+          </article>
+        </div>
+      </section>
+      <section id="cv-activities" tabindex="-1">
+        <h2>Athletics &amp; Extracurricular Activities</h2>
+        <article class="cv-row">
+          <img src="assets/cv/as_isep.jpg" alt="" width="56" height="56">
+          <div>
+            <h3>Head of Combat Sports Club</h3>
+            <p>AS ISEP · ISEP Sports Association</p>
+            <p class="cv-dates">Sep 2024 – 2026</p>
+            <p class="cv-detail">Led weekly boxing, MMA and sparring sessions for 15+ members and coordinated club logistics.</p>
+          </div>
+        </article>
+        <dl class="cv-sports">
+          <div><dt>Climbing</dt><dd>Departmental champion · Five years of competition</dd></div>
+          <div><dt>Chess</dt><dd>Competitive club play</dd></div>
+          <div><dt>Jiu-jitsu</dt><dd>Two years at Gracie Barra</dd></div>
+          <div><dt>Triathlon</dt><dd>One year of training</dd></div>
+        </dl>
+      </section>
+      <section id="cv-media" tabindex="-1">
+        <h2>Media &amp; Writing</h2>
+        <article class="cv-row">
+          <img src="assets/cv/chronix.jpg" alt="" width="56" height="56">
+          <div>
+            <h3><a class="editorial-link" href="https://podcasts.apple.com/fr/podcast/chronix-le-podcast-de-junior-isep/id1738740263">Chronix — Le Podcast de Junior ISEP ↗</a></h3>
+            <p class="cv-dates">Season 3</p>
+          </div>
+        </article>
+        <p class="cv-writing"><a class="editorial-link" href="https://juniorisep.com/blog">Junior ISEP blog ↗</a> · Generative engine optimization and shadow IT</p>
+      </section>
     </section>
 
     <!-- ==================== VIEW: GET IN TOUCH ==================== -->
