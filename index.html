@@ -307,128 +307,181 @@
       </div>
     </section>
 
+
     <!-- ==================== VIEW: CV ==================== -->
-    <section id="view-cv" class="page-view max-w-4xl mx-auto" aria-label="Curriculum vitae">
-      <nav class="cv-index font-mono-label" aria-label="CV sections">
-        <a href="#cv/education">Education</a>
-        <a href="#cv/media">Media</a>
-        <a href="#cv/awards">Awards</a>
-        <a href="#cv/activities">Activities</a>
-        <a href="#cv/experience">Experience</a>
-      </nav>
-      <section id="cv-education" tabindex="-1">
-        <h2>Education</h2>
-        <article class="cv-row">
-          <div class="cv-pair">
-            <img src="assets/cv/uparis.jpg" alt="" width="56" height="56">
-            <img src="assets/cv/artsetmetiers.jpg" alt="" width="56" height="56">
-          </div>
-          <div>
-            <h3>Université Paris Cité &amp; Arts et Métiers</h3>
-            <p>M.Sc. in Biomedical Engineering · e-Health</p>
-            <p class="cv-dates">Sep 2025 – Jul 2027 (expected) · Paris, France</p>
-            <p class="cv-detail">Connected medical devices, physiological signal processing and AI in healthcare.</p>
-          </div>
-        </article>
-        <article class="cv-row">
-          <img src="assets/cv/isep.jpg" alt="" width="56" height="56">
-          <div>
-            <h3>Institut Supérieur d’Électronique de Paris (ISEP)</h3>
-            <p>Diplôme d’Ingénieur · Biomedical Engineering &amp; e-Health</p>
-            <p class="cv-dates">Sep 2024 – Jul 2027 (expected) · Paris, France</p>
-            <p class="cv-detail">Embedded systems, signal acquisition and processing, and software development in C, C++ and Python.</p>
-          </div>
-        </article>
-        <article class="cv-row">
-          <img src="assets/cv/ctu.jpg" alt="" width="56" height="56">
-          <div>
-            <h3>Czech Technical University in Prague</h3>
-            <p>Six-month exchange</p>
-          </div>
-        </article>
-      </section>
-      <section id="cv-media" tabindex="-1">
-        <h2>Media &amp; Writing</h2>
-        <article class="cv-row">
-          <img src="assets/cv/chronix.jpg" alt="" width="56" height="56">
-          <div>
-            <h3><a class="editorial-link" href="https://podcasts.apple.com/fr/podcast/chronix-le-podcast-de-junior-isep/id1738740263">Chronix — Le Podcast de Junior ISEP ↗</a></h3>
-            <p class="cv-dates">Season 3</p>
-          </div>
-        </article>
-        <article class="cv-row">
-          <div class="w-14 flex-shrink-0"></div>
-          <div>
-            <p class="cv-writing"><a class="editorial-link" href="https://juniorisep.com/blog">Junior ISEP blog ↗</a> · Generative engine optimization and shadow IT</p>
-          </div>
-        </article>
-      </section>
-      <section id="cv-awards" tabindex="-1">
-        <h2>Honors &amp; Awards</h2>
-        <article class="cv-row">
-          <img src="assets/cv/saint-gobain.png" alt="" width="56" height="56">
-          <div>
-            <h3>AI &amp; Innovation</h3>
-            <p>Saint-Gobain · Finalist (Junior ISEP)</p>
-            <p class="cv-detail">Participated in the final pitch for innovative AI solutions.</p>
-          </div>
-        </article>
-        <article class="cv-row">
-          <img src="assets/cv/alten.png" alt="" width="56" height="56">
-          <div>
-            <h3>Best Business Development</h3>
-            <p>ALTEN · Finalist (Junior ISEP)</p>
-            <p class="cv-detail">Brainstorming, strategy, and business development for engineering consulting.</p>
-          </div>
-        </article>
-      </section>
-      <section id="cv-activities" tabindex="-1">
-        <h2>Athletics &amp; Extracurricular Activities</h2>
-        <article class="cv-row">
-          <img src="assets/cv/as_isep.jpg" alt="" width="56" height="56">
-          <div>
-            <h3>Head of Combat Sports Club</h3>
-            <p>AS ISEP · ISEP Sports Association</p>
-            <p class="cv-dates">Sep 2024 – 2026</p>
-            <p class="cv-detail">Led weekly boxing, MMA and sparring sessions for 15+ members and coordinated club logistics.</p>
-          </div>
-        </article>
-        <dl class="cv-sports">
-          <div><dt>Climbing</dt><dd>Departmental champion · Five years of competition</dd></div>
-          <div><dt>Chess</dt><dd>Competitive club play</dd></div>
-          <div><dt>Jiu-jitsu</dt><dd>Two years at Gracie Barra</dd></div>
-          <div><dt>Triathlon</dt><dd>One year of training</dd></div>
-        </dl>
-      </section>
-      <section id="cv-experience" tabindex="-1">
-        <h2>Experience</h2>
-        <article class="cv-row">
-          <img src="assets/cv/juniorisep.jpg" alt="" width="56" height="56">
-          <div>
-            <h3>Project Manager &amp; Head of Marketing</h3>
-            <p>Junior ISEP</p>
-            <p class="cv-dates">Sep 2024 – Jun 2026 · Paris, France</p>
-            <ul>
-              <li>Secured €18,000 in signed contracts through outbound prospecting and tailored proposals.</li>
-              <li>Managed 27 project managers, overseeing recruitment, training and sales performance.</li>
-              <li>Led marketing across LinkedIn, Google Ads, search and events.</li>
-            </ul>
-          </div>
-        </article>
-        <article class="cv-row">
-          <img src="assets/cv/incubateurhec.jpg" alt="" width="56" height="56">
-          <div>
-            <h3>AI Business Development Engineer</h3>
-            <p>Incubateur HEC Paris</p>
-            <p class="cv-dates">Jun – Dec 2025 · Station F, Paris</p>
-            <ul>
-              <li>Managed the sales cycle for AI solutions, from prospecting to negotiation and closing.</li>
-              <li>Worked with engineers to identify where AI could address clients’ business needs and explain the value of each solution.</li>
-            </ul>
-          </div>
-        </article>
-      </section>
-    </section>
+<section id="view-cv" class="page-view max-w-4xl mx-auto" aria-label="Curriculum vitae">
+
+  <!-- Navigation Menu -->
+  <nav class="cv-index font-mono-label" aria-label="CV sections">
+    <a href="#cv-education">Education</a>
+    <a href="#cv-experience">Experience</a>
+    <a href="#cv-media">Media</a>
+    <a href="#cv-awards">Awards</a>
+    <a href="#cv-activities">Activities</a>
+  </nav>
+
+  <!-- ==================== 1. EDUCATION ==================== -->
+  <section id="cv-education" tabindex="-1">
+    <h2>Education</h2>
+
+    <!-- Université Paris Cité -->
+    <article class="cv-row">
+      <img src="assets/cv/uparis.jpg" alt="Université Paris Cité logo" width="56" height="56">
+      <div>
+        <h3>Université Paris Cité</h3>
+        <p>Master of Science (M.Sc.) in Biomedical Engineering (BME) – e-Health Specialization</p>
+        <p class="cv-dates">Sep 2025 – Sep 2027 · Paris, France</p>
+      </div>
+    </article>
+
+    <!-- Arts et Métiers -->
+    <article class="cv-row">
+      <img src="assets/cv/artsetmetiers.jpg" alt="Arts et Métiers logo" width="56" height="56">
+      <div>
+        <h3>Arts et Métiers - École Nationale Supérieure d'Arts et Métiers</h3>
+        <p>Master of Science (M.Sc.) – Biomedical Engineering (Master BME Paris)</p>
+        <p class="cv-dates">Sep 2025 – Jul 2027 · Paris, France</p>
+        <p class="cv-detail">Joint Master's program co-accredited by Université Paris Cité and Arts et Métiers (e-Health Specialization).</p>
+      </div>
+    </article>
+
+    <!-- ISEP -->
+    <article class="cv-row">
+      <img src="assets/cv/isep.jpg" alt="ISEP logo" width="56" height="56">
+      <div>
+        <h3>Isep - École d'ingénieurs du numérique</h3>
+        <p>Master of Engineering – Biomedical Engineering &amp; e-Health Track</p>
+        <p class="cv-dates">Sep 2022 – May 2027 · Paris, France</p>
+        <p class="cv-detail">
+          L’ISEP (Institut Supérieur d’Électronique de Paris) est une grande école d’ingénieurs française spécialisée dans les domaines du numérique : informatique, électronique, télécommunications, cybersécurité, intelligence artificielle et data. Située au cœur de Paris, l’ISEP forme des ingénieurs polyvalents, innovants et tournés vers l’international.
+        </p>
+      </div>
+    </article>
+
+    <!-- CTU Prague -->
+    <article class="cv-row">
+      <img src="assets/cv/ctu.jpg" alt="Czech Technical University logo" width="56" height="56">
+      <div>
+        <h3>Faculty of Electrical Engineering, Czech Technical University in Prague</h3>
+        <p>Exchange Semester, Engineering</p>
+        <p class="cv-dates">Feb 2024 – Jul 2024 · Prague, Czech Republic</p>
+        <p class="cv-dates"><strong>Grade:</strong> Graduated with Honours – Final GPA: 15.4/20</p>
+        <p class="cv-detail"><strong>Relevant coursework and projects:</strong></p>
+        <ul>
+          <li>Designed a network infrastructure as part of a telecommunications project, covering network architecture, protocols, and security (firewalls).</li>
+          <li>Web Development: Built interactive websites using HTML, CSS, and JavaScript.</li>
+          <li>Software Development: Developed digital board games using Python and Java.</li>
+          <li>Technical Coursework: Linux (CLI, file systems), Network Architecture (TCP/IP, OSI model).</li>
+          <li>Cybersecurity: Cryptography, OpenVAS, Nmap, firewalls, SSL/TLS, etc.</li>
+        </ul>
+        <p class="cv-detail">Gained valuable international experience in a multicultural engineering environment, strengthening technical and cross-cultural skills.</p>
+      </div>
+    </article>
+  </section>
+
+  <!-- ==================== 2. EXPERIENCE ==================== -->
+  <section id="cv-experience" tabindex="-1">
+    <h2>Experience</h2>
+
+    <!-- Junior ISEP -->
+    <article class="cv-row">
+      <img src="assets/cv/juniorisep.jpg" alt="Junior ISEP logo" width="56" height="56">
+      <div>
+        <h3>Head of Sales &amp; Marketing</h3>
+        <p>Junior ISEP · Permanent</p>
+        <p class="cv-dates">Oct 2024 – May 2026 · 1 yr 8 mos · Paris, France · On-site</p>
+        <ul>
+          <li>Ranked among the Top 3 Junior Enterprises in France, with 40 years of experience in developing student talent and supporting companies in their digital transformation (+€240K turnover in 2025).</li>
+          <li>Managed a team of 27 Project Managers, overseeing recruitment, training, and commercial performance.</li>
+          <li>Designed and implemented the end-to-end marketing strategy across LinkedIn, Google Ads, SEO, and events, aligned with business growth objectives.</li>
+          <li>Oversaw business development, contract negotiations, project monitoring across multiple industries, and project documentation and archiving.</li>
+          <li><strong>Awards:</strong> Finalist – Saint-Gobain AI &amp; Innovation Award; Finalist – Alten Best Business Development Award.</li>
+        </ul>
+      </div>
+    </article>
+
+    <!-- Incubateur HEC Paris -->
+    <article class="cv-row">
+      <img src="assets/cv/incubateurhec.jpg" alt="Incubateur HEC Paris logo" width="56" height="56">
+      <div>
+        <h3>AI Business Development Engineer</h3>
+        <p>Incubateur HEC Paris · Internship</p>
+        <p class="cv-dates">Jun 2025 – Dec 2025 · 7 mos · Station F, Paris · On-site</p>
+        <ul>
+          <li>Managed the full B2B sales cycle for AI solutions, from outbound prospecting to negotiation and deal closing across diverse industry verticals.</li>
+          <li>Partnered with engineering teams to identify high-impact AI use cases and structure complex solution-selling strategies.</li>
+          <li>Streamlined sales workflows and helped scale the commercial strategy of a fast-growing Station F startup.</li>
+        </ul>
+      </div>
+    </article>
+  </section>
+
+  <!-- ==================== 3. MEDIA & WRITING ==================== -->
+  <section id="cv-media" tabindex="-1">
+    <h2>Media &amp; Writing</h2>
+    <article class="cv-row">
+      <img src="assets/cv/chronix.jpg" alt="Chronix Podcast logo" width="56" height="56">
+      <div>
+        <h3><a class="editorial-link" href="https://podcasts.apple.com/fr/podcast/chronix-le-podcast-de-junior-isep/id1738740263" target="_blank" rel="noopener">Chronix (Season 3) – The Official Junior ISEP Podcast ↗</a></h3>
+        <p class="cv-dates">Executive Producer &amp; Host · Available on Spotify, Deezer &amp; Apple Podcasts</p>
+        <p class="cv-detail">Executive produced and hosted Season 3 of Chronix: 4 episodes exploring Artificial Intelligence, entrepreneurship, and tech careers with inspiring founders and industry leaders.</p>
+      </div>
+    </article>
+    <article class="cv-row">
+      <div class="w-14 flex-shrink-0"></div>
+      <div>
+        <p class="cv-writing"><a class="editorial-link" href="https://juniorisep.com/blog" target="_blank" rel="noopener">Junior ISEP blog ↗</a> · Generative engine optimization and shadow IT</p>
+      </div>
+    </article>
+  </section>
+
+  <!-- ==================== 4. HONORS & AWARDS ==================== -->
+  <section id="cv-awards" tabindex="-1">
+    <h2>Honors &amp; Awards</h2>
+    <article class="cv-row">
+      <img src="assets/cv/saint-gobain.png" alt="Saint-Gobain logo" width="56" height="56">
+      <div>
+        <h3>AI &amp; Innovation</h3>
+        <p>Saint-Gobain · Finalist (Junior ISEP)</p>
+        <p class="cv-detail">Participated in the final pitch for innovative AI solutions.</p>
+      </div>
+    </article>
+    <article class="cv-row">
+      <img src="assets/cv/alten.png" alt="ALTEN logo" width="56" height="56">
+      <div>
+        <h3>Best Business Development</h3>
+        <p>ALTEN · Finalist (Junior ISEP)</p>
+        <p class="cv-detail">Brainstorming, strategy, and business development for engineering consulting.</p>
+      </div>
+    </article>
+  </section>
+
+  <!-- ==================== 5. ATHLETICS & EXTRACURRICULAR ==================== -->
+  <section id="cv-activities" tabindex="-1">
+    <h2>Athletics &amp; Extracurricular Activities</h2>
+    <article class="cv-row">
+      <img src="assets/cv/as_isep.jpg" alt="AS ISEP logo" width="56" height="56">
+      <div>
+        <h3>Head of Combat Sports Club</h3>
+        <p>Association Sportive de l'ISEP · Volunteer</p>
+        <p class="cv-dates">Sep 2024 – Sep 2025 · 1 yr 1 mo · Paris, France · On-site</p>
+        <ul>
+          <li>Led weekly boxing, MMA, and sparring sessions (15+ members); oversaw logistics and internal communications.</li>
+          <li>Designed structured training programs fostering teamwork, discipline, and resilience.</li>
+        </ul>
+      </div>
+    </article>
+
+    <dl class="cv-sports">
+      <div><dt>Climbing</dt><dd>Departmental champion · Five years of competition</dd></div>
+      <div><dt>Chess</dt><dd>Competitive club play</dd></div>
+      <div><dt>Jiu-jitsu</dt><dd>Two years at Gracie Barra</dd></div>
+      <div><dt>Triathlon</dt><dd>One year of training</dd></div>
+    </dl>
+  </section>
+
+</section>
+<!-- ==================== END VIEW: CV ==================== -->
 
     <!-- ==================== VIEW: GET IN TOUCH ==================== -->
     <section id="view-coffee" class="page-view max-w-3xl mx-auto">
