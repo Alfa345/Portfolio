@@ -1,0 +1,99 @@
+/* Shared coverage and ARR figures. SVG paint does not inherit text color. */
+#view-market, #ue-visual-chart { --caption: #97aec9; }
+[data-theme=light] :is(#view-market, #ue-visual-chart) { --caption: #475b74; }
+#view-market { --muted: var(--caption); }
+#research-title { margin-bottom: 1rem; }
+#research-brief .grid { gap: 1rem; }
+#research-brief article { display: flex; flex-direction: column; padding: clamp(1rem, 2vw, 1.35rem); }
+#research-brief article p:last-child { margin-top: auto; padding-top: 1rem; font-size: .8125rem; }
+#research-brief a.underline { text-underline-offset: 3px; }
+#research-brief a.underline:is(:hover, :focus-visible), #view-market summary:hover { color: var(--cyan); }
+
+.rv-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 2rem 0 0;
+  padding: 1.25rem 0;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-bottom: 0;
+}
+.rv-stat { display: grid; align-content: start; gap: .4rem; padding-inline: clamp(.65rem, 2.4vw, 1.5rem); }
+.rv-stat + .rv-stat { border-left: 1px solid var(--border); }
+.rv-stat strong { font: 600 clamp(1.35rem, 3vw, 1.75rem)/1.1 'IBM Plex Mono', monospace; }
+.rv-stat span { font-size: .875rem; line-height: 1.4; color: var(--caption); text-wrap: balance; }
+#index-report-chart, #ue-visual-chart {
+  padding: clamp(1rem, 2.4vw, 1.5rem);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  min-width: 0;
+}
+#index-report-chart { padding-top: 0; }
+.rv-tabs { display: flex; gap: 1.5rem; border-bottom: 1px solid var(--border); margin-bottom: 1.25rem; }
+.rv-tabs .rv-tab {
+  min-height: 48px;
+  justify-content: center;
+  color: var(--caption);
+  font-size: .875rem;
+  font-weight: 500;
+  border-bottom: 2px solid transparent;
+}
+.rv-tabs .rv-tab[aria-pressed=true] { border-color: currentColor; color: var(--cyan); }
+.rv-tabs .rv-tab:hover { color: var(--ink); }
+.rv-tabs .rv-tab[aria-pressed=true]::after { display: none; }
+.rv-head { display: grid; grid-template-columns: 1fr auto; gap: .4rem 1rem; align-items: center; }
+.rv-title { font-size: 1.125rem; line-height: 1.4; font-weight: 600; }
+.rv-desc { grid-column: 1 / -1; color: var(--caption); font-size: .875rem; line-height: 1.55; }
+.rv-legend { grid-area: 1 / 2; display: flex; align-items: center; gap: .5rem; font-size: .8125rem; }
+.rv-legend::before { content: ''; width: .55rem; height: .55rem; border-radius: 50%; background: var(--cyan); }
+.rv-frame { position: relative; margin-top: 1rem; cursor: crosshair; scroll-margin-top: 5rem; }
+.rv-frame text { fill: var(--caption); font: 12px 'IBM Plex Mono', monospace; }
+.rv-frame .rv-name, .rv-frame .rv-axis { fill: var(--ink); font: 500 13px 'Inter', sans-serif; }
+.rv-grid { stroke: var(--border); }
+.rv-stem, .rv-series { stroke: var(--cyan); stroke-width: 2.5; fill: none; stroke-linejoin: round; }
+.rv-dot { fill: var(--cyan); stroke: var(--surface); stroke-width: 1.5; }
+.rv-guide { stroke: var(--caption); stroke-dasharray: 4 4; }
+.rv-guide + .rv-dot { fill: var(--gold); }
+.rv-tip {
+  position: absolute;
+  z-index: 1;
+  pointer-events: none;
+  width: max-content;
+  max-width: min(100%, 22rem);
+  padding: .7rem .875rem;
+  background: var(--raised);
+  border: 1px solid var(--cyan);
+  font-size: .8125rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.rv-tip strong { display: block; margin-bottom: .25rem; color: var(--ink); }
+.rv-tip span { color: var(--caption); }
+
+/* The expandable terminal shares the same scale and palette. */
+#view-market details { background: var(--surface); font-variant-numeric: tabular-nums; }
+#view-market summary { cursor: pointer; }
+#view-market details :is(.text-\[10px\], .text-\[11px\], .intel-badge) { font-size: .75rem; line-height: 1.55; }
+#view-market details .intel-badge { font-size: .6875rem; }
+#view-market details p.text-xs { font-size: .8125rem; line-height: 1.65; }
+#view-market details :is(button, .btn-outline), #research-brief .btn-outline { min-height: 36px; justify-content: center; }
+#view-market details .flex.justify-between:not(.flex-col) { flex-wrap: wrap; }
+#view-market details .truncate { white-space: normal; overflow-wrap: anywhere; }
+#view-market details .field-input { border-color: var(--muted); }
+#view-market details :focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+#view-market details tbody tr:hover { background: var(--raised); }
+#view-market details :is(td, th) { padding: .65rem .75rem; }
+#view-market details .overflow-x-auto { max-width: 100%; }
+#view-market div:has(> [data-mkt-tab]) { gap: .5rem; padding-bottom: 1.25rem; }
+#view-market button[data-mkt-tab]:not(.active):hover { background: var(--raised); color: var(--cyan); border-color: currentColor; }
+@media (max-width: 640px) {
+  .rv-head { display: block; }
+  .rv-desc { margin: .4rem 0 .75rem; }
+  .rv-stat span { font-size: .8125rem; overflow-wrap: anywhere; }
+  .rv-frame .rv-name { font-size: 12px; }
+  #view-market details :is(button, select), #research-brief .btn-outline { min-height: 44px; }
+  #view-market details .grid:has(> div > select) { grid-template-columns: 1fr; }
+  #view-market details { padding: .875rem; }
+  #view-market div:has(> [data-mkt-tab]) { display: grid; grid-template-columns: 1fr 1fr; }
+  #view-market button[data-mkt-tab] { padding: .45rem; height: 100%; }
+}

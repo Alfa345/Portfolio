@@ -12,6 +12,16 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/styles.css" />
+  <script src="js/theme.js"></script>
+  <link rel="stylesheet" href="css/abyss.css" />
+  <link rel="stylesheet" href="css/control-effects.css" />
+  <link rel="stylesheet" href="css/report-visuals.css" />
+
+  <script defer src="js/abyss.js"></script>
+  <script defer src="js/ocean.js"></script>
+  <script defer src="js/control-effects.js"></script>
+  <script defer src="js/report-visuals.js"></script>
+
   <script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body class="bg-white text-[#111111] min-h-screen flex flex-col">
@@ -23,7 +33,12 @@
         RUBEN LEGRANDJACQUES
       </a>
 
-      <nav class="hidden md:flex items-center gap-4 text-[13px]">
+      <button id="nav-toggle" type="button" aria-label="Toggle Menu" aria-expanded="false" aria-controls="site-nav">
+        <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" stroke="currentColor" stroke-width="1.5">
+          <path d="M2 5h16M2 10h16M2 15h16"/>
+        </svg>
+      </button>
+      <nav id="site-nav" class="hidden md:flex items-center gap-4 text-[13px]">
         <a href="#home" data-nav="home" class="nav-link">Home</a>
         <a href="#beliefs" data-nav="beliefs" class="nav-link">Beliefs</a>
         <a href="#market" data-nav="market" class="nav-link">Market Intelligence</a>
@@ -33,25 +48,6 @@
         <a href="#cv" data-nav="cv" class="nav-link">CV</a>
         <a href="#coffee" data-nav="coffee" class="nav-link">Get in Touch</a>
       </nav>
-
-      <button type="button" onclick="toggleMobileMenu()" aria-label="Toggle Menu"
-        class="md:hidden btn-outline px-2.5 py-1 text-xs font-mono-label">
-        Menu
-      </button>
-    </div>
-
-    <!-- Mobile Menu -->
-    <div id="mobile-menu" class="hidden md:hidden border-t hairline bg-[#fafafa] px-5 py-3">
-      <div class="flex flex-col gap-2.5 text-sm">
-        <a href="#home" data-nav="home" class="nav-link">Home</a>
-        <a href="#beliefs" data-nav="beliefs" class="nav-link">Beliefs</a>
-        <a href="#market" data-nav="market" class="nav-link">Market Intelligence</a>
-        <a href="#sourcing" data-nav="sourcing" class="nav-link">Sourcing</a>
-        <a href="#memos" data-nav="memos" class="nav-link">Memos</a>
-        <a href="#notes" data-nav="notes" class="nav-link">Notes &amp; Workspace</a>
-        <a href="#cv" data-nav="cv" class="nav-link">CV</a>
-        <a href="#coffee" data-nav="coffee" class="nav-link">Get in Touch</a>
-      </div>
     </div>
   </header>
 
@@ -128,6 +124,8 @@
       </div>
 
       <section id="research-brief" class="mb-6" aria-labelledby="research-title"></section>
+      <div id="index-report-stats" class="mb-4"></div>
+      <div id="index-report-chart" class="box-white p-4 mb-6"></div>
       <details class="box-white p-4">
         <summary class="cursor-pointer font-semibold">Explore the data · market indicators and deal tracker</summary>
         <p class="text-sm my-3">These filters apply to the dashboard only. The scenarios below are working hypotheses. Imported deals and portfolios stay in this browser.</p>
@@ -326,7 +324,7 @@
 
     <!-- Université Paris Cité -->
     <article class="cv-row">
-      <img src="assets/cv/uparis.jpg" alt="Université Paris Cité logo" width="56" height="56">
+      <button type="button" class="cv-sticker"><img src="assets/cv/uparis.jpg" alt="Université Paris Cité logo" width="56" height="56"></button>
       <div>
         <h3>Université Paris Cité</h3>
         <p>Master of Science (M.Sc.) in Biomedical Engineering (BME) – e-Health Specialization</p>
@@ -336,7 +334,7 @@
 
     <!-- Arts et Métiers -->
     <article class="cv-row">
-      <img src="assets/cv/artsetmetiers.jpg" alt="Arts et Métiers logo" width="56" height="56">
+      <button type="button" class="cv-sticker"><img src="assets/cv/artsetmetiers.jpg" alt="Arts et Métiers logo" width="56" height="56"></button>
       <div>
         <h3>Arts et Métiers - École Nationale Supérieure d'Arts et Métiers</h3>
         <p>Master of Science (M.Sc.) – Biomedical Engineering (Master BME Paris)</p>
@@ -347,7 +345,7 @@
 
     <!-- ISEP -->
     <article class="cv-row">
-      <img src="assets/cv/isep.jpg" alt="ISEP logo" width="56" height="56">
+      <button type="button" class="cv-sticker"><img src="assets/cv/isep.jpg" alt="ISEP logo" width="56" height="56"></button>
       <div>
         <h3>Isep - École d'ingénieurs du numérique</h3>
         <p>Master of Engineering – Biomedical Engineering &amp; e-Health Track</p>
@@ -360,7 +358,7 @@
 
     <!-- CTU Prague -->
     <article class="cv-row">
-      <img src="assets/cv/ctu.jpg" alt="Czech Technical University logo" width="56" height="56">
+      <button type="button" class="cv-sticker"><img src="assets/cv/ctu.jpg" alt="Czech Technical University logo" width="56" height="56"></button>
       <div>
         <h3>Faculty of Electrical Engineering, Czech Technical University in Prague</h3>
         <p>Exchange Semester, Engineering</p>
@@ -385,7 +383,7 @@
 
     <!-- Junior ISEP -->
     <article class="cv-row">
-      <img src="assets/cv/juniorisep.jpg" alt="Junior ISEP logo" width="56" height="56">
+      <button type="button" class="cv-sticker"><img src="assets/cv/juniorisep.jpg" alt="Junior ISEP logo" width="56" height="56"></button>
       <div>
         <h3>Head of Sales &amp; Marketing</h3>
         <p>Junior ISEP · Permanent</p>
@@ -402,7 +400,7 @@
 
     <!-- Incubateur HEC Paris -->
     <article class="cv-row">
-      <img src="assets/cv/incubateurhec.jpg" alt="Incubateur HEC Paris logo" width="56" height="56">
+      <button type="button" class="cv-sticker"><img src="assets/cv/incubateurhec.jpg" alt="Incubateur HEC Paris logo" width="56" height="56"></button>
       <div>
         <h3>AI Business Development Engineer</h3>
         <p>Incubateur HEC Paris · Internship</p>
@@ -420,7 +418,7 @@
   <section id="cv-media" tabindex="-1">
     <h2>Media &amp; Writing</h2>
     <article class="cv-row">
-      <img src="assets/cv/chronix.jpg" alt="Chronix Podcast logo" width="56" height="56">
+      <button type="button" class="cv-sticker"><img src="assets/cv/chronix.jpg" alt="Chronix Podcast logo" width="56" height="56"></button>
       <div>
         <h3><a class="editorial-link" href="https://podcasts.apple.com/fr/podcast/chronix-le-podcast-de-junior-isep/id1738740263" target="_blank" rel="noopener">Chronix (Season 3) – The Official Junior ISEP Podcast ↗</a></h3>
         <p class="cv-dates">Executive Producer &amp; Host · Available on Spotify, Deezer &amp; Apple Podcasts</p>
@@ -439,7 +437,7 @@
   <section id="cv-awards" tabindex="-1">
     <h2>Honors &amp; Awards</h2>
     <article class="cv-row">
-      <img src="assets/cv/saint-gobain.png" alt="Saint-Gobain logo" width="56" height="56">
+      <button type="button" class="cv-sticker"><img src="assets/cv/saint-gobain.png" alt="Saint-Gobain logo" width="56" height="56"></button>
       <div>
         <h3>AI &amp; Innovation</h3>
         <p>Saint-Gobain · Finalist (Junior ISEP)</p>
@@ -447,7 +445,7 @@
       </div>
     </article>
     <article class="cv-row">
-      <img src="assets/cv/alten.png" alt="ALTEN logo" width="56" height="56">
+      <button type="button" class="cv-sticker"><img src="assets/cv/alten.png" alt="ALTEN logo" width="56" height="56"></button>
       <div>
         <h3>Best Business Development</h3>
         <p>ALTEN · Finalist (Junior ISEP)</p>
@@ -460,7 +458,7 @@
   <section id="cv-activities" tabindex="-1">
     <h2>Athletics &amp; Extracurricular Activities</h2>
     <article class="cv-row">
-      <img src="assets/cv/as_isep.jpg" alt="AS ISEP logo" width="56" height="56">
+      <button type="button" class="cv-sticker"><img src="assets/cv/as_isep.jpg" alt="AS ISEP logo" width="56" height="56"></button>
       <div>
         <h3>Head of Combat Sports Club</h3>
         <p>Association Sportive de l'ISEP · Volunteer</p>
@@ -525,6 +523,9 @@
 
   </main>
 
+  <footer><div class="ascii-ocean" aria-hidden="true"></div><button id="back-to-top" type="button" onclick="scrollToTop()" aria-label="Back to top" title="Back to top">↑ Top</button>
+  </footer>
+
   <!-- Universal Modal Container (Deals Importer & Portfolio Registry) -->
   <div id="mkt-modal" class="hidden fixed inset-0 z-50 bg-black/40 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-white border border-[#111111] max-w-2xl w-full p-6 shadow-2xl relative max-h-[90vh] overflow-y-auto">
@@ -537,9 +538,6 @@
 
   <!-- Minimal Toast -->
   <div id="toast" class="fixed bottom-14 right-5 z-50 bg-[#111111] text-white font-mono-label text-xs px-3.5 py-2 opacity-0 pointer-events-none transition-opacity duration-200"></div>
-
-  <!-- Floating Back to Top Button -->
-  <button id="back-to-top" type="button" onclick="scrollToTop()" aria-label="Back to top" title="Back to top">↑ Top</button>
 
   <!-- Scripts loaded in strict dependency order -->
   <script src="js/data.js"></script>

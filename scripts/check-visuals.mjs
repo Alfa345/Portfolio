@@ -1,0 +1,12 @@
+import assert from 'node:assert/strict';
+import {chromium} from 'playwright-core';
+const b=await chromium.launch({channel:'chrome'});const p=await b.newPage({reducedMotion:'no-preference'});const errors=[],failed=[];p.on('pageerror',e=>errors.push(String(e)));p.on('console',m=>{if(m.type()==='warning'||m.type()==='error')console.log(m.type(),m.text().slice(0,200))});p.on('requestfailed',r=>failed.push(r.url()));
+const root='http://localhost:8000/';
+async function open(hash){await p.goto(root+hash,{waitUntil:'domcontentloaded'});}
+async function visible(sel){const l=p.locator(sel).first();await l.scrollIntoViewIfNeeded();const box=await l.boundingBox();assert(box?.width>0&&box.height>0,sel);return l;}
+try {await open('#cv');const logos=p.locator('.cv-sticker img');assert.equal(await logos.count(),10);assert(await logos.evaluateAll(a=>a.every(e=>e.complete&&e.naturalWidth)));let s=await visible('.cv-sticker');await s.hover();await p.waitForTimeout(300);assert.equal(await s.evaluate(e=>getComputedStyle(e,'::after').width),'18px');await s.press('Space');assert.equal(await s.getAttribute('aria-pressed'),'true');console.log('CV: 10 loaded logos; hover fold and keyboard toggle passed');
+await open('#coffee');s=await visible('#coffee-submit-btn');await p.mouse.move(0,0);await p.waitForTimeout(300);const scale=()=>s.evaluate(e=>new DOMMatrix(getComputedStyle(e,'::after').transform).a);assert.equal(await scale(),0);await s.hover();await p.waitForTimeout(450);assert.equal(await scale(),1);console.log('Submit button underline: 0% -> 100%');
+await open('#market');s=await visible('#index-report-stats');console.log('Report:',await s.innerText());assert(await s.locator('strong').count()===3);await visible('#index-report-chart .rv-name');
+await open('tools.html');s=await visible('#ue-visual-chart svg');const line=s.locator('polyline'),before=await line.getAttribute('points');await p.locator('#ue-growth').fill('4');assert.notEqual(before,await line.getAttribute('points'));console.log('ARR path changed; box:',await s.boundingBox());
+for(const page of ['', 'tools.html']) {await open(page);s=await visible('footer canvas');await p.waitForTimeout(300);const frame=()=>s.evaluate(c=>c.toDataURL());let a=await frame();await p.waitForTimeout(360);assert.notEqual(a,await frame());console.log('Ocean animated',page||'/',await s.boundingBox());} console.log({errors,failed});assert.deepEqual(errors,[]);
+}finally{await b.close()}

@@ -12,6 +12,15 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/styles.css" />
+  <script src="js/theme.js"></script>
+  <link rel="stylesheet" href="css/abyss.css" />
+  <link rel="stylesheet" href="css/control-effects.css" />
+  <link rel="stylesheet" href="css/report-visuals.css" />
+
+  <script defer src="js/abyss.js"></script>
+  <script defer src="js/ocean.js"></script>
+  <script defer src="js/control-effects.js"></script>
+  <script defer src="js/report-visuals.js"></script>
   <script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body class="bg-white text-[#111111] min-h-screen flex flex-col">
@@ -317,11 +326,11 @@
         <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-5">
           <div>
             <label for="ue-arr" class="block font-mono-label text-[11px] text-[#666666] mb-1">Starting ARR (€)</label>
-            <input id="ue-arr" type="number" value="400000" min="0" step="25000" oninput="calcUnitEcon()" class="field-input" />
+            <input id="ue-arr" type="number" value="400000" min="0" step="25000" oninput="calcUnitEcon()" data-watch="out-ue-arr24" class="field-input" />
           </div>
           <div>
             <label for="ue-growth" class="block font-mono-label text-[11px] text-[#666666] mb-1">Monthly Growth (%)</label>
-            <input id="ue-growth" type="number" value="8" min="0" max="100" step="0.5" oninput="calcUnitEcon()" class="field-input" />
+            <input id="ue-growth" type="number" value="8" min="0" max="100" step="0.5" oninput="calcUnitEcon()" data-watch="out-ue-arr24" class="field-input" />
           </div>
           <div>
             <label for="ue-acv" class="block font-mono-label text-[11px] text-[#666666] mb-1">ACV (€)</label>
@@ -374,6 +383,10 @@
             <div id="out-ue-runway" class="text-sm font-semibold mt-0.5">20.0 mo</div>
           </div>
         </div>
+        <div class="mt-6 pt-4 border-t hairline">
+          <div class="font-mono-label text-[11px] text-[#666666] mb-2 uppercase tracking-wider">24-Month Projected ARR (€K)</div>
+          <div id="ue-visual-chart"></div>
+        </div>
       </div>
     </section>
 
@@ -384,11 +397,13 @@
       <span>Ruben Legrandjacques · Finance &amp; VC Tools</span>
       <a href="index.html" class="editorial-link">← Return to Portfolio</a>
     </div>
-  </footer>
-
+    <div class="ascii-ocean" aria-hidden="true"></div>
   <button id="back-to-top" type="button" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Back to top">
     ↑ Top
   </button>
+  </footer>
+
+
 
   <script>
     function num(id) { return Number(document.getElementById(id)?.value) || 0; }

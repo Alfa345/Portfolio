@@ -1,0 +1,1040 @@
+{
+  "version": 1,
+  "sources": [
+    {
+      "id": 1,
+      "url": "https://www.seedtable.com",
+      "title": "",
+      "accessed": "2026-12-21",
+      "reads": [
+        {
+          "state": "unavailable",
+          "via": "HTTP GET",
+          "note": "403",
+          "note_kind": "tool",
+          "at": "2026-12-21"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "url": "https://vcbacked.com",
+      "title": "VCBacked.com is for sale",
+      "accessed": "2026-12-21",
+      "reads": [
+        {
+          "state": "retrieved",
+          "via": "HTTP GET",
+          "note": "200",
+          "note_kind": "tool",
+          "at": "2026-12-21"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "url": "https://ec-europa.libguides.com/startups",
+      "title": "",
+      "accessed": "2026-12-21",
+      "reads": [
+        {
+          "state": "unavailable",
+          "via": "HTTP GET",
+          "note": "ConnectionError",
+          "note_kind": "tool",
+          "at": "2026-12-21"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "url": "https://www.oecd.org",
+      "title": "",
+      "accessed": "2026-12-21",
+      "reads": [
+        {
+          "state": "unavailable",
+          "via": "HTTP GET",
+          "note": "403",
+          "note_kind": "tool",
+          "at": "2026-12-21"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "url": "https://www.f6s.com",
+      "title": "Checking your browser",
+      "accessed": "2026-12-21",
+      "reads": [
+        {
+          "state": "unavailable",
+          "via": "HTTP GET",
+          "note": "200",
+          "note_kind": "tool",
+          "at": "2026-12-21"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "url": "https://www.statista.com",
+      "title": "Statista - The Statistics Portal for Market Data, Market Research and Market Studies",
+      "accessed": "2026-12-21",
+      "reads": [
+        {
+          "state": "retrieved",
+          "via": "HTTP GET",
+          "note": "200",
+          "note_kind": "tool",
+          "at": "2026-12-21"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "url": "https://explodingtopics.com",
+      "title": "Exploding Topics - Discover the hottest new trends.",
+      "accessed": "2026-12-21",
+      "reads": [
+        {
+          "state": "retrieved",
+          "via": "HTTP GET",
+          "note": "200",
+          "note_kind": "tool",
+          "at": "2026-12-21"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "url": "https://growthlist.co",
+      "title": "Growth List - B2B Sales Leads",
+      "accessed": "2026-12-21",
+      "reads": [
+        {
+          "state": "retrieved",
+          "via": "HTTP GET",
+          "note": "200",
+          "note_kind": "tool",
+          "at": "2026-12-21"
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "url": "https://fitsmallbusiness.com",
+      "title": "Fit Small Business: Get Your Business Into Shape!",
+      "accessed": "2026-12-21",
+      "reads": [
+        {
+          "state": "retrieved",
+          "via": "HTTP GET",
+          "note": "200",
+          "note_kind": "tool",
+          "at": "2026-12-21"
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "url": "https://www.embroker.com/blog/startup-statistics",
+      "title": "110 must-know startup statistics for 2025 | Embroker",
+      "accessed": "2026-12-21",
+      "reads": [
+        {
+          "state": "retrieved",
+          "via": "HTTP GET",
+          "note": "200",
+          "note_kind": "tool",
+          "at": "2026-12-21"
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "url": "https://lightcast.io",
+      "title": "Lightcast | Data That Works",
+      "accessed": "2026-12-21",
+      "reads": [
+        {
+          "state": "retrieved",
+          "via": "HTTP GET",
+          "note": "200",
+          "note_kind": "tool",
+          "at": "2026-12-21"
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "url": "https://www.crunchbase.com",
+      "title": "Crunchbase | Private Company Data & Predictive Intelligence",
+      "accessed": "2026-12-21",
+      "reads": [
+        {
+          "state": "retrieved",
+          "via": "HTTP GET",
+          "note": "200",
+          "note_kind": "tool",
+          "at": "2026-12-21"
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "url": "https://www.marketresearchfuture.com",
+      "title": "Market Research Future - Industry Analysis Report, Business Consulting and Research",
+      "accessed": "2026-12-21",
+      "reads": [
+        {
+          "state": "retrieved",
+          "via": "HTTP GET",
+          "note": "200",
+          "note_kind": "tool",
+          "at": "2026-12-21"
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "url": "https://www.euronext.com",
+      "title": "Euronext: the European stock market and infrastructure",
+      "accessed": "2026-12-21",
+      "reads": [
+        {
+          "state": "retrieved",
+          "via": "HTTP GET",
+          "note": "301 → 200",
+          "note_kind": "tool",
+          "at": "2026-12-21"
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "url": "https://www.marknteladvisors.com/research-library/france-healthcare-market-report.html",
+      "title": "France Healthcare Market Size, Trends & Forecast 2026-2032",
+      "accessed": "2026-12-21",
+      "reads": [
+        {
+          "state": "retrieved",
+          "via": "HTTP GET",
+          "note": "200",
+          "note_kind": "tool",
+          "at": "2026-12-21"
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "url": "https://www.sciencedirect.com/science/article/pii/S2666535225000394",
+      "title": "",
+      "accessed": "2026-12-21",
+      "reads": [
+        {
+          "state": "unavailable",
+          "via": "HTTP GET",
+          "note": "403",
+          "note_kind": "tool",
+          "at": "2026-12-21"
+        }
+      ]
+    },
+    {
+      "id": 17,
+      "url": "https://www.ey.com/fr_fr/insights/life-sciences/panorama-france-healthtech",
+      "title": "Panorama France HealthTech 2026 : les nouvelles dynamiques du financement | EY - France",
+      "accessed": "2026-12-21",
+      "reads": [
+        {
+          "state": "retrieved",
+          "via": "HTTP GET",
+          "note": "200",
+          "note_kind": "tool",
+          "at": "2026-12-21"
+        }
+      ]
+    },
+    {
+      "id": 18,
+      "url": "https://www.coherentmarketinsights.com/industry-reports/healthtech-market",
+      "title": "Healthtech Market Size, Opportunities & YoY Growth Rate, 2033",
+      "accessed": "2026-12-21",
+      "reads": [
+        {
+          "state": "retrieved",
+          "via": "HTTP GET",
+          "note": "200",
+          "note_kind": "tool",
+          "at": "2026-12-21"
+        }
+      ]
+    },
+    {
+      "id": 19,
+      "url": "https://www.jpmorgan.com/insights/markets-and-economy/outlook/healthtech-trends",
+      "title": "2026 HealthTech trends: AI adoption and investment",
+      "accessed": "2026-12-21",
+      "reads": [
+        {
+          "state": "retrieved",
+          "via": "HTTP GET",
+          "note": "200",
+          "note_kind": "tool",
+          "at": "2026-12-21"
+        }
+      ]
+    },
+    {
+      "id": 20,
+      "url": "https://albion.vc/spotlight/deep-dives/european-healthtech-market-map-2026",
+      "title": "",
+      "accessed": "2026-12-21",
+      "reads": [
+        {
+          "state": "unavailable",
+          "via": "HTTP GET",
+          "note": "403",
+          "note_kind": "tool",
+          "at": "2026-12-21"
+        }
+      ]
+    },
+    {
+      "id": 21,
+      "url": "https://www.ey.com/en_us/life-sciences/pulse-of-medtech-industry-outlook",
+      "title": "EY Pulse of the MedTech Industry Report 2026 | EY - US",
+      "accessed": "2026-12-21",
+      "reads": [
+        {
+          "state": "retrieved",
+          "via": "HTTP GET",
+          "note": "200",
+          "note_kind": "tool",
+          "at": "2026-12-21"
+        }
+      ]
+    },
+    {
+      "id": 22,
+      "url": "https://www.deloitte.com/us/en/insights/industry/health-care/healthcare-technology-trends.html",
+      "title": "Health tech trends | Deloitte Insights",
+      "accessed": "2026-12-21",
+      "reads": [
+        {
+          "state": "retrieved",
+          "via": "HTTP GET",
+          "note": "200",
+          "note_kind": "tool",
+          "at": "2026-12-21"
+        }
+      ]
+    },
+    {
+      "id": 23,
+      "url": "https://innovation.firstcitizens.com/trends-insights/reports/healthtech-trends-report",
+      "title": "The Future of Healthtech",
+      "accessed": "2026-12-21",
+      "reads": [
+        {
+          "state": "retrieved",
+          "via": "HTTP GET",
+          "note": "200",
+          "note_kind": "tool",
+          "at": "2026-12-21"
+        }
+      ]
+    },
+    {
+      "id": 24,
+      "url": "https://www.sciencetimes.com/articles/61266/20260205/7-breakthrough-medical-technologies-revolutionizing-healthcare-2026.htm",
+      "title": "7 Breakthrough Medical Technologies Revolutionizing Healthcare in 2026",
+      "accessed": "2026-12-21",
+      "reads": [
+        {
+          "state": "retrieved",
+          "via": "HTTP GET",
+          "note": "200",
+          "note_kind": "tool",
+          "at": "2026-12-21"
+        }
+      ]
+    },
+    {
+      "id": 25,
+      "url": "https://www.techmagic.co/blog/top-health-tech-trends",
+      "title": "Top 10 Healthcare Technology Trends in 2026 | TechMagic",
+      "accessed": "2026-12-21",
+      "reads": [
+        {
+          "state": "retrieved",
+          "via": "HTTP GET",
+          "note": "200",
+          "note_kind": "tool",
+          "at": "2026-12-21"
+        }
+      ]
+    },
+    {
+      "id": 26,
+      "url": "https://www.forbes.com/sites/digital-assets/2026/01/13/ces-2026-10-healthtech-innovations-driving-a-2-trillion-revolution",
+      "title": "",
+      "accessed": "2026-12-21",
+      "reads": [
+        {
+          "state": "unavailable",
+          "via": "HTTP GET",
+          "note": "403",
+          "note_kind": "tool",
+          "at": "2026-12-21"
+        }
+      ]
+    },
+    {
+      "id": 27,
+      "url": "https://www.jpmorgan.com/insights/global-research/current-events/obesity-drugs",
+      "title": "How Supply and Demand for Weight Loss Drugs is Playing Out in 2026",
+      "accessed": "2026-12-21",
+      "reads": [
+        {
+          "state": "retrieved",
+          "via": "HTTP GET",
+          "note": "200",
+          "note_kind": "tool",
+          "at": "2026-12-21"
+        }
+      ]
+    },
+    {
+      "id": 28,
+      "url": "https://www.jpmorgan.com/insights/banking/investment-banking/healthcare-mid-year-outlook",
+      "title": "Mid-Year Outlook for Healthcare Investment Banking I J.P Morgan",
+      "accessed": "2026-12-21",
+      "reads": [
+        {
+          "state": "retrieved",
+          "via": "HTTP GET",
+          "note": "200",
+          "note_kind": "tool",
+          "at": "2026-12-21"
+        }
+      ]
+    },
+    {
+      "id": 29,
+      "url": "https://www.jpmorgan.com/insights/banking/investment-banking/health-care-conference-2026-trends",
+      "title": "Five trends shaping healthcare in 2026 I J.P. Morgan Healthcare Conference",
+      "accessed": "2026-12-21",
+      "reads": [
+        {
+          "state": "retrieved",
+          "via": "HTTP GET",
+          "note": "200",
+          "note_kind": "tool",
+          "at": "2026-12-21"
+        }
+      ]
+    },
+    {
+      "id": 30,
+      "url": "https://www.towardshealthcare.com/insights/healthcare-market-sizing",
+      "title": "Healthcare Market Size, Shares and Trends 2026 to 2035",
+      "accessed": "2026-12-21",
+      "reads": [
+        {
+          "state": "retrieved",
+          "via": "HTTP GET",
+          "note": "200",
+          "note_kind": "tool",
+          "at": "2026-12-21"
+        }
+      ]
+    },
+    {
+      "id": 31,
+      "url": "https://www.nationalbusinesscapital.com/blog/healthcare-industry-trends-medical-practice-financing",
+      "title": "Healthcare Industry Trends: 2026 Financing Analysis | National Business Capital",
+      "accessed": "2026-12-21",
+      "reads": [
+        {
+          "state": "retrieved",
+          "via": "HTTP GET",
+          "note": "200",
+          "note_kind": "tool",
+          "at": "2026-12-21"
+        }
+      ]
+    },
+    {
+      "id": 32,
+      "url": "https://www.snsinsider.com/reports/europe-healthcare-market-10990",
+      "title": "Europe Healthcare Market Size & Growth Outlook 2035",
+      "accessed": "2026-12-21",
+      "reads": [
+        {
+          "state": "retrieved",
+          "via": "HTTP GET",
+          "note": "200",
+          "note_kind": "tool",
+          "at": "2026-12-21"
+        }
+      ]
+    },
+    {
+      "id": 33,
+      "url": "https://claude.com/solutions/healthcare",
+      "title": "Healthcare | Claude by Anthropic",
+      "accessed": "2026-12-21",
+      "reads": [
+        {
+          "state": "retrieved",
+          "via": "HTTP GET",
+          "note": "200",
+          "note_kind": "tool",
+          "at": "2026-12-21"
+        }
+      ]
+    },
+    {
+      "id": 34,
+      "url": "https://www.anthropic.com/news/healthcare-life-sciences",
+      "title": "Advancing Claude in healthcare and the life sciences \\ Anthropic",
+      "accessed": "2026-12-21",
+      "reads": [
+        {
+          "state": "retrieved",
+          "via": "HTTP GET",
+          "note": "200",
+          "note_kind": "tool",
+          "at": "2026-12-21"
+        }
+      ]
+    },
+    {
+      "id": 35,
+      "url": "https://www.flobotics.io/blog/claude-for-healthcare",
+      "title": "Claude for Healthcare Overview | 2026",
+      "accessed": "2026-12-21",
+      "reads": [
+        {
+          "state": "retrieved",
+          "via": "HTTP GET",
+          "note": "200",
+          "note_kind": "tool",
+          "at": "2026-12-21"
+        }
+      ]
+    },
+    {
+      "id": 36,
+      "url": "https://www.anthropic.com/conjectures",
+      "title": "Introducing Claude Conjectures \\ Anthropic",
+      "accessed": "2026-12-21",
+      "reads": [
+        {
+          "state": "retrieved",
+          "via": "HTTP GET",
+          "note": "200",
+          "note_kind": "tool",
+          "at": "2026-12-21"
+        }
+      ]
+    },
+    {
+      "id": 37,
+      "url": "https://www.anthropic.com/research/early-progress-drug-development",
+      "title": "Early progress on accelerating drug development with Claude \\ Anthropic",
+      "accessed": "2026-12-21",
+      "reads": [
+        {
+          "state": "retrieved",
+          "via": "HTTP GET",
+          "note": "200",
+          "note_kind": "tool",
+          "at": "2026-12-21"
+        }
+      ]
+    },
+    {
+      "id": 38,
+      "url": "https://www.anthropic.com/research/claude-scorpion-toxin-binder-design",
+      "title": "How Claude designed protein binders against scorpion neurotoxins \\ Anthropic",
+      "accessed": "2026-12-21",
+      "reads": [
+        {
+          "state": "retrieved",
+          "via": "HTTP GET",
+          "note": "200",
+          "note_kind": "tool",
+          "at": "2026-12-21"
+        }
+      ]
+    },
+    {
+      "id": 39,
+      "url": "https://www.anthropic.com/research/claude-shaped-science",
+      "title": "Claude-shaped science \\ Anthropic",
+      "accessed": "2026-12-21",
+      "reads": [
+        {
+          "state": "retrieved",
+          "via": "HTTP GET",
+          "note": "200",
+          "note_kind": "tool",
+          "at": "2026-12-21"
+        }
+      ]
+    },
+    {
+      "id": 40,
+      "url": "https://www.anthropic.com/research/claude-uplifts-biomolecular-modeling",
+      "title": "How Claude is uplifting biomolecular modeling \\ Anthropic",
+      "accessed": "2026-12-21",
+      "reads": [
+        {
+          "state": "retrieved",
+          "via": "HTTP GET",
+          "note": "200",
+          "note_kind": "tool",
+          "at": "2026-12-21"
+        }
+      ]
+    },
+    {
+      "id": 41,
+      "url": "https://www.anthropic.com/research/making-claude-a-chemist",
+      "title": "Making Claude a chemist \\ Anthropic",
+      "accessed": "2026-12-21",
+      "reads": [
+        {
+          "state": "retrieved",
+          "via": "HTTP GET",
+          "note": "200",
+          "note_kind": "tool",
+          "at": "2026-12-21"
+        }
+      ]
+    },
+    {
+      "id": 42,
+      "url": "https://www.anthropic.com/research/agents-in-biology",
+      "title": "Paving the way for AI agents in biology \\ Anthropic",
+      "accessed": "2026-12-21",
+      "reads": [
+        {
+          "state": "retrieved",
+          "via": "HTTP GET",
+          "note": "200",
+          "note_kind": "tool",
+          "at": "2026-12-21"
+        }
+      ]
+    },
+    {
+      "id": 43,
+      "url": "https://www.anthropic.com/research/introducing-anthropic-science",
+      "title": "Introducing our Science Blog \\ Anthropic",
+      "accessed": "2026-12-21",
+      "reads": [
+        {
+          "state": "retrieved",
+          "via": "HTTP GET",
+          "note": "200",
+          "note_kind": "tool",
+          "at": "2026-12-21"
+        }
+      ]
+    },
+    {
+      "id": 44,
+      "url": "https://www.anthropic.com/research/accelerating-scientific-research",
+      "title": "How scientists use Claude to accelerate research \\ Anthropic",
+      "accessed": "2026-12-21",
+      "reads": [
+        {
+          "state": "retrieved",
+          "via": "HTTP GET",
+          "note": "200",
+          "note_kind": "tool",
+          "at": "2026-12-21"
+        }
+      ]
+    },
+    {
+      "id": 45,
+      "url": "https://seedtable.com/companies",
+      "title": "",
+      "accessed": "2026-12-21",
+      "reads": [
+        {
+          "state": "unavailable",
+          "via": "HTTP GET",
+          "note": "403",
+          "note_kind": "tool",
+          "at": "2026-12-21"
+        }
+      ]
+    },
+    {
+      "id": 46,
+      "url": "https://www.vcbacked.co/startup-database",
+      "title": "",
+      "accessed": "2026-12-21",
+      "reads": [
+        {
+          "state": "unavailable",
+          "via": "HTTP GET",
+          "note": "403",
+          "note_kind": "tool",
+          "at": "2026-12-21"
+        }
+      ]
+    },
+    {
+      "id": 47,
+      "url": "https://ec-europa-eu.libguides.com/startups-and-scaleups/data/find-more",
+      "title": "Find more statistics and data - EU Startups and Scaleups - EC Library Guides at European Commission Library",
+      "accessed": "2026-12-21",
+      "reads": [
+        {
+          "state": "retrieved",
+          "via": "HTTP GET",
+          "note": "200",
+          "note_kind": "tool",
+          "at": "2026-12-21"
+        }
+      ]
+    },
+    {
+      "id": 48,
+      "url": "https://www.oecd.org/en/publications/the-oecd-start-ups-database_be8e5317-en.html",
+      "title": "",
+      "accessed": "2026-12-21",
+      "reads": [
+        {
+          "state": "unavailable",
+          "via": "HTTP GET",
+          "note": "403",
+          "note_kind": "tool",
+          "at": "2026-12-21"
+        }
+      ]
+    },
+    {
+      "id": 49,
+      "url": "https://global-startup.org/en",
+      "title": "Global Startup Database - Comprehensive Startup & Accelerator Intelligence",
+      "accessed": "2026-12-21",
+      "reads": [
+        {
+          "state": "retrieved",
+          "via": "HTTP GET",
+          "note": "200",
+          "note_kind": "tool",
+          "at": "2026-12-21"
+        }
+      ]
+    },
+    {
+      "id": 50,
+      "url": "https://www.demandsage.com/startup-statistics",
+      "title": "Startup Statistics 2026 (By Countries, Funding & Success Rates)",
+      "accessed": "2026-12-21",
+      "reads": [
+        {
+          "state": "retrieved",
+          "via": "HTTP GET",
+          "note": "200",
+          "note_kind": "tool",
+          "at": "2026-12-21"
+        }
+      ]
+    },
+    {
+      "id": 51,
+      "url": "https://explodingtopics.com/blog/startup-databases",
+      "title": "7 Top Startup Databases (2025)",
+      "accessed": "2026-12-21",
+      "reads": [
+        {
+          "state": "retrieved",
+          "via": "HTTP GET",
+          "note": "200",
+          "note_kind": "tool",
+          "at": "2026-12-21"
+        }
+      ]
+    },
+    {
+      "id": 52,
+      "url": "https://growthlist.co/startup-statistics",
+      "title": "67 Essential Startup Statistics for 2026: Funding, Success Rates & Trends",
+      "accessed": "2026-12-21",
+      "reads": [
+        {
+          "state": "retrieved",
+          "via": "HTTP GET",
+          "note": "200",
+          "note_kind": "tool",
+          "at": "2026-12-21"
+        }
+      ]
+    },
+    {
+      "id": 53,
+      "url": "https://www.talentneuron.com/lp/labor-market-intelligence",
+      "title": "Labor Market Intelligence",
+      "accessed": "2026-12-21",
+      "reads": [
+        {
+          "state": "retrieved",
+          "via": "HTTP GET",
+          "note": "200",
+          "note_kind": "tool",
+          "at": "2026-12-21"
+        }
+      ]
+    },
+    {
+      "id": 54,
+      "url": "https://www.bionixus.com/france-healthcare-market-report",
+      "title": "France Healthcare Market Report 2026 | BioNixus",
+      "accessed": "2026-12-21",
+      "reads": [
+        {
+          "state": "retrieved",
+          "via": "HTTP GET",
+          "note": "200",
+          "note_kind": "tool",
+          "at": "2026-12-21"
+        }
+      ]
+    },
+    {
+      "id": 55,
+      "url": "https://simplywall.st/markets/fr/healthcare",
+      "title": "French (CAC) Healthcare Sector Analysis",
+      "accessed": "2026-12-21",
+      "reads": [
+        {
+          "state": "retrieved",
+          "via": "HTTP GET",
+          "note": "200",
+          "note_kind": "tool",
+          "at": "2026-12-21"
+        }
+      ]
+    },
+    {
+      "id": 56,
+      "url": "https://www.delveinsight.com/report-store/france-healthcare-outlook-report",
+      "title": "FranceHealthcare Market Outlook, Market Size and Share",
+      "accessed": "2026-12-21",
+      "reads": [
+        {
+          "state": "retrieved",
+          "via": "HTTP GET",
+          "note": "200",
+          "note_kind": "tool",
+          "at": "2026-12-21"
+        }
+      ]
+    },
+    {
+      "id": 57,
+      "url": "https://www.ey.com/content/dam/ey-unified-site/ey-com/en-gl/industries/life-sciences/documents/ey-gl-pulse-of-the-medtech-industry-report-11-2026.pdf",
+      "title": "",
+      "accessed": "2026-12-21",
+      "reads": [
+        {
+          "state": "retrieved",
+          "via": "HTTP GET",
+          "note": "200",
+          "note_kind": "tool",
+          "at": "2026-12-21"
+        }
+      ]
+    },
+    {
+      "id": 58,
+      "url": "https://www.insee.fr/fr/statistiques/8996855",
+      "title": "Les comptes de la Nation en 2025 - Insee Première - 2105",
+      "accessed": "2026-12-21",
+      "reads": [
+        {
+          "state": "retrieved",
+          "via": "HTTP GET",
+          "note": "200",
+          "note_kind": "tool",
+          "at": "2026-12-21"
+        }
+      ]
+    },
+    {
+      "id": 59,
+      "url": "https://www.insee.fr/fr/statistiques/8686951",
+      "title": "À la fin du troisième trimestre 2025, le ratio de dette publique s’établit à 117,4 % du PIB - Informations rapides - 322 | In",
+      "accessed": "2026-12-21",
+      "reads": [
+        {
+          "state": "retrieved",
+          "via": "HTTP GET",
+          "note": "200",
+          "note_kind": "tool",
+          "at": "2026-12-21"
+        }
+      ]
+    },
+    {
+      "id": 60,
+      "url": "https://www.insee.fr/fr/statistiques/8956575",
+      "title": "En 2025, le déficit public s’élève à 5,1 % du PIB, la dette publique à 115,6 % du PIB - Informations rapides - 78 | Insee",
+      "accessed": "2026-12-21",
+      "reads": [
+        {
+          "state": "retrieved",
+          "via": "HTTP GET",
+          "note": "200",
+          "note_kind": "tool",
+          "at": "2026-12-21"
+        }
+      ]
+    },
+    {
+      "id": 61,
+      "url": "https://economy-finance.ec.europa.eu/economic-surveillance-eu-member-states/country-pages-including-country-reports/france/economic-forecast-france_en",
+      "title": "Economic forecast for France - Economy and Finance - European Commission",
+      "accessed": "2026-12-21",
+      "reads": [
+        {
+          "state": "retrieved",
+          "via": "HTTP GET",
+          "note": "200",
+          "note_kind": "tool",
+          "at": "2026-12-21"
+        }
+      ]
+    },
+    {
+      "id": 62,
+      "url": "https://entreprendre.service-public.gouv.fr/vosdroits/F23533?profil=tout",
+      "title": "Crédit d'impôt recherche (CIR) | Service Public Entreprendre",
+      "accessed": "2026-12-21",
+      "reads": [
+        {
+          "state": "retrieved",
+          "via": "HTTP GET",
+          "note": "200",
+          "note_kind": "tool",
+          "at": "2026-12-21"
+        }
+      ]
+    },
+    {
+      "id": 63,
+      "url": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000053346249",
+      "title": "",
+      "accessed": "2026-12-21",
+      "reads": [
+        {
+          "state": "unavailable",
+          "via": "HTTP GET",
+          "note": "403",
+          "note_kind": "tool",
+          "at": "2026-12-21"
+        }
+      ]
+    },
+    {
+      "id": 64,
+      "url": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000053346230",
+      "title": "",
+      "accessed": "2026-12-21",
+      "reads": [
+        {
+          "state": "unavailable",
+          "via": "HTTP GET",
+          "note": "403",
+          "note_kind": "tool",
+          "at": "2026-12-21"
+        }
+      ]
+    },
+    {
+      "id": 65,
+      "url": "https://www.urssaf.fr/files/live/sites/urssaffr/files/outils-documentation/guides/Guide-Pharma-ContributionM.pdf",
+      "title": "",
+      "accessed": "2026-12-21",
+      "reads": [
+        {
+          "state": "retrieved",
+          "via": "HTTP GET",
+          "note": "200",
+          "note_kind": "tool",
+          "at": "2026-12-21"
+        }
+      ]
+    },
+    {
+      "id": 66,
+      "url": "https://drees.solidarites-sante.gouv.fr/sites/default/files/2026-09/Les%20d%C3%A9penses%20de%20sant%C3%A9%20en%202025_0.pdf",
+      "title": "",
+      "accessed": "2026-12-21",
+      "reads": [
+        {
+          "state": "unavailable",
+          "via": "HTTP GET",
+          "note": "200",
+          "note_kind": "tool",
+          "at": "2026-12-21"
+        }
+      ]
+    },
+    {
+      "id": 67,
+      "url": "https://has-sante.fr/jcms/c_412115/fr/comprendre-l-evaluation-des-medicaments",
+      "title": "",
+      "accessed": "2026-12-21",
+      "reads": [
+        {
+          "state": "unavailable",
+          "via": "HTTP GET",
+          "note": "403",
+          "note_kind": "tool",
+          "at": "2026-12-21"
+        }
+      ]
+    },
+    {
+      "id": 68,
+      "url": "https://www.has-sante.fr/jcms/p_3274103/fr/prescrire-un-medicament-en-acces-precoce",
+      "title": "",
+      "accessed": "2026-12-21",
+      "reads": [
+        {
+          "state": "unavailable",
+          "via": "HTTP GET",
+          "note": "403",
+          "note_kind": "tool",
+          "at": "2026-12-21"
+        }
+      ]
+    },
+    {
+      "id": 69,
+      "url": "https://www.ameli.fr/assure/remboursements/rembourse/medicaments-vaccins-dispositifs-medicaux/remboursement-medicaments-tiers-payant",
+      "title": "Remboursement des médicaments et tiers payant | ameli.fr | Assuré",
+      "accessed": "2026-12-21",
+      "reads": [
+        {
+          "state": "retrieved",
+          "via": "HTTP GET",
+          "note": "200",
+          "note_kind": "tool",
+          "at": "2026-12-21"
+        }
+      ]
+    }
+  ]
+}

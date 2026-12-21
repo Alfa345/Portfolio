@@ -1,0 +1,73 @@
+@media screen {
+.cv-sticker { --fold:0px; display:block; align-self:start; position:relative; width:var(--mark,56px); height:var(--mark,56px); border:0; background:transparent; padding:0; cursor:pointer; }
+.cv-sticker img { width:100%; height:100%; object-fit:contain; transform-origin:bottom left; clip-path:polygon(0 0,calc(100% - var(--fold)) 0,100% var(--fold),100% 100%,0 100%); transition:transform .22s,clip-path .22s; }
+.cv-sticker::after { content:''; position:absolute; top:0; right:0; width:var(--fold); height:var(--fold); background:linear-gradient(45deg,#8593a1,#f4fbff 50%,transparent 51%); filter:drop-shadow(-1px 2px 2px #17263670); transition:width .22s,height .22s; }
+.cv-sticker:is(:hover,:focus-visible,[aria-pressed=true]) { --fold:18px }
+.cv-sticker:is(:hover,:focus-visible,[aria-pressed=true]) img { transform:perspective(220px) rotateY(-12deg) rotate(-3deg) }
+
+/* Framer-inspired dual-line/sliding text-slide & underline effect for main action links/buttons */
+:is(.editorial-link, .btn-solid, .btn-outline, .pill-btn, button:not(.cv-sticker):not(#theme-toggle)) {
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: stretch;
+  text-decoration: none;
+}
+
+/* Internal text track or sliding text container if applicable */
+:is(.editorial-link, .btn-solid, .btn-outline, .pill-btn, button:not(.cv-sticker):not(#theme-toggle)) > span.underline-text-track {
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.4s cubic-bezier(0.44, 0, 0.56, 1);
+}
+
+/* Underline rule wrapper & bars matching Framer component structure */
+.action-underline-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  height: 2px;
+  position: relative;
+  margin-top: 2px;
+  overflow: hidden;
+}
+
+.action-underline-bar {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background-color: currentColor;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.4s cubic-bezier(0.44, 0, 0.56, 1);
+}
+
+/* Fallback / standard clean underline animation when no complex track is injected */
+:is(.editorial-link, .btn-solid, .btn-outline, .pill-btn, button:not(.cv-sticker):not(#theme-toggle))::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background-color: currentColor;
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform 0.4s cubic-bezier(0.44, 0, 0.56, 1);
+}
+
+:is(.editorial-link, .btn-solid, .btn-outline, .pill-btn, button:not(.cv-sticker):not(#theme-toggle)):is(:hover, :focus-visible)::after {
+  transform: scaleX(1);
+  transform-origin: left center;
+}
+
+@media (prefers-reduced-motion:reduce) { 
+  .cv-sticker img, .cv-sticker::after, :is(.editorial-link, .btn-solid, .btn-outline, .pill-btn, button:not(.cv-sticker):not(#theme-toggle)), :is(.editorial-link, .btn-solid, .btn-outline, .pill-btn, button:not(.cv-sticker):not(#theme-toggle))::after {
+    transition: none !important;
+  } 
+}
+}

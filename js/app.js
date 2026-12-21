@@ -57,13 +57,13 @@ function navigateTo(route) {
   });
 
   document.querySelectorAll('[data-nav]').forEach(link => {
-    link.classList.toggle('active', link.dataset.nav === page);
+    const active = link.dataset.nav === page;
+    link.classList.toggle('active', active);
+    if (active) link.setAttribute('aria-current', 'page');
+    else link.removeAttribute('aria-current');
   });
 
-  const mobileMenu = document.getElementById('mobile-menu');
-  if (mobileMenu && !mobileMenu.classList.contains('hidden')) {
-    mobileMenu.classList.add('hidden');
-  }
+  closeMenu();
 
   if (page === 'market') {
     if (window.MarketDashboard && typeof window.MarketDashboard.init === 'function') {
@@ -85,15 +85,44 @@ function navigateTo(route) {
   window.scrollTo({ top: 0, behavior: 'instant' });
 }
 
+// Section anchors are local to the CV view, not top-level routes.
+document.addEventListener('click', event => {
+  const link = event.target.closest('#view-cv a[href^="#cv-"]');
+  if (!link || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  const target = document.getElementById(link.hash.slice(1));
+  if (!target || !target.closest('#view-cv')) return;
+  event.preventDefault();
+  history.replaceState(history.state, '', '#cv');
+  target.focus({preventScroll:true});
+  target.scrollIntoView({behavior:'smooth', block:'start'});
+});
+
 function handleHashChange() {
   const hash = window.location.hash || '#home';
   navigateTo(hash);
 }
 
-function toggleMobileMenu() {
-  const menu = document.getElementById('mobile-menu');
-  if (menu) menu.classList.toggle('hidden');
+const menuToggle = document.getElementById('nav-toggle');
+const navigation = document.getElementById('site-nav');
+function closeMenu() {
+  menuToggle.setAttribute('aria-expanded', 'false');
 }
+menuToggle.addEventListener('click', () => {
+  const open = menuToggle.getAttribute('aria-expanded') === 'true';
+  menuToggle.setAttribute('aria-expanded', String(!open));
+});
+document.addEventListener('click', event => {
+  if (!menuToggle.contains(event.target)) closeMenu();
+});
+document.addEventListener('focusin', event => {
+  if (!navigation.contains(event.target) && event.target !== menuToggle) closeMenu();
+});
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && menuToggle.getAttribute('aria-expanded') === 'true') {
+    closeMenu();
+    menuToggle.focus();
+  }
+});
 
 // ---------- BELIEFS ----------
 function renderBeliefs() {

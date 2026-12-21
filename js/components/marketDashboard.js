@@ -90,7 +90,10 @@
   function setTab(tabId) {
     state.activeTab = tabId;
     document.querySelectorAll('[data-mkt-tab]').forEach(btn => {
-      btn.classList.toggle('active', btn.dataset.mktTab === tabId);
+      const selected = btn.dataset.mktTab === tabId;
+      btn.classList.toggle('active', selected);
+      btn.setAttribute('aria-pressed', String(selected));
+      btn.setAttribute('aria-controls', `mkt-panel-${btn.dataset.mktTab}`);
     });
     document.querySelectorAll('[data-mkt-panel]').forEach(panel => {
       panel.classList.toggle('hidden', panel.dataset.mktPanel !== tabId);
