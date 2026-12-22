@@ -97,6 +97,12 @@ document.addEventListener('click', event => {
   target.scrollIntoView({behavior:'smooth', block:'start'});
 });
 
+document.getElementById('journal-jump')?.addEventListener('click', () => {
+  const heading = document.getElementById('journal-title');
+  heading.focus({preventScroll: true});
+  heading.scrollIntoView({block: 'start'});
+});
+
 function handleHashChange() {
   const hash = window.location.hash || '#home';
   navigateTo(hash);

@@ -4,6 +4,8 @@
 *.key
 AGENTS.md
 notes/
+notes2/
+notes3/
 .vercel
 .DS_Store
 .clinerules

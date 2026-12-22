@@ -16,6 +16,7 @@
   <link rel="stylesheet" href="css/abyss.css" />
   <link rel="stylesheet" href="css/control-effects.css" />
   <link rel="stylesheet" href="css/report-visuals.css" />
+  <link rel="stylesheet" href="css/publications.css" />
 
   <script defer src="js/abyss.js"></script>
   <script defer src="js/ocean.js"></script>
@@ -283,12 +284,31 @@
 
     <!-- ==================== VIEW: NOTES ==================== -->
     <section id="view-notes" class="page-view max-w-3xl mx-auto">
-      <div class="flex flex-wrap items-end justify-between gap-3 mb-5">
-        <div>
-          <p class="font-mono-label text-xs uppercase tracking-widest text-[#666666] mb-1">PERSONAL JOURNAL &amp; WORKSPACE</p>
-          <h1 class="text-2xl font-semibold text-[#111111]">Notes &amp; Thoughts</h1>
-          <p class="text-sm text-[#444444] mt-1.5">Reflections on conversations, ecosystem dynamics, and learning.</p>
-        </div>
+      <div class="library">
+        <p class="folio">Ruben Legrandjacques &nbsp; / &nbsp; Field notes</p>
+        <h1>Notes &amp; research</h1>
+        <p>Long reads on healthcare, science and capital. <button type="button" class="editorial-link" id="journal-jump">Skip to short notes ↓</button></p>
+        <section aria-labelledby="reports-heading">
+          <h2 class="folio" id="reports-heading">Research reports</h2>
+          <a class="lead-paper" href="reports/global.html">
+            <span class="folio">01 &nbsp; Markets &amp; policy &nbsp; / &nbsp; Lead report</span>
+            <h3>Global HealthTech:<br>who pays for progress? <span>↗</span></h3>
+            <p>From a French hospital budget to a US insurance claim, what turns a promising technology into a purchase that lasts?</p>
+          </a>
+          <div class="series">
+            <h3 class="folio">02 &nbsp; Frontier labs</h3>
+            <div>
+              <a href="reports/openai.html"><b>OpenAI</b><span>Clinical decisions, genomic evidence and protein design</span></a>
+              <a href="reports/deepmind.html"><b>Google DeepMind</b><span>From protein structure to cell response</span></a>
+              <a href="reports/timeline.html" class="chrono-link"><b>Two paths through biology</b><span>Interactive timeline · 62 milestones · 2018–2026</span></a>
+            </div>
+          </div>
+          <div class="series">
+            <h3 class="folio">03 &nbsp; Research agents</h3>
+            <div><a href="reports/anthropic.html"><b>Anthropic</b><span>Frontier AI in Biology and Healthcare</span></a></div>
+          </div>
+        </section>
+        <h2 tabindex="-1" id="journal-title">Short notes</h2>
       </div>
       <div class="flex flex-wrap items-center gap-3 mb-3">
         <div class="flex-1 min-w-[12rem] max-w-md">
@@ -428,6 +448,7 @@
     <article class="cv-row">
       <div class="w-14 flex-shrink-0"></div>
       <div>
+        <p class="cv-writing"><a class="editorial-link" href="reports/anthropic.html">Anthropic — Frontier AI in Biology and Healthcare ↗</a> · Research report</p>
         <p class="cv-writing"><a class="editorial-link" href="https://juniorisep.com/blog" target="_blank" rel="noopener">Junior ISEP blog ↗</a> · Generative engine optimization and shadow IT</p>
       </div>
     </article>

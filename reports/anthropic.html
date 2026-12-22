@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="en"><head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Anthropic — Frontier AI in Biology and Healthcare · Ruben Legrandjacques</title>
+  <meta name="description" content="Follow Claude from a coverage review to a laboratory result. What evidence would justify handing over more of the work?">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+
+  <link rel="stylesheet" href="../css/utilities.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/styles.css" />
+  <script src="../js/theme.js"></script>
+  <link rel="stylesheet" href="../css/abyss.css" />
+<link rel="stylesheet" href="../css/publications.css">
+<script defer src="../js/publications.js"></script></head>
+<body class="publication" id="top">
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b hairline">
+    <div class="max-w-5xl mx-auto px-5 h-14 flex items-center justify-between">
+      <a href="../index.html#home" class="font-mono-label text-xs tracking-wider uppercase text-[#111111] font-medium whitespace-nowrap">
+        RUBEN LEGRANDJACQUES
+      </a>
+
+      <button id="nav-toggle" type="button" aria-label="Toggle Menu" aria-expanded="false" aria-controls="site-nav">
+        <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" stroke="currentColor" stroke-width="1.5">
+          <path d="M2 5h16M2 10h16M2 15h16"/>
+        </svg>
+      </button>
+      <nav id="site-nav" class="hidden md:flex items-center gap-4 text-[13px]">
+        <a href="../index.html#home" data-nav="home" class="nav-link">Home</a>
+        <a href="../index.html#beliefs" data-nav="beliefs" class="nav-link">Beliefs</a>
+        <a href="../index.html#market" data-nav="market" class="nav-link">Market Intelligence</a>
+        <a href="../index.html#sourcing" data-nav="sourcing" class="nav-link">Sourcing</a>
+        <a href="../index.html#memos" data-nav="memos" class="nav-link">Memos</a>
+        <a href="../index.html#notes" data-nav="notes" class="nav-link active">Notes</a>
+        <a href="../index.html#cv" data-nav="cv" class="nav-link">CV</a>
+        <a href="../index.html#coffee" data-nav="coffee" class="nav-link">Get in Touch</a>
+      </nav>
+    </div>
+  </header>
+
+  
+<main><div class="mast"><a href="../index.html#notes">← Notes &amp; research</a><p class="folio">Clinical &amp; scientific agents &nbsp; / &nbsp; 22 December 2026</p>
+<h1>Anthropic — Frontier AI in Biology and Healthcare</h1><p>Follow Claude from a coverage review to a laboratory result. What evidence would justify handing over more of the work?</p><span class="folio">Ruben Legrandjacques · 20 references</span></div>
+<div class="spread"><nav class="contents" aria-label="Table of contents"><span class="folio">Contents</span><a href="#section-1">What did Claude actually improve?</a>
+<a href="#section-2">From an assistant to a research environment</a>
+<a href="#section-3">Healthcare: follow one authorization request</a>
+<a href="#section-4">Scientific agents: the difference between finding and knowing</a>
+<a href="#section-5">Chemistry: reading a spectrum in both directions</a>
+<a href="#section-6">Software acceleration: what a fourfold gain buys</a>
+<a href="#section-7">Moving from computation to experimental evidence</a>
+<a href="#section-8">Claude Conjectures and the cost of checking ideas</a>
+<a href="#section-9">Comparing Anthropic with OpenAI and Google DeepMind</a>
+<a href="#section-10">The next three decisions</a>
+<a href="#section-11">Evidence boundaries</a>
+<a href="#references">References</a>
+<a href="#top">↑ Back to top</a></nav>
+<article><details class="compact"><summary>Contents</summary><a href="#section-1">What did Claude actually improve?</a>
+<a href="#section-2">From an assistant to a research environment</a>
+<a href="#section-3">Healthcare: follow one authorization request</a>
+<a href="#section-4">Scientific agents: the difference between finding and knowing</a>
+<a href="#section-5">Chemistry: reading a spectrum in both directions</a>
+<a href="#section-6">Software acceleration: what a fourfold gain buys</a>
+<a href="#section-7">Moving from computation to experimental evidence</a>
+<a href="#section-8">Claude Conjectures and the cost of checking ideas</a>
+<a href="#section-9">Comparing Anthropic with OpenAI and Google DeepMind</a>
+<a href="#section-10">The next three decisions</a>
+<a href="#section-11">Evidence boundaries</a>
+<a href="#references">References</a>
+</details><h2 id="section-1">What did Claude actually improve?</h2>
+
+<p>A reviewer faces a stack of scanned manufacturing records. Each page may contain handwritten figures, corrections and signatures. A missed discrepancy could matter. A system that marks hundreds of innocuous entries could also make the job harder. When a vendor claims its AI found every important issue, the first question is whether it did so in a single pass or across several attempts. The second is how much work it created for the person who had to check.</p>
+<p>Enveda’s collaboration with Anthropic makes this distinction unusually concrete. Across four records from one clinical campaign, its system found all eleven actionable issues raised by human reviewers <strong>in at least one run</strong>. Most comments from both people and the system required no action.<sup><a id="cite-1-1" class="citation" href="#ref-1" aria-label="Reference 1" title="CDP: a language-model system for quality review of executed pharmaceutical batch records">1</a></sup> The distinction between a set of runs and a routine working day is easy to miss in a headline. It is central to understanding what frontier AI can do for healthcare.</p>
+<p>This report separates four contributions: retrieving the right information, performing a computational task, producing a result that survives a physical measurement, and improving a patient’s outcome. Evidence for the first three appears in the reviewed material. None of the selected collaborations alone establishes the fourth.<sup><a id="cite-2-1" class="citation" href="#ref-2" aria-label="Reference 2" title="Advancing Claude in healthcare and the life sciences">2</a></sup><sup><a id="cite-3-1" class="citation" href="#ref-3" aria-label="Reference 3" title="How Claude is uplifting biomolecular modeling">3</a></sup><sup><a id="cite-4-1" class="citation" href="#ref-4" aria-label="Reference 4" title="Early progress on accelerating drug development with Claude">4</a></sup></p>
+<h2 id="section-2">From an assistant to a research environment</h2>
+
+<p>Anthropic’s October 2025 Claude for Life Sciences release placed a language model alongside scientific tools and information sources. The January 2026 expansion added healthcare workflows and new connections to research and administrative data.<sup><a id="cite-5-1" class="citation" href="#ref-5" aria-label="Reference 5" title="Claude for Life Sciences">5</a></sup><sup><a id="cite-2-2" class="citation" href="#ref-2" aria-label="Reference 2" title="Advancing Claude in healthcare and the life sciences">2</a></sup> In March, Anthropic launched a science publication series.<sup><a id="cite-6-1" class="citation" href="#ref-6" aria-label="Reference 6" title="Introducing our Science Blog">6</a></sup> That publication program makes more cases visible. It should not be counted as a scientific breakthrough or independent review of the work it describes.</p>
+<p>An ordinary chat model sees the question and whatever material the user supplies. A tool-enabled agent can choose a resource, request a record, calculate an answer and revise its next step. A connector supplies access. An agent skill describes how to approach a recurring task. The distinction matters when a demonstration succeeds: the model might have reasoned better, the connector might have supplied previously missing information, or the workflow might have prevented an avoidable transcription error.<sup><a id="cite-2-3" class="citation" href="#ref-2" aria-label="Reference 2" title="Advancing Claude in healthcare and the life sciences">2</a></sup><sup><a id="cite-7-1" class="citation" href="#ref-7" aria-label="Reference 7" title="Paving the way for AI agents in biology">7</a></sup></p>
+<p>A useful evaluation would hold the model fixed and change its access to tools, then hold the tools fixed and change the model. Give an experienced human the same documents, time budget and software. Include setup and final review when reporting effort. Otherwise the most visible component, the chat interface, receives credit for improvements that may really belong to a database or a better process.</p>
+<h3>A chronology of changing evidence</h3>
+<div class="table-wrap" role="region" tabindex="0" aria-label="Research table"><table>
+<thead>
+<tr>
+<th>Public report</th>
+<th>What changed</th>
+<th>Kind of evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>20 Oct 2025</td>
+<td>Claude for Life Sciences brought research resources into the working environment.<sup><a id="cite-5-2" class="citation" href="#ref-5" aria-label="Reference 5" title="Claude for Life Sciences">5</a></sup></td>
+<td>Product release</td>
+</tr>
+<tr>
+<td>11–15 Jan 2026</td>
+<td>Healthcare integrations and accounts of scientific use, including Stanford’s Biomni.<sup><a id="cite-2-4" class="citation" href="#ref-2" aria-label="Reference 2" title="Advancing Claude in healthcare and the life sciences">2</a></sup><sup><a id="cite-8-1" class="citation" href="#ref-8" aria-label="Reference 8" title="How scientists use Claude to accelerate research">8</a></sup></td>
+<td>Product and selected cases</td>
+</tr>
+<tr>
+<td>23 Mar 2026</td>
+<td>Launch of the science blog.<sup><a id="cite-6-2" class="citation" href="#ref-6" aria-label="Reference 6" title="Introducing our Science Blog">6</a></sup></td>
+<td>Editorial announcement</td>
+</tr>
+<tr>
+<td>5–8 Jun 2026</td>
+<td>Chemistry assessment and a discussion of tool-mediated biology.<sup><a id="cite-9-1" class="citation" href="#ref-9" aria-label="Reference 9" title="Making Claude a chemist">9</a></sup><sup><a id="cite-7-2" class="citation" href="#ref-7" aria-label="Reference 7" title="Paving the way for AI agents in biology">7</a></sup></td>
+<td>Benchmark and methodological essay</td>
+</tr>
+<tr>
+<td>17 Sep 2026</td>
+<td>Optimization of biomolecular research software.<sup><a id="cite-3-2" class="citation" href="#ref-3" aria-label="Reference 3" title="How Claude is uplifting biomolecular modeling">3</a></sup></td>
+<td>Engineering report</td>
+</tr>
+<tr>
+<td>1 Oct 2026</td>
+<td>A guest scientist discusses choosing problems suited to machine assistance.<sup><a id="cite-10-1" class="citation" href="#ref-10" aria-label="Reference 10" title="Claude-shaped science">10</a></sup></td>
+<td>Perspective</td>
+</tr>
+<tr>
+<td>20–27 Oct 2026</td>
+<td>Physical binding measurements and partner studies across drug development.<sup><a id="cite-11-1" class="citation" href="#ref-11" aria-label="Reference 11" title="How Claude designed protein binders against scorpion neurotoxins">11</a></sup><sup><a id="cite-4-2" class="citation" href="#ref-4" aria-label="Reference 4" title="Early progress on accelerating drug development with Claude">4</a></sup></td>
+<td>Selected experiments and workflow studies</td>
+</tr>
+<tr>
+<td>17 Dec 2026</td>
+<td>Claude Conjectures and a proposed grant program.<sup><a id="cite-12-1" class="citation" href="#ref-12" aria-label="Reference 12" title="Introducing Claude Conjectures">12</a></sup></td>
+<td>Candidate hypotheses and funding announcement</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="section-3">Healthcare: follow one authorization request</h2>
+
+<p>Consider a clinician asking an insurer to authorize an examination. The patient’s record contains a history, earlier findings and a plan. The insurer’s policy describes what documentation is required. The policy may have changed since the patient’s last visit. A fluent summary can be accurate about the clinical history and still cite the wrong rule.</p>
+<p>Anthropic describes connectors for the Centers for Medicare &amp; Medicaid Services coverage database, ICD-10 diagnosis codes and the National Provider Identifier registry. It also describes PubMed access, a skill for working with the FHIR health-data exchange standard and a sample authorization-review skill.<sup><a id="cite-2-5" class="citation" href="#ref-2" aria-label="Reference 2" title="Advancing Claude in healthcare and the life sciences">2</a></sup> These serve different functions. A provider identifier says who the provider is. A diagnosis code classifies a condition. A coverage document specifies circumstances under which the service may be covered. None substitutes for the others.</p>
+<p>CMS itself distinguishes national coverage decisions from other coverage processes and links Medicare coverage to a benefit category and reasonable necessity.<sup><a id="cite-13-1" class="citation" href="#ref-13" aria-label="Reference 13" title="Medicare Coverage Determination Process">13</a></sup> A correct policy quotation may therefore be irrelevant to a different insurer, location or date. The best report for a reviewer would show the actual clause, the corresponding passage in the record and any missing fact. A model should not silently convert “not documented” into “did not happen.”</p>
+<h3>Who benefits from a faster draft?</h3>
+<p>Anthropic’s demonstration materials include authorization, insurance, triage and documentation.<sup><a id="cite-14-1" class="citation" href="#ref-14" aria-label="Reference 14" title="Healthcare">14</a></sup> The implementation commentary from Flobotics explains a vendor’s view of the offering.<sup><a id="cite-15-1" class="citation" href="#ref-15" aria-label="Reference 15" title="Claude for Healthcare Overview">15</a></sup> Neither is an independent trial measuring wrongful denials. A shorter first draft benefits the patient only if it reduces the time to appropriate care without increasing avoidable mistakes.</p>
+<div class="table-wrap" role="region" tabindex="0" aria-label="Research table"><table>
+<thead>
+<tr>
+<th>Stage</th>
+<th>What to measure</th>
+<th>Failure hidden by a speed metric</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Record retrieval</td>
+<td>Right patient, date, policy and permission</td>
+<td>Plausible answer from the wrong chart</td>
+</tr>
+<tr>
+<td>Evidence extraction</td>
+<td>Correctly identified facts and material omissions</td>
+<td>Negation, laterality or historical symptoms misread</td>
+</tr>
+<tr>
+<td>Review</td>
+<td>Staff minutes including correction and escalation</td>
+<td>Work transferred to a more expensive professional</td>
+</tr>
+<tr>
+<td>Decision</td>
+<td>Approvals, denials, reversals and delays</td>
+<td>Faster rejection of a valid request</td>
+</tr>
+<tr>
+<td>Follow-up</td>
+<td>Time until care, repeat work and subgroup outcomes</td>
+<td>Averages hide patients who wait much longer</td>
+</tr>
+</tbody>
+</table></div>
+<p>A credible pilot should use comparable cases under the existing and proposed processes. Reviewers assessing final quality should not be told how the draft was made. Include complicated and incomplete records, not just standard requests. Report the proportion for which the system declined to answer. A tool that abstains safely on hard cases may be valuable, but its results cannot be presented as coverage of every case.</p>
+<h3>Data protection is a property of the deployment</h3>
+<p>Anthropic describes HIPAA-ready offerings.<sup><a id="cite-2-6" class="citation" href="#ref-2" aria-label="Reference 2" title="Advancing Claude in healthcare and the life sciences">2</a></sup> That description alone cannot establish that a specific organization has configured permissions, contractual arrangements, retention and logging appropriately. Ask whether a user who cannot open a document directly can nevertheless retrieve its contents through an agent. Confirm what happens when access is revoked and whether an auditor can reconstruct which document supported a decision.</p>
+<p>A second issue is the authority to act. Reading policy, drafting a response, submitting it and issuing an adverse determination have different consequences. The reviewer should be able to check evidence before a consequential action, reject the proposed action and recover from an error. This is especially important when the person whose care is affected has no opportunity to see the AI’s reasoning.</p>
+<h2 id="section-4">Scientific agents: the difference between finding and knowing</h2>
+
+<p>Biomni, developed at Stanford and described in Anthropic’s scientist case studies, brings together hundreds of biomedical tools, packages and datasets behind an agent interface.<sup><a id="cite-8-2" class="citation" href="#ref-8" aria-label="Reference 8" title="How scientists use Claude to accelerate research">8</a></sup> A typical problem begins with a location in the genome associated with a trait. Finding an association is different from identifying the responsible gene. The closest gene may not be the relevant one, and an effect may occur only in a particular cell type.</p>
+<p>The account describes analysis of gene activity from more than 336,000 individual cells drawn from human embryonic tissue.<sup><a id="cite-8-3" class="citation" href="#ref-8" aria-label="Reference 8" title="How scientists use Claude to accelerate research">8</a></sup> A large number of cells can give researchers a detailed picture of cell states. It is not the same as the number of independent people in the study. Many cells share the same donor, preparation and instrument. Validation should separate donors and experimental settings when those are the conditions under which the result is expected to generalize.</p>
+<p>Laura Luebbert’s essay on biological agents emphasizes the value of reliable retrieval.<sup><a id="cite-7-3" class="citation" href="#ref-7" aria-label="Reference 7" title="Paving the way for AI agents in biology">7</a></sup> A deterministic tool returns a defined result for a specified query. A language model adds flexibility in deciding what to request and explaining the result. The combination is sensible because a researcher can inspect the record rather than trust the model’s recollection. But an exact answer to a poorly framed query remains wrong. Record versions, inclusion criteria and missing values belong in the scientific result.</p>
+<h3>Selection changes the apparent success rate</h3>
+<p>Matthew Schwartz’s guest essay describes choosing questions suited to computational assistance.<sup><a id="cite-10-2" class="citation" href="#ref-10" aria-label="Reference 10" title="Claude-shaped science">10</a></sup> The method is valuable, but the choice creates a selection effect. Problems with fast checks and machine-readable inputs offer many opportunities to correct mistakes. An ambiguous observation requiring months of follow-up does not. The essay concerns research practice; it is not medical validation.</p>
+<p>For a research director, the practical implication is to record the full portfolio of attempts. How many analyses were requested? How many yielded interpretable results? How many survived evaluation on genuinely new data? An agent that produces a strong result after many abandoned attempts may still be worthwhile. Its cost and expected yield cannot be inferred from its strongest example alone.</p>
+<h2 id="section-5">Chemistry: reading a spectrum in both directions</h2>
+
+<p>Nuclear magnetic resonance, or NMR, provides information about the chemical environments of atomic nuclei. Nearby atoms influence the observed signal. The position of a peak is called a chemical shift and is commonly expressed in parts per million. Predicting a spectrum from a known structure is the forward problem. Inferring a structure that could explain an observed spectrum is the inverse problem.<sup><a id="cite-9-2" class="citation" href="#ref-9" aria-label="Reference 9" title="Making Claude a chemist">9</a></sup></p>
+<p>The difference is like predicting the shadow of a familiar object and trying to identify an unfamiliar object from its shadow. Several structures may fit a limited set of observations. Additional information narrows the possibilities. A SMILES string is a textual description of molecular structure, not proof that a sample was made or identified uniquely.</p>
+<h3>What the benchmark measured</h3>
+<p>Anthropic reports a comparison of Opus 4.7, Opus 4.6 and Sonnet 4.6 with ChemDraw and MestReNova using 20 compounds drawn from chemistry preprints after the stated training cutoff. For hydrogen shifts, Opus 4.7 had a reported mean absolute error of 0.079 parts per million. For carbon the reported errors for Opus 4.7 and MestReNova were 1.37 and 1.48 parts per million respectively.<sup><a id="cite-9-3" class="citation" href="#ref-9" aria-label="Reference 9" title="Making Claude a chemist">9</a></sup> A mean absolute error averages the size of the misses without letting positive and negative errors cancel. The scales differ by nucleus; the two columns are not comparable measures of difficulty.</p>
+<p>In the reverse task the team presented 15 problems and allowed up to three ranked candidates on each of three attempts. Eight simpler cases used spectra and a molecular formula. The seven more complex cases also included information about the starting material. The model recovered all eight simpler structures on each attempt. Four harder targets were recovered on all three runs and the remaining three on two runs.<sup><a id="cite-9-4" class="citation" href="#ref-9" aria-label="Reference 9" title="Making Claude a chemist">9</a></sup></p>
+<p>That last qualification changes the scientific interpretation. The harder set tested the ability to combine measurement and context, not recovery from spectra alone. A laboratory considering routine assistance would want the top choice separately from any answer in a list, accuracy on ambiguous spectra and the frequency of plausible but incorrect assignments. A prediction that fits the evidence can still need confirmation from a different measurement.</p>
+<h2 id="section-6">Software acceleration: what a fourfold gain buys</h2>
+
+<p>Anthropic reports that Claude helped optimize more than 30 open-source biomolecular models in under four weeks, with roughly fourfold average speedup and a lower-memory mode for larger systems.<sup><a id="cite-3-3" class="citation" href="#ref-3" aria-label="Reference 3" title="How Claude is uplifting biomolecular modeling">3</a></sup> These are engineering claims about running models. They do not say that the resulting structures became four times more accurate.</p>
+<p>The distinction matters economically. If computation is the constraint, a faster run may let a team compare more hypotheses within a fixed budget. If sample collection or interpretation takes most of the time, the same software gain may barely change the project calendar. Memory reduction can be important even without a speedup if a previously inaccessible problem fits available hardware.</p>
+<p>A replication should compare the same inputs, hardware, precision and software versions. Check output differences, especially around the threshold used to select candidates. Small numerical discrepancies can change which candidate is sent for expensive validation even when an average score barely moves. Report the cost per usable result after failures and expert review, not only time inside the fastest part of the program.</p>
+<h2 id="section-7">Moving from computation to experimental evidence</h2>
+
+<h3>Binding is a physical result, not a therapy</h3>
+<p>In the October scorpion-antivenom research case, Anthropic reported that 17 of 211 experimentally tested designs met its binding criteria.<sup><a id="cite-11-2" class="citation" href="#ref-11" aria-label="Reference 11" title="How Claude designed protein binders against scorpion neurotoxins">11</a></sup> This is a more demanding observation than a prediction that two molecules should fit. It is also a result for a selected subset, not a general success rate for every proposal. The experimental question was whether binding occurred, not whether a treatment prevented harm in patients.</p>
+<p>A therapeutic claim requires evidence that binding produces the intended functional effect, that the intervention can reach the relevant location safely and that benefits outweigh harms. Those are different studies. The public-health importance of the problem should raise the standard of evidence, not lower it. This discussion concerns interpretation and oversight rather than experimental design instructions.</p>
+<h3>A portfolio of drug-development collaborations</h3>
+<p>Anthropic’s October 27 account includes BigHat Biosciences, Bristol Myers Squibb, Divergence Labs, Enveda, Generate Biomedicines and The Column Group.<sup><a id="cite-4-3" class="citation" href="#ref-4" aria-label="Reference 4" title="Early progress on accelerating drug development with Claude">4</a></sup> The names describe different roles: candidate discovery, improvement of existing candidates, documentation and organizational decisions. Counting six collaborations as six new medicines would confuse participation with outcome.</p>
+<p>Divergence’s case describes a large computational search followed by early testing. Generate’s concerns a functional component of cell therapy. BigHat’s is an example of improving more than one property at once.<sup><a id="cite-4-4" class="citation" href="#ref-4" aria-label="Reference 4" title="Early progress on accelerating drug development with Claude">4</a></sup> A molecule can attach strongly to its target yet be hard to manufacture or store. The question is whether the desirable properties survive together, not whether the best result on each measure can be quoted in isolation.</p>
+<p>BigHat reportedly tested about 1,010 variants over about ten weeks. The team reconsidered whether its initial measures of stability and clumping were informative and returned to the underlying data.<sup><a id="cite-4-5" class="citation" href="#ref-4" aria-label="Reference 4" title="Early progress on accelerating drug development with Claude">4</a></sup> This is an important scientific contribution even apart from the strongest reported candidate. Optimizing a misleading measure faster can take a program farther from its goal. Revising that measure during the project also makes later confirmation on new material particularly valuable.</p>
+<h3>A closer look at manufacturing review</h3>
+<p>Enveda’s own technical report narrows the scope of the summary claim. Its study concerned four executed batch records from one Phase 2 campaign, comprising 1,061 largely handwritten scanned pages. An executed batch record documents what was actually done during production. Reviewers look for discrepancies between that record and the applicable requirements.<sup><a id="cite-1-2" class="citation" href="#ref-1" aria-label="Reference 1" title="CDP: a language-model system for quality review of executed pharmaceutical batch records">1</a></sup></p>
+<div class="table-wrap" role="region" tabindex="0" aria-label="Research table"><table>
+<thead>
+<tr>
+<th>Question</th>
+<th>Reported observation</th>
+<th>Interpretation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Did it recover known issues?</td>
+<td>All 11 human-identified actionable comments appeared in at least one system run.<sup><a id="cite-1-3" class="citation" href="#ref-1" aria-label="Reference 1" title="CDP: a language-model system for quality review of executed pharmaceutical batch records">1</a></sup></td>
+<td>Coverage across runs is not guaranteed single-run recall.</td>
+</tr>
+<tr>
+<td>Did it add information?</td>
+<td>Single Opus 4.7 runs added seven actionable comments not raised by human reviewers.<sup><a id="cite-1-4" class="citation" href="#ref-1" aria-label="Reference 1" title="CDP: a language-model system for quality review of executed pharmaceutical batch records">1</a></sup></td>
+<td>Human review is itself an imperfect reference.</td>
+</tr>
+<tr>
+<td>How noisy was it?</td>
+<td>79% of system comments and 82% of human comments required no action.<sup><a id="cite-1-5" class="citation" href="#ref-1" aria-label="Reference 1" title="CDP: a language-model system for quality review of executed pharmaceutical batch records">1</a></sup></td>
+<td>Reviewing low-value alerts has a cost on both sides.</td>
+</tr>
+<tr>
+<td>Did review get faster?</td>
+<td>The company reports a 9.4-fold time difference for a check with system comments available in advance.<sup><a id="cite-1-6" class="citation" href="#ref-1" aria-label="Reference 1" title="CDP: a language-model system for quality review of executed pharmaceutical batch records">1</a></sup></td>
+<td>Aided review, not autonomous batch release.</td>
+</tr>
+</tbody>
+</table></div>
+<p>The partner report is closer to the measurement than the overview, but it describes the same collaboration. It is not independent replication. A second manufacturer could test whether the result persists with different handwriting, document layouts, quality teams and error prevalence. A large number of pages from a single campaign does not solve the problem of limited diversity.</p>
+<h2 id="section-8">Claude Conjectures and the cost of checking ideas</h2>
+
+<p>On December 17, Anthropic described tens of thousands of candidate discoveries from public data, an open catalogue of selected ideas and grants of up to $100 million to pursue them.<sup><a id="cite-12-2" class="citation" href="#ref-12" aria-label="Reference 12" title="Introducing Claude Conjectures">12</a></sup> The dollar amount is a ceiling, not money already distributed. The catalogue includes suggestions about previously overlooked gene activity and RNA processing. These are hypotheses until the relevant evidence is available.</p>
+<p>Searching an enormous dataset changes the odds of finding something surprising by accident. A rare pattern may reflect how data were collected, a repeated annotation mistake or an unusual subgroup. A persuasive narrative written after seeing a pattern can make it sound inevitable. Separating the data used to discover a pattern from the data used to test it is therefore more important than simply generating more explanations.</p>
+<p>The economic bottleneck also changes. Researchers, samples, instruments and independent review remain scarce. If the number of proposals increases while validation capacity stays fixed, the queue can grow. A grant program can help finance the next step, but the informative public record would include rejected hypotheses, attempted replications, negative findings and cost per confirmed result.</p>
+<p>For sensitive biological research, access decisions, oversight and release review should be distinct from assessments of scientific novelty. A system’s ability to help with legitimate work does not resolve whether every output should be distributed. A useful governance record states who can authorize work, how decisions are audited and what triggers escalation or withdrawal.</p>
+<h2 id="section-9">Comparing Anthropic with OpenAI and Google DeepMind</h2>
+
+<p>The earlier comparison had an asymmetrical bibliography. A larger collection of company posts cannot establish which laboratory is ahead. Three matched questions produce a more useful picture.</p>
+<p><strong>Can a system work with clinical information?</strong> Anthropic’s healthcare materials document integrations and intended workflows.<sup><a id="cite-2-7" class="citation" href="#ref-2" aria-label="Reference 2" title="Advancing Claude in healthcare and the life sciences">2</a></sup> OpenAI’s Penda study evaluated decision support across real visits; Google’s AMIE study examined supervised history taking.<sup><a id="cite-16-1" class="citation" href="#ref-16" aria-label="Reference 16" title="AI-based Clinical Decision Support for Primary Care: A Real-World Study">16</a></sup><sup><a id="cite-17-1" class="citation" href="#ref-17" aria-label="Reference 17" title="[2603.08448] A prospective clinical feasibility study of a conversational diagnostic AI in an ambulatory primary care clinic">17</a></sup> These are different interventions and populations. An authorization product should be compared with another authorization process, not with a diagnostic conversation.</p>
+<p><strong>Does predicted binding survive measurement?</strong> Anthropic’s selected designs, OpenAI’s Onava collaboration and Google’s AlphaProteo work each involved physical testing.<sup><a id="cite-11-3" class="citation" href="#ref-11" aria-label="Reference 11" title="How Claude designed protein binders against scorpion neurotoxins">11</a></sup><sup><a id="cite-18-1" class="citation" href="#ref-18" aria-label="Reference 18" title="GPT-6 models demonstrate intrinsic protein-design capabilities">18</a></sup><sup><a id="cite-19-1" class="citation" href="#ref-19" aria-label="Reference 19" title="AlphaProteo generates novel proteins for biology and health research">19</a></sup> Their targets, starting information, candidate-selection rules and resources differed. A ranking based on pooled hit fractions would reward the easiest target or most selective screening process.</p>
+<p><strong>Does faster computation change research outcomes?</strong> Anthropic’s software work and Google’s simulation projects report engineering gains.<sup><a id="cite-3-4" class="citation" href="#ref-3" aria-label="Reference 3" title="How Claude is uplifting biomolecular modeling">3</a></sup><sup><a id="cite-20-1" class="citation" href="#ref-20" aria-label="Reference 20" title="Accelerating science&#x27;s simulation engines with Gemini 4 | Google Antigravity Blog">20</a></sup> A fair comparison would specify identical workloads and accepted numerical error. Research value then depends on whether the extra computation changed a decision, not simply on the number of jobs completed.</p>
+<p>Read the detailed <a href="openai.html">OpenAI report</a>, <a href="deepmind.html">Google DeepMind report</a> and <a href="timeline.html">comparative timeline</a> for the other evidence chains.</p>
+<h2 id="section-10">The next three decisions</h2>
+
+<p>First, a healthcare organization can evaluate a bounded drafting or retrieval task where the original record remains visible and the final decision is owned by a person. The threshold is improved net review effort with no unacceptable increase in harmful omissions. A pilot that measures only response time is incomplete.</p>
+<p>Second, a scientific team can reproduce one computational result on unfamiliar data. The relevant budget includes the expert who repairs an analysis and the instrument time needed to check the conclusion. Publication of failed attempts would make the expected value of a deployment easier to estimate.</p>
+<p>Third, a funder can follow a cohort of conjectures from public release to independent replication. A small number of durable discoveries could justify substantial search effort, but only if both the failures and total resources are visible. Over the next decade the most valuable capability may prove to be choosing which uncertainties deserve a costly experiment.</p>
+<p>The manufacturing example offers a practical standard for all three decisions: identify the unit of work, preserve the denominator, state who checked the result and describe what happened after the AI made its suggestion. Where the patient outcome was not measured, leave it open.</p>
+<h2 id="section-11">Evidence boundaries</h2>
+
+<p>This analysis distinguishes Anthropic releases and demonstrations, guest perspectives, implementation commentary, a partner technical report and external studies. The institutional accounts describe what their authors report. No patient-level data, private product deployments or unpublished replication results were examined. The selected cases do not establish clinical efficacy, regulatory authorization or comparative superiority.</p>
+<h2 id="references">References</h2><p class="caption">Public sources accessed 22 December 2026. Dates on technical papers may refer to the associated release. Undated sources are marked n.d. Companion papers and announcements are not independent replications. Select ↩ to return to the first citation.</p><ol class="bibliography"><li id="ref-1"><small>First-party account · 27 Oct 2026</small>Enveda. <a href="https://enveda.com/CMC-Document-Processor/" rel="noopener noreferrer" target="_blank">CDP: a language-model system for quality review of executed pharmaceutical batch records ↗</a>  <a class="back" href="#cite-1-1" aria-label="Return to first citation 1">↩</a></li>
+<li id="ref-2"><small>First-party account · Jan 11, 2026</small>Anthropic. <a href="https://www.anthropic.com/news/healthcare-life-sciences" rel="noopener noreferrer" target="_blank">Advancing Claude in healthcare and the life sciences ↗</a>  <a class="back" href="#cite-2-1" aria-label="Return to first citation 2">↩</a></li>
+<li id="ref-3"><small>First-party account · Sep 17, 2026</small>Anthropic. <a href="https://www.anthropic.com/research/claude-uplifts-biomolecular-modeling" rel="noopener noreferrer" target="_blank">How Claude is uplifting biomolecular modeling ↗</a>  <a class="back" href="#cite-3-1" aria-label="Return to first citation 3">↩</a></li>
+<li id="ref-4"><small>First-party account · Oct 27, 2026</small>Anthropic. <a href="https://www.anthropic.com/research/early-progress-drug-development" rel="noopener noreferrer" target="_blank">Early progress on accelerating drug development with Claude ↗</a>  <a class="back" href="#cite-4-1" aria-label="Return to first citation 4">↩</a></li>
+<li id="ref-5"><small>First-party account · Oct 20, 2025</small>Anthropic. <a href="https://www.anthropic.com/news/claude-for-life-sciences" rel="noopener noreferrer" target="_blank">Claude for Life Sciences ↗</a>  <a class="back" href="#cite-5-1" aria-label="Return to first citation 5">↩</a></li>
+<li id="ref-6"><small>First-party account · Mar 23, 2026</small>Anthropic. <a href="https://www.anthropic.com/research/introducing-anthropic-science" rel="noopener noreferrer" target="_blank">Introducing our Science Blog ↗</a>  <a class="back" href="#cite-6-1" aria-label="Return to first citation 6">↩</a></li>
+<li id="ref-7"><small>Commentary / reporting · Jun 8, 2026</small>Laura Luebbert. <a href="https://www.anthropic.com/research/agents-in-biology" rel="noopener noreferrer" target="_blank">Paving the way for AI agents in biology ↗</a>  <a class="back" href="#cite-7-1" aria-label="Return to first citation 7">↩</a></li>
+<li id="ref-8"><small>First-party account · Jan 15, 2026</small>Anthropic. <a href="https://www.anthropic.com/research/accelerating-scientific-research" rel="noopener noreferrer" target="_blank">How scientists use Claude to accelerate research ↗</a>  <a class="back" href="#cite-8-1" aria-label="Return to first citation 8">↩</a></li>
+<li id="ref-9"><small>First-party account · Jun 5, 2026</small>Anthropic. <a href="https://www.anthropic.com/research/making-claude-a-chemist" rel="noopener noreferrer" target="_blank">Making Claude a chemist ↗</a>  <a class="back" href="#cite-9-1" aria-label="Return to first citation 9">↩</a></li>
+<li id="ref-10"><small>Commentary / reporting · Oct 1, 2026</small>Matthew Schwartz. <a href="https://www.anthropic.com/research/claude-shaped-science" rel="noopener noreferrer" target="_blank">Claude-shaped science ↗</a>  <a class="back" href="#cite-10-1" aria-label="Return to first citation 10">↩</a></li>
+<li id="ref-11"><small>First-party account · Oct 20, 2026</small>Anthropic. <a href="https://www.anthropic.com/research/claude-scorpion-toxin-binder-design" rel="noopener noreferrer" target="_blank">How Claude designed protein binders against scorpion neurotoxins ↗</a>  <a class="back" href="#cite-11-1" aria-label="Return to first citation 11">↩</a></li>
+<li id="ref-12"><small>First-party account · Dec 17, 2026</small>Anthropic. <a href="https://www.anthropic.com/conjectures" rel="noopener noreferrer" target="_blank">Introducing Claude Conjectures ↗</a>  <a class="back" href="#cite-12-1" aria-label="Return to first citation 12">↩</a></li>
+<li id="ref-13"><small>Institutional source · n.d.</small>CMS. <a href="https://www.cms.gov/medicare/coverage/determination-process" rel="noopener noreferrer" target="_blank">Medicare Coverage Determination Process ↗</a>  <a class="back" href="#cite-13-1" aria-label="Return to first citation 13">↩</a></li>
+<li id="ref-14"><small>First-party account · n.d.</small>Anthropic. <a href="https://claude.com/solutions/healthcare" rel="noopener noreferrer" target="_blank">Healthcare ↗</a>  <a class="back" href="#cite-14-1" aria-label="Return to first citation 14">↩</a></li>
+<li id="ref-15"><small>Commentary / reporting · May 06, 2026</small>Flobotics. <a href="https://www.flobotics.io/blog/claude-for-healthcare" rel="noopener noreferrer" target="_blank">Claude for Healthcare Overview ↗</a>  <a class="back" href="#cite-15-1" aria-label="Return to first citation 15">↩</a></li>
+<li id="ref-16"><small>Technical paper · release · 22 Jul 2025</small>Robert Korom et al.. <a href="https://cdn.openai.com/pdf/a794887b-5a77-4207-bb62-e52c900463f1/penda_paper.pdf" rel="noopener noreferrer" target="_blank">AI-based Clinical Decision Support for Primary Care: A Real-World Study ↗</a>  <a class="back" href="#cite-16-1" aria-label="Return to first citation 16">↩</a></li>
+<li id="ref-17"><small>Preprint · Mar 2026</small>Peter Brodeur et al.. <a href="https://arxiv.org/abs/2603.08448" rel="noopener noreferrer" target="_blank">[2603.08448] A prospective clinical feasibility study of a conversational diagnostic AI in an ambulatory primary care clinic ↗</a>  <a class="back" href="#cite-17-1" aria-label="Return to first citation 17">↩</a></li>
+<li id="ref-18"><small>Project account · November 24, 2026</small>OpenAI. <a href="https://openai.com/index/gpt-6-models-demonstrate-intrinsic-protein-design-capabilities/" rel="noopener noreferrer" target="_blank">GPT-6 models demonstrate intrinsic protein-design capabilities ↗</a>  <a class="back" href="#cite-18-1" aria-label="Return to first citation 18">↩</a></li>
+<li id="ref-19"><small>Project account · September 5, 2024</small>Google DeepMind. <a href="https://deepmind.google/blog/alphaproteo-generates-novel-proteins-for-biology-and-health-research/" rel="noopener noreferrer" target="_blank">AlphaProteo generates novel proteins for biology and health research ↗</a>  <a class="back" href="#cite-19-1" aria-label="Return to first citation 19">↩</a></li>
+<li id="ref-20"><small>Technical account · 15 Dec 2026</small>Google Antigravity. <a href="https://antigravity.google/blog/accelerating-simulation-engines-with-gemini/" rel="noopener noreferrer" target="_blank">Accelerating science&#x27;s simulation engines with Gemini 4 | Google Antigravity Blog ↗</a>  <a class="back" href="#cite-20-1" aria-label="Return to first citation 20">↩</a></li>
+</ol>
+<nav class="related" aria-label="Related reports"><h2>Continue reading</h2><a href="global.html">Global HealthTech: who pays for progress? ↗</a><a href="openai.html">OpenAI — Health &amp; Life Sciences ↗</a><a href="deepmind.html">Google DeepMind — Health &amp; Life Sciences ↗</a><a href="timeline.html">Two paths through biology ↗</a><a href="#top">↑ Back to top</a></nav></article></div></main></body></html>
