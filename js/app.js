@@ -131,6 +131,9 @@ document.addEventListener('keydown', event => {
 });
 
 // ---------- BELIEFS ----------
+// The paper object that stands beside each conviction.
+const BELIEF_SCENES = ['bridge', 'mobile', 'people', 'glasses', 'stages'];
+
 function renderBeliefs() {
   const introEl = document.getElementById('beliefs-intro');
   const tocEl = document.getElementById('beliefs-toc');
@@ -142,17 +145,18 @@ function renderBeliefs() {
 
   if (tocEl) {
     tocEl.innerHTML = sections.map(s => `
-      <button type="button" onclick="scrollToBeliefSection('${s.id}')" class="btn-outline px-2.5 py-1 text-xs font-mono-label">
+      <button type="button" onclick="scrollToBeliefSection('${s.id}')" class="index-tab">
         ${s.order}. ${escapeHtml(s.title)}
       </button>
     `).join('');
   }
 
-  container.innerHTML = sections.map(s => `
-    <article id="belief-${s.id}" class="pb-7 border-b hairline last:border-b-0">
-      <div class="font-mono-label text-[11px] uppercase tracking-wider text-[#666666] mb-1">Conviction ${s.order}</div>
-      <h2 class="text-lg sm:text-xl font-semibold text-[#111111] mb-3">${escapeHtml(s.title)}</h2>
-      <div class="space-y-3.5 text-[15px] leading-relaxed text-[#222222]">
+  container.innerHTML = sections.map((s, i) => `
+    <article id="belief-${s.id}" class="belief" data-paper-area>
+      <div class="belief-art opens"><div data-paper="${BELIEF_SCENES[i]}"></div></div>
+      <div class="belief-text">
+        <div class="kicker">Conviction ${s.order}</div>
+        <h2>${escapeHtml(s.title)}</h2>
         ${s.paragraphs.map(p => `<p>${escapeHtml(p)}</p>`).join('')}
       </div>
     </article>
@@ -177,6 +181,7 @@ function renderMemo(id) {
   const container = document.getElementById('memo-content');
   if (!container) return;
   renderInvestmentMemo(container, target);
+  window.Site?.memo(target);
 }
 
 function copyMemoLink() {
@@ -198,9 +203,9 @@ function renderSourcing() {
   const mapGrid = document.getElementById('market-map-grid');
   if (srcEl) {
     srcEl.innerHTML = `
-      <div class="box p-6">
-        <div class="font-mono-label text-xs uppercase text-[#666666] mb-1">Deal Sourcing Registry</div>
-        <p class="text-sm text-[#333333] leading-relaxed">
+      <div class="sheet">
+        <div class="soft">Deal Sourcing Registry</div>
+        <p>
           Clean workspace for personal deal tracking and meeting logs. Connects with the verified Deal Monitor in the Market section.
         </p>
       </div>
@@ -208,9 +213,9 @@ function renderSourcing() {
   }
   if (mapGrid) {
     mapGrid.innerHTML = `
-      <div class="box-white p-6 col-span-full">
-        <div class="font-mono-label text-xs uppercase text-[#666666] mb-1">Ecosystem Map</div>
-        <p class="text-sm text-[#333333]">Empty workspace ready for tracked startups across Ops AI, Diagnostics, and TechBio.</p>
+      <div class="sheet">
+        <div class="soft">Ecosystem Map</div>
+        <p>Empty workspace ready for tracked startups across Ops AI, Diagnostics, and TechBio.</p>
       </div>
     `;
   }
@@ -231,7 +236,7 @@ function initNotes() {
   for (const category of new Set(['All', ...PORTFOLIO_DATA.notes.map(n => n.category)])) {
     const button = document.createElement('button');
     button.type = 'button';
-    button.className = 'pill-btn px-2.5 py-1.5 text-xs font-mono-label';
+    button.className = 'pill-btn';
     button.dataset.noteCat = category;
     button.textContent = category;
     button.addEventListener('click', () => {
@@ -289,34 +294,36 @@ function renderNotes(linkedNote) {
   document.getElementById('note-clear').hidden = activeNoteCategory === 'All' && !search.value;
   readerEl.hidden = !current;
   if (!current) {
-    listEl.innerHTML = '<p class="text-sm text-[#666666]">No matching notes. Try another term or clear the filters.</p>';
+    listEl.innerHTML = '<p class="soft">No matching notes. Try another term or clear the filters.</p>';
     readerEl.replaceChildren();
     return;
   }
   activeNoteId = current.id;
 
   listEl.innerHTML = notes.map(n => `
-    <a href="#notes/${n.id}" ${n === current ? 'aria-current="true"' : ''} class="block w-full text-left p-4 border transition-colors ${n === current ? 'bg-[#fafafa] border-[#111111]' : 'hairline bg-white hover:bg-[#fafafa]'}">
-      <div class="flex items-center justify-between gap-2 font-mono-label text-[11px] text-[#666666]">
+    <a href="#notes/${n.id}" ${n === current ? 'aria-current="true"' : ''} class="note-card">
+      <div class="note-meta">
         <span>Entry ${n.order}</span>
         <span>${n.category}</span>
       </div>
-      <div class="text-sm font-semibold text-[#111111] mt-1">${n.title}</div>
-      <p class="text-xs text-[#666666] mt-1">${n.summary}</p>
+      <div class="note-title">${n.title}</div>
+      <p>${n.summary}</p>
     </a>
   `).join('');
 
   readerEl.innerHTML = `
-    <div class="font-mono-label text-xs text-[#666666] mb-2">Entry ${current.order} · ${current.category}</div>
-    <h2 class="text-xl font-semibold text-[#111111] mb-4">${current.title}</h2>
-    <div class="text-sm text-[#222222] leading-relaxed space-y-3">${current.body}</div>
+    <div class="note-meta">Entry ${current.order} · ${current.category}</div>
+    <h2>${current.title}</h2>
+    <div class="note-body">${current.body}</div>
   `;
+  window.Site?.note(current.id);
 }
 // ---------- COFFEE FORM ----------
 function selectContactType(type, btn) {
   coffeeState.type = type;
   document.querySelectorAll('[data-contact-type]').forEach(b => b.classList.remove('active'));
   btn.classList.add('active');
+  window.Site?.contact({ type });
 }
 
 async function submitCoffeeForm(e) {
@@ -343,6 +350,7 @@ async function submitCoffeeForm(e) {
       statusBox.textContent = `${coffeeState.type} request sent. Looking forward to connecting.`;
       statusBox.classList.remove('hidden');
       showToast(`${coffeeState.type} request sent`);
+      window.Site?.contact({ sent: true });
       return;
     }
     throw new Error('Fallback required');

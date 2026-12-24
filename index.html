@@ -10,27 +10,27 @@
   <link rel="stylesheet" href="css/utilities.css" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400..700&family=Familjen+Grotesk:wght@400..700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/styles.css" />
   <script src="js/theme.js"></script>
-  <link rel="stylesheet" href="css/abyss.css" />
-  <link rel="stylesheet" href="css/control-effects.css" />
   <link rel="stylesheet" href="css/report-visuals.css" />
-  <link rel="stylesheet" href="css/publications.css" />
 
-  <script defer src="js/abyss.js"></script>
-  <script defer src="js/ocean.js"></script>
-  <script defer src="js/control-effects.js"></script>
+  <script defer src="js/paper.js"></script>
+  <script defer src="js/paper-crane.js"></script>
+  <script defer src="js/paper-land.js"></script>
+  <script defer src="js/paper-models.js"></script>
+  <script defer src="js/site.js"></script>
   <script defer src="js/report-visuals.js"></script>
 
   <script defer src="/_vercel/insights/script.js"></script>
 </head>
-<body class="bg-white text-[#111111] min-h-screen flex flex-col">
+<body>
 
   <!-- Sticky Top Navbar -->
-  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b hairline">
-    <div class="max-w-5xl mx-auto px-5 h-14 flex items-center justify-between">
-      <a href="#home" class="font-mono-label text-xs tracking-wider uppercase text-[#111111] font-medium whitespace-nowrap">
+  <header>
+    <div>
+      <a href="#home" class="brand">
+        <span class="brand-mark" aria-hidden="true"></span>
         RUBEN LEGRANDJACQUES
       </a>
 
@@ -39,7 +39,7 @@
           <path d="M2 5h16M2 10h16M2 15h16"/>
         </svg>
       </button>
-      <nav id="site-nav" class="hidden md:flex items-center gap-4 text-[13px]">
+      <nav id="site-nav">
         <a href="#home" data-nav="home" class="nav-link">Home</a>
         <a href="#beliefs" data-nav="beliefs" class="nav-link">Beliefs</a>
         <a href="#market" data-nav="market" class="nav-link">Market Intelligence</a>
@@ -53,100 +53,111 @@
   </header>
 
   <!-- Main Container -->
-  <main class="flex-1 w-full max-w-5xl mx-auto px-5 py-8 sm:py-12">
+  <main>
 
     <!-- Subtle ?fund= Personalization Note -->
-    <p id="fund-note" class="hidden text-xs font-mono-label text-[#666666] mb-6 pb-3 border-b hairline"></p>
+    <p id="fund-note" class="hidden"></p>
 
     <!-- ==================== VIEW: HOME ==================== -->
-    <section id="view-home" class="page-view active max-w-3xl mx-auto">
-      <div class="mb-8">
-        <h1 class="text-2xl sm:text-3xl font-semibold tracking-tight text-[#111111]">RUBEN LEGRANDJACQUES</h1>
-        <p class="font-mono-label text-xs text-[#666666] mt-1">Biomedical Engineering &amp; Digital Health · Paris</p>
+    <section id="view-home" class="page-view active">
+      <div class="hero home-hero" data-paper-area>
+        <h1><span>RUBEN</span> <span>LEGRANDJACQUES</span></h1>
+        <p>Biomedical Engineering &amp; Digital <span class="keep">Health ·</span> Paris</p>
+        <div class="home-crane" data-paper="crane"></div>
       </div>
 
-      <div class="space-y-4 text-[15px] leading-relaxed text-[#222222] mb-8">
-        <p>
+      <div class="letter">
+        <div class="leaf opens" data-paper-area>
+          <p>
           Hello, I'm Ruben. I'm completing a degree in Biomedical Engineering and Digital Health at ISEP, in collaboration with Université Paris Cité and Arts et Métiers in Paris.
         </p>
-        <p>
+          <div class="pop" data-paper="cross"></div>
+        </div>
+        <div class="leaf opens" data-paper-area>
+          <p>
           I'm naturally drawn to technology, innovation, and being at the forefront of what's next. I believe in continuous learning, pushing beyond my comfort zone, and taking on difficult challenges simply because they offer an opportunity to grow. I often associate this mindset with Japanese philosophy: discipline, curiosity, self-improvement, and the belief that there is always room to get better.
         </p>
-        <p>
+          <div class="pop" data-paper="stairs"></div>
+        </div>
+        <div class="leaf opens" data-paper-area>
+          <p>
           What draws me to investing is the opportunity to see the bigger picture: how technology, medicine, business models, and market trends intersect.
         </p>
-        <p>
+          <div class="pop" data-paper="weave"></div>
+        </div>
+        <div class="leaf opens" data-paper-area>
+          <p>
           I spent 12 years growing up across the US, Japan, and South Korea before continuing my studies in Prague and Paris. Along the way, I've explored electronics, AI, medicine, and business, developing a natural curiosity for how different ecosystems operate and evolve.
         </p>
-        <p>
+          <div class="pop" data-paper="map"></div>
+        </div>
+        <div class="leaf opens" data-paper-area>
+          <p>
           What interests me most is translational science: helping promising technologies move beyond the lab and become meaningful solutions for doctors and patients.
         </p>
-      </div>
+          <div class="pop" data-paper="flask"></div>
+        </div>
 
-      <div class="mb-10">
-        <p class="text-sm font-medium text-[#111111] mb-2">Get in touch:</p>
-        <ul class="list-disc pl-5 space-y-1.5 text-sm text-[#222222]">
+        <div class="reach opens">
+        <p>Get in touch:</p>
+        <ul>
           <li><a href="#coffee" class="editorial-link">Get in Touch &amp; Coffee</a></li>
-          <li><button type="button" onclick="copyEmail()" class="editorial-link text-left">Contact Email</button></li>
+          <li><button type="button" onclick="copyEmail()" class="editorial-link">Contact Email</button></li>
           <li><a href="https://www.linkedin.com/in/legrandjacques-ruben/" target="_blank" rel="noopener" class="editorial-link">LinkedIn</a></li>
           <li><a href="#cv" class="editorial-link">CV &amp; Background</a></li>
-          <li><a href="#market" class="editorial-link">VC Market Intelligence Dashboard ↗</a></li>
+          <li><a href="#market" class="editorial-link">VC Market Intelligence <span class="keep">Dashboard ↗</span></a></li>
         </ul>
       </div>
+      </div>
 
-      <hr class="hairline my-8" />
-
-      <div>
-        <h2 class="font-mono-label text-xs uppercase tracking-widest text-[#666666] mb-5">WORK &amp; RESEARCH</h2>
-        <div class="space-y-5 text-sm text-[#222222]">
-          <div>
-            <h3 class="font-semibold text-[#111111] mb-1.5">Where I’d start</h3>
-                        <ul class="list-disc pl-5 space-y-1.5">
-                          <li><a href="#beliefs" class="editorial-link">Beliefs</a> — Why I care about what happens to a discovery after it leaves the lab.</li>
-                          <li><a href="#market" class="editorial-link">Market Intelligence</a> — Where I see room for a better tool in the clinic, starting in France.</li>
-                          <li><a href="#sourcing" class="editorial-link">Sourcing</a> — The teams I want to understand and what I’d ask on a first call.</li>
-                          <li><a href="#memos/owkin" class="editorial-link">Investment Memos</a> — Start with Owkin: what can you learn about a business from a pharma deal that doesn’t disclose its price?</li>
-                          <li><a href="#notes" class="editorial-link">Notes</a> — What I’m learning along the way.</li>
-                          <li><a href="tools.html" class="editorial-link">Finance tools</a> — Try your own assumptions about valuation, ownership and returns.</li>
-                        </ul>
-          </div>
-        </div>
+      <div class="home-start">
+        <h2>WORK &amp; RESEARCH</h2>
+        <h3>Where I’d start</h3>
+                        <ul class="folders">
+          <li class="folder" data-paper-area><div class="pop" data-paper="bridge"></div><p class="folder-front"><a href="#beliefs" class="editorial-link">Beliefs</a> — Why I care about what happens to a discovery after it leaves the lab.</p></li>
+          <li class="folder" data-paper-area><div class="pop" data-paper="globe"></div><p class="folder-front"><a href="#market" class="editorial-link">Market Intelligence</a> — Where I see room for a better tool in the clinic, starting in France.</p></li>
+          <li class="folder" data-paper-area><div class="pop" data-paper="cups"></div><p class="folder-front"><a href="#sourcing" class="editorial-link">Sourcing</a> — The teams I want to understand and what I’d ask on a first call.</p></li>
+          <li class="folder" data-paper-area><div class="pop" data-paper="twins"></div><p class="folder-front"><a href="#memos/owkin" class="editorial-link">Investment Memos</a> — Start with Owkin: what can you learn about a business from a pharma deal that doesn’t disclose its price?</p></li>
+          <li class="folder" data-paper-area><div class="pop" data-paper="reading"></div><p class="folder-front"><a href="#notes" class="editorial-link">Notes</a> — What I’m learning along the way.</p></li>
+          <li class="folder" data-paper-area><div class="pop" data-paper="valuation"></div><p class="folder-front"><a href="tools.html" class="editorial-link">Finance tools</a> — Try your own assumptions about valuation, ownership and returns.</p></li>
+        </ul>
       </div>
     </section>
 
     <!-- ==================== VIEW: MARKET INTELLIGENCE (VC-GRADE TERMINAL) ==================== -->
     <section id="view-market" class="page-view">
-      <!-- Terminal Header -->
-      <div class="mb-6 pb-4 border-b hairline flex flex-wrap items-end justify-between gap-3">
+      <div class="hero market-hero" data-paper-area>
         <div>
-          <h1 class="text-2xl sm:text-3xl font-semibold text-[#111111]">Market Intelligence</h1>
-          <p class="text-[15px] mt-2 max-w-3xl leading-relaxed">I’d love to know how many good ideas never make it out of a hospital lab. When I look at a market, I try to follow one of those ideas as far as I can. Who would try it first? What would it take for a second hospital to pay for it?</p>
+          <h1>Market Intelligence</h1>
+          <p class="lead">I’d love to know how many good ideas never make it out of a hospital lab. When I look at a market, I try to follow one of those ideas as far as I can. Who would try it first? What would it take for a second hospital to pay for it?</p>
         </div>
+        <div class="market-globe" data-paper="globe"><span data-pin>FR</span> <span data-pin>DE</span></div>
       </div>
 
-      <section id="research-brief" class="mb-6" aria-labelledby="research-title"></section>
-      <div id="index-report-stats" class="mb-4"></div>
-      <div id="index-report-chart" class="box-white p-4 mb-6"></div>
-      <details class="box-white p-4">
-        <summary class="cursor-pointer font-semibold">Explore the data · market indicators and deal tracker</summary>
-        <p class="text-sm my-3">These filters apply to the dashboard only. The scenarios below are working hypotheses. Imported deals and portfolios stay in this browser.</p>
-        <div class="flex flex-wrap items-center gap-2 mb-4">
-          <button type="button" onclick="MarketDashboard.openModal('deals')" class="btn-solid px-3 py-1.5 text-xs font-mono-label">+ Import VC Deals</button>
-          <button type="button" onclick="MarketDashboard.openModal('portfolio')" class="btn-outline px-3 py-1.5 text-xs font-mono-label">Portfolio Registry</button>
+      <section id="research-brief" aria-labelledby="research-title"></section>
+      <div id="index-report-stats"></div>
+      <div id="index-report-chart"></div>
+      <details class="drawer">
+        <summary><span>Explore the <span class="keep">data ·</span> market indicators and deal tracker</span></summary>
+        <div class="drawer-sheet">
+        <p class="drawer-note">These filters apply to the dashboard only. The scenarios below are working hypotheses. Imported deals and portfolios stay in this browser.</p>
+        <div class="actions">
+          <button type="button" onclick="MarketDashboard.openModal('deals')" class="btn-solid">+ Import VC Deals</button>
+          <button type="button" onclick="MarketDashboard.openModal('portfolio')" class="btn-outline">Portfolio Registry</button>
         </div>
       <!-- Live Telemetry Status Strip -->
-      <div id="mkt-telemetry-bar" class="box p-3 mb-5"></div>
+      <div id="mkt-telemetry-bar"></div>
 
       <!-- Global Filter Bar -->
-      <div class="box-white p-3.5 mb-6 border hairline space-y-2.5">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <span class="font-mono-label text-[11px] uppercase text-[#111111] font-semibold">Global Terminal Filters</span>
-          <span class="font-mono-label text-[10px] text-[#666666]">Propagates across all dashboard sections</span>
+      <div class="filters">
+        <div class="filters-head">
+          <span class="filters-title">Global Terminal Filters</span>
+          <span class="soft">Propagates across all dashboard sections</span>
         </div>
-        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-xs">
+        <div class="filters-row">
           <div>
-            <label class="block font-mono-label text-[10px] uppercase text-[#666666] mb-1">Time Horizon</label>
-            <select onchange="MarketDashboard.updateFilter('period', this.value)" class="field-input py-1 px-2 text-xs">
+            <label>Time Horizon</label>
+            <select onchange="MarketDashboard.updateFilter('period', this.value)" class="field-input">
               <option value="1y">Trailing 1 Year (YoY)</option>
               <option value="current_quarter">Current Quarter (QTD)</option>
               <option value="prev_quarter">Previous Quarter (QoQ)</option>
@@ -155,8 +166,8 @@
             </select>
           </div>
           <div>
-            <label class="block font-mono-label text-[10px] uppercase text-[#666666] mb-1">Geography</label>
-            <select onchange="MarketDashboard.updateFilter('geography', this.value)" class="field-input py-1 px-2 text-xs">
+            <label>Geography</label>
+            <select onchange="MarketDashboard.updateFilter('geography', this.value)" class="field-input">
               <option value="ALL">All Europe</option>
               <option value="FR">France</option>
               <option value="DE">Germany</option>
@@ -168,8 +179,8 @@
             </select>
           </div>
           <div>
-            <label class="block font-mono-label text-[10px] uppercase text-[#666666] mb-1">Sector Focus</label>
-            <select onchange="MarketDashboard.updateFilter('sector', this.value)" class="field-input py-1 px-2 text-xs">
+            <label>Sector Focus</label>
+            <select onchange="MarketDashboard.updateFilter('sector', this.value)" class="field-input">
               <option value="ALL">All Sectors</option>
               <option value="ALL_HEALTHCARE">All Healthcare</option>
               <option value="Digital Health">Digital Health</option>
@@ -190,8 +201,8 @@
             </select>
           </div>
           <div>
-            <label class="block font-mono-label text-[10px] uppercase text-[#666666] mb-1">Funding Stage</label>
-            <select onchange="MarketDashboard.updateFilter('stage', this.value)" class="field-input py-1 px-2 text-xs">
+            <label>Funding Stage</label>
+            <select onchange="MarketDashboard.updateFilter('stage', this.value)" class="field-input">
               <option value="ALL">All Stages</option>
               <option value="EARLY">Early-Stage (Pre-Seed → A)</option>
               <option value="LATE">Late &amp; Growth (B+)</option>
@@ -206,20 +217,22 @@
       </div>
 
       <!-- Terminal Sub-Navigation Bar -->
-      <div class="flex flex-wrap items-center gap-1.5 mb-6 pb-2 border-b hairline">
-        <button type="button" data-mkt-tab="briefing" onclick="MarketDashboard.setTab('briefing')" class="pill-btn active px-3 py-1 text-xs font-mono-label">11. Executive Briefing</button>
-        <button type="button" data-mkt-tab="overview" onclick="MarketDashboard.setTab('overview')" class="pill-btn px-3 py-1 text-xs font-mono-label">01. Market Overview</button>
-        <button type="button" data-mkt-tab="europe" onclick="MarketDashboard.setTab('europe')" class="pill-btn px-3 py-1 text-xs font-mono-label">02. Europe</button>
-        <button type="button" data-mkt-tab="france" onclick="MarketDashboard.setTab('france')" class="pill-btn px-3 py-1 text-xs font-mono-label">03. France</button>
-        <button type="button" data-mkt-tab="healthcare" onclick="MarketDashboard.setTab('healthcare')" class="pill-btn px-3 py-1 text-xs font-mono-label">04. Healthcare &amp; HealthTech</button>
-        <button type="button" data-mkt-tab="deals" onclick="MarketDashboard.setTab('deals')" class="pill-btn px-3 py-1 text-xs font-mono-label">05. Deal Monitor</button>
-        <button type="button" data-mkt-tab="opportunities" onclick="MarketDashboard.setTab('opportunities')" class="pill-btn px-3 py-1 text-xs font-mono-label">06. Opportunities</button>
-        <button type="button" data-mkt-tab="investors" onclick="MarketDashboard.setTab('investors')" class="pill-btn px-3 py-1 text-xs font-mono-label">07. Investors</button>
-        <button type="button" data-mkt-tab="portfolio" onclick="MarketDashboard.setTab('portfolio')" class="pill-btn px-3 py-1 text-xs font-mono-label">08 &amp; 09. Portfolio &amp; Comps</button>
-        <button type="button" data-mkt-tab="risks" onclick="MarketDashboard.setTab('risks')" class="pill-btn px-3 py-1 text-xs font-mono-label">10. Risks &amp; Sources</button>
+      <div class="tabs">
+        <button type="button" data-mkt-tab="briefing" onclick="MarketDashboard.setTab('briefing')" class="tab active">11. Executive Briefing</button>
+        <button type="button" data-mkt-tab="overview" onclick="MarketDashboard.setTab('overview')" class="tab">01. Market Overview</button>
+        <button type="button" data-mkt-tab="europe" onclick="MarketDashboard.setTab('europe')" class="tab">02. Europe</button>
+        <button type="button" data-mkt-tab="france" onclick="MarketDashboard.setTab('france')" class="tab">03. France</button>
+        <button type="button" data-mkt-tab="healthcare" onclick="MarketDashboard.setTab('healthcare')" class="tab">04. Healthcare &amp; HealthTech</button>
+        <button type="button" data-mkt-tab="deals" onclick="MarketDashboard.setTab('deals')" class="tab">05. Deal Monitor</button>
+        <button type="button" data-mkt-tab="opportunities" onclick="MarketDashboard.setTab('opportunities')" class="tab">06. Opportunities</button>
+        <button type="button" data-mkt-tab="investors" onclick="MarketDashboard.setTab('investors')" class="tab">07. Investors</button>
+        <button type="button" data-mkt-tab="portfolio" onclick="MarketDashboard.setTab('portfolio')" class="tab">08 &amp; 09. Portfolio &amp; Comps</button>
+        <button type="button" data-mkt-tab="risks" onclick="MarketDashboard.setTab('risks')" class="tab">10. Risks &amp; Sources</button>
       </div>
 
       <!-- Dashboard Tab Mount Points -->
+      <div class="panel">
+      <div class="panel-art" id="mkt-scene"></div>
       <div id="mkt-panel-briefing" data-mkt-panel="briefing"></div>
       <div id="mkt-panel-overview" data-mkt-panel="overview" class="hidden"></div>
       <div id="mkt-panel-europe" data-mkt-panel="europe" class="hidden"></div>
@@ -230,67 +243,83 @@
       <div id="mkt-panel-investors" data-mkt-panel="investors" class="hidden"></div>
       <div id="mkt-panel-portfolio" data-mkt-panel="portfolio" class="hidden"></div>
       <div id="mkt-panel-risks" data-mkt-panel="risks" class="hidden"></div>
+      </div>
+      </div>
       </details>
     </section>
 
     <!-- ==================== VIEW: BELIEFS ==================== -->
-    <section id="view-beliefs" class="page-view max-w-3xl mx-auto">
-      <div class="mb-8 pb-5 border-b hairline">
-        <p class="font-mono-label text-xs uppercase tracking-widest text-[#666666] mb-1">PERSPECTIVE &amp; CONVICTIONS</p>
-        <h1 class="text-2xl font-semibold text-[#111111]">Core Beliefs</h1>
-        <p id="beliefs-intro" class="text-sm text-[#444444] mt-2 leading-relaxed max-w-2xl"></p>
+    <section id="view-beliefs" class="page-view">
+      <div class="hero beliefs-hero" data-paper-area>
+        <div>
+        <p class="kicker">PERSPECTIVE &amp; CONVICTIONS</p>
+        <h1>Core Beliefs</h1>
+        <p id="beliefs-intro" class="lead"></p>
+        <div id="beliefs-toc"></div>
+        </div>
+        <div class="beliefs-star" data-paper="star"></div>
       </div>
-      <div id="beliefs-toc" class="flex flex-wrap gap-2 mb-8"></div>
-      <div id="beliefs-content" class="space-y-8"></div>
-      <p class="mt-6 text-sm">To see how I put these beliefs to work, start with my <a href="#market" class="editorial-link">France-first market briefs</a> or meet the <a href="#sourcing" class="editorial-link">teams I’m following</a>.</p>
+      <div id="beliefs-content"></div>
+      <p class="closing">To see how I put these beliefs to work, start with my <a href="#market" class="editorial-link">France-first market briefs</a> or meet the <a href="#sourcing" class="editorial-link">teams I’m following</a>.</p>
     </section>
 
     <!-- ==================== VIEW: MEMOS ==================== -->
-    <section id="view-memos" class="page-view max-w-3xl mx-auto">
-      <div class="flex flex-wrap items-baseline justify-between gap-3 mb-5">
-        <div>
-          <h1 class="text-2xl font-semibold text-[#111111]">Investment Memos</h1>
-        </div>
-        <div class="flex items-center gap-2">
-          <button type="button" onclick="copyMemoLink()" class="btn-outline px-3 py-1.5 text-xs font-mono-label">Copy Direct Link</button>
-          <button type="button" onclick="printActiveMemo()" class="btn-solid px-3 py-1.5 text-xs font-mono-label">Print / Save PDF</button>
+    <section id="view-memos" class="page-view">
+      <div class="hero memos-hero">
+        <h1>Investment Memos</h1>
+        <div class="actions">
+          <button type="button" onclick="copyMemoLink()" class="btn-outline">Copy Direct Link</button>
+          <button type="button" onclick="printActiveMemo()" class="btn-solid">Print / Save PDF</button>
         </div>
       </div>
-      <nav id="memo-tabs" class="flex flex-wrap gap-2 mb-6" aria-label="Investment memos"></nav>
-      <div id="memo-content"></div>
+      <div class="dossier" data-paper-area>
+        <nav id="memo-tabs" aria-label="Investment memos"></nav>
+        <div class="dossier-sheet">
+          <div id="memo-scene"></div>
+          <div id="memo-content"></div>
+        </div>
+      </div>
     </section>
 
     <!-- ==================== VIEW: SOURCING ==================== -->
-    <section id="view-sourcing" class="page-view max-w-3xl mx-auto">
-      <div class="mb-8">
-        <p class="font-mono-label text-xs uppercase tracking-widest text-[#666666] mb-1">DEAL FLOW</p>
-        <h1 class="text-2xl font-semibold text-[#111111]">Sourcing</h1>
-        <p class="mt-3 text-[15px] leading-relaxed">I’m particularly curious about the clinician who has been fixing the same problem by hand for years, the engineer who can explain why the last prototype failed and the researcher willing to test an idea outside their own lab.</p>
-        <p class="mt-2 text-sm">Here’s who I’d like to meet and what I’d ask. These are public leads, not a record of meetings or investments. <a href="#memos" class="editorial-link">Read my investment memos</a>.</p>
-      </div>
-      <div class="mb-10">
-        <h2 class="text-lg font-semibold text-[#111111] mb-3">Sourcing Watchlist</h2>
-        <div id="sourcing-list" class="space-y-4"></div>
-      </div>
-      <hr class="hairline my-8" />
-      <div>
-        <div class="flex flex-wrap items-baseline justify-between gap-2 mb-3">
-          <h2 class="text-lg font-semibold text-[#111111]">Ecosystem Map</h2>
-          <span class="font-mono-label text-xs text-[#666666]">Personal Deal Tracking</span>
+    <section id="view-sourcing" class="page-view">
+      <div class="hero sourcing-hero" data-paper-area>
+        <div class="sourcing-title">
+        <p class="kicker">DEAL FLOW</p>
+        <h1>Sourcing</h1>
         </div>
-        <div id="market-map-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+        <div class="sourcing-line" data-paper="cups"></div>
+        <p class="lead">I’m particularly curious about the clinician who has been fixing the same problem by hand for years, the engineer who can explain why the last prototype failed and the researcher willing to test an idea outside their own lab.</p>
+        <p>Here’s who I’d like to meet and what I’d ask. These are public leads, not a record of meetings or investments. <a href="#memos" class="editorial-link">Read my investment memos</a>.</p>
+      </div>
+      <div class="watchlist">
+        <h2>Sourcing Watchlist</h2>
+        <div id="sourcing-list"></div>
+      </div>
+      <div class="ecosystem">
+        <div class="section-head">
+          <h2>Ecosystem Map</h2>
+          <span class="soft">Personal Deal Tracking</span>
+        </div>
+        <div id="market-map-grid"></div>
       </div>
     </section>
 
     <!-- ==================== VIEW: NOTES ==================== -->
-    <section id="view-notes" class="page-view max-w-3xl mx-auto">
+    <section id="view-notes" class="page-view">
       <div class="library">
+        <div class="hero notes-hero" data-paper-area>
+        <div>
         <p class="folio">Ruben Legrandjacques &nbsp; / &nbsp; Field notes</p>
         <h1>Notes &amp; research</h1>
-        <p>Long reads on healthcare, science and capital. <button type="button" class="editorial-link" id="journal-jump">Skip to short notes ↓</button></p>
+        <p class="lead">Long reads on healthcare, science and capital. <button type="button" class="editorial-link" id="journal-jump">Skip to short notes ↓</button></p>
+        </div>
+        <div class="notes-book" data-paper="reading"></div>
+        </div>
         <section aria-labelledby="reports-heading">
           <h2 class="folio" id="reports-heading">Research reports</h2>
-          <a class="lead-paper" href="reports/global.html">
+          <a class="lead-paper" href="reports/global.html" data-paper-area>
+            <div class="pop" data-paper="scale"></div>
             <span class="folio">01 &nbsp; Markets &amp; policy &nbsp; / &nbsp; Lead report</span>
             <h3>Global HealthTech:<br>who pays for progress? <span>↗</span></h3>
             <p>From a French hospital budget to a US insurance claim, what turns a promising technology into a purchase that lasts?</p>
@@ -298,39 +327,44 @@
           <div class="series">
             <h3 class="folio">02 &nbsp; Frontier labs</h3>
             <div>
-              <a href="reports/openai.html"><b>OpenAI</b><span>Clinical decisions, genomic evidence and protein design</span></a>
-              <a href="reports/deepmind.html"><b>Google DeepMind</b><span>From protein structure to cell response</span></a>
-              <a href="reports/timeline.html" class="chrono-link"><b>Two paths through biology</b><span>Interactive timeline · 62 milestones · 2018–2026</span></a>
+              <a href="reports/openai.html" data-paper-area><div class="pop" data-paper="dna"></div><b>OpenAI</b><span>Clinical decisions, genomic evidence and protein design</span></a>
+              <a href="reports/deepmind.html" data-paper-area><div class="pop" data-paper="protein"></div><b>Google DeepMind</b><span>From protein structure to cell response</span></a>
+              <a href="reports/timeline.html" class="chrono-link" data-paper-area><div class="pop" data-paper="paths"></div><b>Two paths through biology</b><span>Interactive <span class="keep">timeline ·</span> 62 <span class="keep">milestones ·</span> 2018–2026</span></a>
             </div>
           </div>
           <div class="series">
             <h3 class="folio">03 &nbsp; Research agents</h3>
-            <div><a href="reports/anthropic.html"><b>Anthropic</b><span>Frontier AI in Biology and Healthcare</span></a></div>
+            <div><a href="reports/anthropic.html" data-paper-area><div class="pop" data-paper="tubes"></div><b>Anthropic</b><span>Frontier AI in Biology and Healthcare</span></a></div>
           </div>
         </section>
         <h2 tabindex="-1" id="journal-title">Short notes</h2>
       </div>
-      <div class="flex flex-wrap items-center gap-3 mb-3">
-        <div class="flex-1 min-w-[12rem] max-w-md">
+      <div class="note-search">
+        <div>
           <label for="note-search" class="sr-only">Search notes</label>
           <input type="search" id="note-search" placeholder="Search notes…" class="field-input" aria-controls="notes-list" />
         </div>
-        <span id="note-count" role="status" class="font-mono-label text-xs text-[#666666]"></span>
-        <button type="button" id="note-clear" class="editorial-link text-sm" hidden>Clear filters</button>
+        <span id="note-count" role="status"></span>
+        <button type="button" id="note-clear" class="editorial-link" hidden>Clear filters</button>
       </div>
-      <div id="note-filters" role="group" aria-label="Filter notes by category" class="flex flex-wrap gap-1.5 mb-5"></div>
-      <div class="grid grid-cols-1 md:grid-cols-12 gap-5 items-start">
-        <div id="notes-list" class="md:col-span-5 space-y-2.5"></div>
-        <article id="note-reader" tabindex="-1" class="md:col-span-7 box p-6 scroll-mt-20"></article>
+      <div id="note-filters" role="group" aria-label="Filter notes by category"></div>
+      <div class="notebook">
+        <div id="notes-list"></div>
+        <div class="note-page" data-paper-area>
+          <div id="note-scene"></div>
+          <article id="note-reader" tabindex="-1"></article>
+        </div>
       </div>
     </section>
 
 
     <!-- ==================== VIEW: CV ==================== -->
-<section id="view-cv" class="page-view max-w-4xl mx-auto" aria-label="Curriculum vitae">
+<section id="view-cv" class="page-view" aria-label="Curriculum vitae">
+
+  <div class="hero cv-hero" data-paper-area><div data-paper="sheet"></div></div>
 
   <!-- Navigation Menu -->
-  <nav class="cv-index font-mono-label" aria-label="CV sections">
+  <nav class="cv-index" aria-label="CV sections">
     <a href="#cv-education">Education</a>
     <a href="#cv-experience">Experience</a>
     <a href="#cv-media">Media</a>
@@ -340,15 +374,19 @@
 
   <!-- ==================== 1. EDUCATION ==================== -->
   <section id="cv-education" tabindex="-1">
+    <div class="cv-side" data-paper-area>
     <h2>Education</h2>
+    <div class="pop" data-paper="cap"></div>
+    </div>
+    <div class="cv-rows">
 
     <!-- Université Paris Cité -->
     <article class="cv-row">
       <button type="button" class="cv-sticker"><img src="assets/cv/uparis.jpg" alt="Université Paris Cité logo" width="56" height="56"></button>
       <div>
         <h3>Université Paris Cité</h3>
-        <p>Master of Science (M.Sc.) in Biomedical Engineering (BME) – e-Health Specialization</p>
-        <p class="cv-dates">Sep 2025 – Sep 2027 · Paris, France</p>
+        <p>Master of Science (M.Sc.) in Biomedical Engineering <span class="keep">(BME) –</span> <span class="keep">e-Health</span> Specialization</p>
+        <p class="cv-dates">Sep <span class="keep">2025 –</span> Sep <span class="keep">2027 ·</span> Paris, France</p>
       </div>
     </article>
 
@@ -357,9 +395,9 @@
       <button type="button" class="cv-sticker"><img src="assets/cv/artsetmetiers.jpg" alt="Arts et Métiers logo" width="56" height="56"></button>
       <div>
         <h3>Arts et Métiers - École Nationale Supérieure d'Arts et Métiers</h3>
-        <p>Master of Science (M.Sc.) – Biomedical Engineering (Master BME Paris)</p>
-        <p class="cv-dates">Sep 2025 – Jul 2027 · Paris, France</p>
-        <p class="cv-detail">Joint Master's program co-accredited by Université Paris Cité and Arts et Métiers (e-Health Specialization).</p>
+        <p>Master of Science <span class="keep">(M.Sc.) –</span> Biomedical Engineering (Master BME Paris)</p>
+        <p class="cv-dates">Sep <span class="keep">2025 –</span> Jul <span class="keep">2027 ·</span> Paris, France</p>
+        <p class="cv-detail">Joint Master's program co-accredited by Université Paris Cité and Arts et Métiers <span class="keep">(e-Health</span> Specialization).</p>
       </div>
     </article>
 
@@ -368,8 +406,8 @@
       <button type="button" class="cv-sticker"><img src="assets/cv/isep.jpg" alt="ISEP logo" width="56" height="56"></button>
       <div>
         <h3>Isep - École d'ingénieurs du numérique</h3>
-        <p>Master of Engineering – Biomedical Engineering &amp; e-Health Track</p>
-        <p class="cv-dates">Sep 2022 – May 2027 · Paris, France</p>
+        <p>Master of <span class="keep">Engineering –</span> Biomedical Engineering &amp; <span class="keep">e-Health</span> Track</p>
+        <p class="cv-dates">Sep <span class="keep">2022 –</span> May <span class="keep">2027 ·</span> Paris, France</p>
         <p class="cv-detail">
           L’ISEP (Institut Supérieur d’Électronique de Paris) est une grande école d’ingénieurs française spécialisée dans les domaines du numérique : informatique, électronique, télécommunications, cybersécurité, intelligence artificielle et data. Située au cœur de Paris, l’ISEP forme des ingénieurs polyvalents, innovants et tournés vers l’international.
         </p>
@@ -382,8 +420,8 @@
       <div>
         <h3>Faculty of Electrical Engineering, Czech Technical University in Prague</h3>
         <p>Exchange Semester, Engineering</p>
-        <p class="cv-dates">Feb 2024 – Jul 2024 · Prague, Czech Republic</p>
-        <p class="cv-dates"><strong>Grade:</strong> Graduated with Honours – Final GPA: 15.4/20</p>
+        <p class="cv-dates">Feb <span class="keep">2024 –</span> Jul <span class="keep">2024 ·</span> Prague, Czech Republic</p>
+        <p class="cv-dates"><strong>Grade:</strong> Graduated with <span class="keep">Honours –</span> Final GPA: 15.4/20</p>
         <p class="cv-detail"><strong>Relevant coursework and projects:</strong></p>
         <ul>
           <li>Designed a network infrastructure as part of a telecommunications project, covering network architecture, protocols, and security (firewalls).</li>
@@ -395,25 +433,30 @@
         <p class="cv-detail">Gained valuable international experience in a multicultural engineering environment, strengthening technical and cross-cultural skills.</p>
       </div>
     </article>
+    </div>
   </section>
 
   <!-- ==================== 2. EXPERIENCE ==================== -->
   <section id="cv-experience" tabindex="-1">
+    <div class="cv-side" data-paper-area>
     <h2>Experience</h2>
+    <div class="pop" data-paper="briefcase"></div>
+    </div>
+    <div class="cv-rows">
 
     <!-- Junior ISEP -->
     <article class="cv-row">
       <button type="button" class="cv-sticker"><img src="assets/cv/juniorisep.jpg" alt="Junior ISEP logo" width="56" height="56"></button>
       <div>
         <h3>Head of Sales &amp; Marketing</h3>
-        <p>Junior ISEP · Permanent</p>
-        <p class="cv-dates">Oct 2024 – May 2026 · 1 yr 8 mos · Paris, France · On-site</p>
+        <p>Junior <span class="keep">ISEP ·</span> Permanent</p>
+        <p class="cv-dates">Oct <span class="keep">2024 –</span> May <span class="keep">2026 ·</span> 1 yr 8 <span class="keep">mos ·</span> Paris, <span class="keep">France ·</span> On-site</p>
         <ul>
           <li>Ranked among the Top 3 Junior Enterprises in France, with 40 years of experience in developing student talent and supporting companies in their digital transformation (+€240K turnover in 2025).</li>
           <li>Managed a team of 27 Project Managers, overseeing recruitment, training, and commercial performance.</li>
           <li>Designed and implemented the end-to-end marketing strategy across LinkedIn, Google Ads, SEO, and events, aligned with business growth objectives.</li>
           <li>Oversaw business development, contract negotiations, project monitoring across multiple industries, and project documentation and archiving.</li>
-          <li><strong>Awards:</strong> Finalist – Saint-Gobain AI &amp; Innovation Award; Finalist – Alten Best Business Development Award.</li>
+          <li><strong>Awards:</strong> <span class="keep">Finalist –</span> Saint-Gobain AI &amp; Innovation Award; <span class="keep">Finalist –</span> Alten Best Business Development Award.</li>
         </ul>
       </div>
     </article>
@@ -423,8 +466,8 @@
       <button type="button" class="cv-sticker"><img src="assets/cv/incubateurhec.jpg" alt="Incubateur HEC Paris logo" width="56" height="56"></button>
       <div>
         <h3>AI Business Development Engineer</h3>
-        <p>Incubateur HEC Paris · Internship</p>
-        <p class="cv-dates">Jun 2025 – Dec 2025 · 7 mos · Station F, Paris · On-site</p>
+        <p>Incubateur HEC <span class="keep">Paris ·</span> Internship</p>
+        <p class="cv-dates">Jun <span class="keep">2025 –</span> Dec <span class="keep">2025 ·</span> 7 <span class="keep">mos ·</span> Station F, <span class="keep">Paris ·</span> On-site</p>
         <ul>
           <li>Managed the full B2B sales cycle for AI solutions, from outbound prospecting to negotiation and deal closing across diverse industry verticals.</li>
           <li>Partnered with engineering teams to identify high-impact AI use cases and structure complex solution-selling strategies.</li>
@@ -432,36 +475,45 @@
         </ul>
       </div>
     </article>
+    </div>
   </section>
 
   <!-- ==================== 3. MEDIA & WRITING ==================== -->
   <section id="cv-media" tabindex="-1">
+    <div class="cv-side" data-paper-area>
     <h2>Media &amp; Writing</h2>
+    <div class="pop" data-paper="mic"></div>
+    </div>
+    <div class="cv-rows">
     <article class="cv-row">
       <button type="button" class="cv-sticker"><img src="assets/cv/chronix.jpg" alt="Chronix Podcast logo" width="56" height="56"></button>
       <div>
-        <h3><a class="editorial-link" href="https://podcasts.apple.com/fr/podcast/chronix-le-podcast-de-junior-isep/id1738740263" target="_blank" rel="noopener">Chronix (Season 3) – The Official Junior ISEP Podcast ↗</a></h3>
-        <p class="cv-dates">Executive Producer &amp; Host · Available on Spotify, Deezer &amp; Apple Podcasts</p>
+        <h3><a class="editorial-link" href="https://podcasts.apple.com/fr/podcast/chronix-le-podcast-de-junior-isep/id1738740263" target="_blank" rel="noopener">Chronix (Season <span class="keep">3) –</span> The Official Junior ISEP <span class="keep">Podcast ↗</span></a></h3>
+        <p class="cv-dates">Executive Producer &amp; <span class="keep">Host ·</span> Available on Spotify, Deezer &amp; Apple Podcasts</p>
         <p class="cv-detail">Executive produced and hosted Season 3 of Chronix: 4 episodes exploring Artificial Intelligence, entrepreneurship, and tech careers with inspiring founders and industry leaders.</p>
       </div>
     </article>
-    <article class="cv-row">
-      <div class="w-14 flex-shrink-0"></div>
+    <article class="cv-row cv-row-plain">
       <div>
-        <p class="cv-writing"><a class="editorial-link" href="reports/anthropic.html">Anthropic — Frontier AI in Biology and Healthcare ↗</a> · Research report</p>
-        <p class="cv-writing"><a class="editorial-link" href="https://juniorisep.com/blog" target="_blank" rel="noopener">Junior ISEP blog ↗</a> · Generative engine optimization and shadow IT</p>
+        <p class="cv-writing"><a class="editorial-link" href="reports/anthropic.html"><span class="keep">Anthropic —</span> Frontier AI in Biology and <span class="keep">Healthcare ↗</span></a> · Research report</p>
+        <p class="cv-writing"><a class="editorial-link" href="https://juniorisep.com/blog" target="_blank" rel="noopener">Junior ISEP <span class="keep">blog ↗</span></a> · Generative engine optimization and shadow IT</p>
       </div>
     </article>
+    </div>
   </section>
 
   <!-- ==================== 4. HONORS & AWARDS ==================== -->
   <section id="cv-awards" tabindex="-1">
+    <div class="cv-side" data-paper-area>
     <h2>Honors &amp; Awards</h2>
+    <div class="pop" data-paper="trophy"></div>
+    </div>
+    <div class="cv-rows">
     <article class="cv-row">
       <button type="button" class="cv-sticker"><img src="assets/cv/saint-gobain.png" alt="Saint-Gobain logo" width="56" height="56"></button>
       <div>
         <h3>AI &amp; Innovation</h3>
-        <p>Saint-Gobain · Finalist (Junior ISEP)</p>
+        <p><span class="keep">Saint-Gobain ·</span> Finalist (Junior ISEP)</p>
         <p class="cv-detail">Participated in the final pitch for innovative AI solutions.</p>
       </div>
     </article>
@@ -469,21 +521,26 @@
       <button type="button" class="cv-sticker"><img src="assets/cv/alten.png" alt="ALTEN logo" width="56" height="56"></button>
       <div>
         <h3>Best Business Development</h3>
-        <p>ALTEN · Finalist (Junior ISEP)</p>
+        <p><span class="keep">ALTEN ·</span> Finalist (Junior ISEP)</p>
         <p class="cv-detail">Brainstorming, strategy, and business development for engineering consulting.</p>
       </div>
     </article>
+    </div>
   </section>
 
   <!-- ==================== 5. ATHLETICS & EXTRACURRICULAR ==================== -->
   <section id="cv-activities" tabindex="-1">
+    <div class="cv-side" data-paper-area>
     <h2>Athletics &amp; Extracurricular Activities</h2>
+    <div class="pop" data-paper="bag"></div>
+    </div>
+    <div class="cv-rows">
     <article class="cv-row">
       <button type="button" class="cv-sticker"><img src="assets/cv/as_isep.jpg" alt="AS ISEP logo" width="56" height="56"></button>
       <div>
         <h3>Head of Combat Sports Club</h3>
-        <p>Association Sportive de l'ISEP · Volunteer</p>
-        <p class="cv-dates">Sep 2024 – Sep 2025 · 1 yr 1 mo · Paris, France · On-site</p>
+        <p>Association Sportive de <span class="keep">l'ISEP ·</span> Volunteer</p>
+        <p class="cv-dates">Sep <span class="keep">2024 –</span> Sep <span class="keep">2025 ·</span> 1 yr 1 <span class="keep">mo ·</span> Paris, <span class="keep">France ·</span> On-site</p>
         <ul>
           <li>Led weekly boxing, MMA, and sparring sessions (15+ members); oversaw logistics and internal communications.</li>
           <li>Designed structured training programs fostering teamwork, discipline, and resilience.</li>
@@ -492,54 +549,58 @@
     </article>
 
     <dl class="cv-sports">
-      <div><dt>Climbing</dt><dd>Departmental champion · Five years of competition</dd></div>
-      <div><dt>Chess</dt><dd>Competitive club play</dd></div>
-      <div><dt>Jiu-jitsu</dt><dd>Two years at Gracie Barra</dd></div>
-      <div><dt>Triathlon</dt><dd>One year of training</dd></div>
+      <div data-paper-area><div class="pop" data-paper="summit"></div><dt>Climbing</dt><dd>Departmental <span class="keep">champion ·</span> Five years of competition</dd></div>
+      <div data-paper-area><div class="pop" data-paper="knight"></div><dt>Chess</dt><dd>Competitive club play</dd></div>
+      <div data-paper-area><div class="pop" data-paper="gi"></div><dt>Jiu-jitsu</dt><dd>Two years at Gracie Barra</dd></div>
+      <div data-paper-area><div class="pop" data-paper="bike"></div><dt>Triathlon</dt><dd>One year of training</dd></div>
     </dl>
+    </div>
   </section>
 
 </section>
 <!-- ==================== END VIEW: CV ==================== -->
 
     <!-- ==================== VIEW: GET IN TOUCH ==================== -->
-    <section id="view-coffee" class="page-view max-w-3xl mx-auto">
-      <div class="mb-6">
-        <p class="font-mono-label text-xs uppercase tracking-widest text-[#666666] mb-1">GET IN TOUCH</p>
-        <h1 class="text-2xl font-semibold text-[#111111]">Coffee or a Conversation</h1>
-        <p class="text-sm text-[#444444] mt-2 leading-relaxed">
+    <section id="view-coffee" class="page-view">
+      <div class="hero contact" data-paper-area>
+      <div class="contact-text">
+        <p class="kicker">GET IN TOUCH</p>
+        <h1>Coffee or a Conversation</h1>
+        <p class="lead">
           Always glad to meet investors, researchers, founders, and operators in healthcare and technology.
         </p>
       </div>
-      <form onsubmit="submitCoffeeForm(event)" class="box p-6 space-y-5">
+      <div class="contact-scene" id="contact-scene"></div>
+      <form onsubmit="submitCoffeeForm(event)" class="contact-form">
         <div>
-          <label class="block font-mono-label text-xs uppercase text-[#666666] mb-2">Option</label>
-          <div class="flex flex-wrap gap-2">
-            <button type="button" data-contact-type onclick="selectContactType('Coffee', this)" class="pill-btn active px-4 py-1.5 text-xs font-mono-label">Coffee</button>
-            <button type="button" data-contact-type onclick="selectContactType('Call', this)" class="pill-btn px-4 py-1.5 text-xs font-mono-label">Call</button>
+          <label>Option</label>
+          <div class="choices">
+            <button type="button" data-contact-type onclick="selectContactType('Coffee', this)" class="pill-btn active">Coffee</button>
+            <button type="button" data-contact-type onclick="selectContactType('Call', this)" class="pill-btn">Call</button>
           </div>
         </div>
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div class="form-row">
           <div>
-            <label for="c-name" class="block font-mono-label text-xs uppercase text-[#666666] mb-1">Name</label>
+            <label for="c-name">Name</label>
             <input id="c-name" type="text" required placeholder="Your name" class="field-input" />
           </div>
           <div>
-            <label for="c-social" class="block font-mono-label text-xs uppercase text-[#666666] mb-1">LinkedIn / Email</label>
+            <label for="c-social">LinkedIn / Email</label>
             <input id="c-social" type="text" required placeholder="https://linkedin.com/in/... or email" class="field-input" />
           </div>
         </div>
         <div>
-          <label for="c-datetime" class="block font-mono-label text-xs uppercase text-[#666666] mb-1">Preferred date and time</label>
+          <label for="c-datetime">Preferred date and time</label>
           <input id="c-datetime" type="text" required placeholder="e.g. Thursday around 10:30 CET" class="field-input" />
         </div>
         <div>
-          <label for="c-note" class="block font-mono-label text-xs uppercase text-[#666666] mb-1">Short note</label>
+          <label for="c-note">Short note</label>
           <textarea id="c-note" rows="3" required placeholder="What would you like to discuss?" class="field-input"></textarea>
         </div>
-        <button id="coffee-submit-btn" type="submit" class="btn-solid px-5 py-2 text-xs font-mono-label">Send request</button>
-        <p id="coffee-status" class="hidden text-xs font-mono-label text-[#111111] pt-2 border-t hairline"></p>
+        <button id="coffee-submit-btn" type="submit" class="btn-solid">Send request</button>
+        <p id="coffee-status" class="hidden"></p>
       </form>
+      </div>
     </section>
 
   </main>
@@ -548,8 +609,8 @@
   </footer>
 
   <!-- Universal Modal Container (Deals Importer & Portfolio Registry) -->
-  <div id="mkt-modal" class="hidden fixed inset-0 z-50 bg-black/40 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-white border border-[#111111] max-w-2xl w-full p-6 shadow-2xl relative max-h-[90vh] overflow-y-auto">
+  <div id="mkt-modal" class="hidden">
+    <div class="modal-sheet">
       <div id="mkt-modal-body"></div>
     </div>
   </div>
@@ -558,7 +619,7 @@
   <div id="print-container"></div>
 
   <!-- Minimal Toast -->
-  <div id="toast" class="fixed bottom-14 right-5 z-50 bg-[#111111] text-white font-mono-label text-xs px-3.5 py-2 opacity-0 pointer-events-none transition-opacity duration-200"></div>
+  <div id="toast" class="opacity-0 pointer-events-none"></div>
 
   <!-- Scripts loaded in strict dependency order -->
   <script src="js/data.js"></script>

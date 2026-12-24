@@ -1,35 +1,1031 @@
-.library,.publication { --oa: #008477; --dm: #334dc9; }
-[data-theme=dark] :is(.library,.publication){--oa:#6cd8bf;--dm:#acbaff}
-.folio,.milestone small,.milestone time,.bibliography small,.explorer [role=status] {font:500 .73rem/1.6 'IBM Plex Mono',monospace;letter-spacing:.045em;text-transform:uppercase;color:var(--muted)}
-.library h1,.mast h1,.lead-paper h3 {font-weight:600;letter-spacing:-.05em;line-height:1.09;text-wrap:balance}
-.library h1{font-size:clamp(2rem,4vw,2.85rem);margin:.45rem 0 .8rem}
-.library>p,.lead-paper p,.series a span,.mast p,.caption{color:var(--muted)}
-.library>p,.lead-paper p{font-size:.94rem}
-.library section{margin:2.5rem 0 3rem;border-bottom:1px solid var(--border)}
-#reports-heading{padding-bottom:.55rem;border-bottom:1px solid var(--ink);color:var(--ink)}
-.lead-paper{display:block;padding:1.7rem 0 2rem}
-.lead-paper h3{font-size:clamp(1.7rem,4vw,2.45rem);margin:.65rem 0 .9rem}
-.lead-paper span,.chrono-link b,.mast a,.publication article a,.contents a:hover,.contents a[aria-current]{color:var(--cyan)}
-.lead-paper p{max-width:57ch}.lead-paper:hover h3,.series a:hover b{color:var(--link-hover)}
-.series{display:grid;grid-template-columns:30% 1fr;border-top:1px solid var(--border);padding:1rem 0}
-.series h3{padding:.75rem 0}.series a{display:block;padding:.52rem 1.6rem .65rem 0;position:relative}.series a:after{content:'↗';position:absolute;right:4px;top:.7rem;color:var(--cyan)}.series a span{display:block;font-size:.86rem}.series a+a{border-top:1px solid var(--border)}
-#journal-title{font-size:1.45rem;font-weight:600;margin-bottom:1rem;scroll-margin-top:5rem}
-.publication main{max-width:67rem;padding:0 1.3rem 6rem;margin:auto}.publication :is(h2,h3,li,sup a,details){scroll-margin-top:5.5rem}
-.mast{padding:2rem 0 2.2rem;border-bottom:1px solid var(--border)}.mast>a{font-size:.85rem}.mast p.folio{margin:2.5rem 0 .7rem}.mast h1{font-size:clamp(2.15rem,5vw,3.8rem);max-width:26ch}.mast p:not(.folio){font-size:clamp(1rem,2vw,1.21rem);max-width:60ch;margin:1.25rem 0}
-.spread{display:grid;grid-template-columns:minmax(0,14rem) minmax(0,43rem);gap:clamp(2rem,6vw,5rem);align-items:start;padding-top:2rem}
-.contents{position:sticky;top:5rem;max-height:calc(100vh - 6rem);overflow:auto;font-size:.81rem;line-height:1.45;color:var(--muted);padding-right:.4rem}
-.contents a,.compact a,.related a{display:block;padding:.5rem 0}.contents span{display:block;margin-bottom:.6rem}.compact{display:none}
-.publication article{min-width:0;font-size:1.055rem;line-height:1.82;overflow-wrap:anywhere}.publication article h2,.publication article h3{font-weight:600;letter-spacing:-.028em;line-height:1.3;text-wrap:balance}
-.publication article h2{margin:3.3rem 0 1.3rem;font-size:clamp(1.5rem,3vw,2rem)}.publication .compact+h2{margin-top:0}.publication article h3{font-size:1.22rem;margin:2.35rem 0 1rem}
-.publication article p{margin-bottom:1.2rem}.publication article :is(ul,ol){padding-left:1.5rem;list-style:revert}.publication article li{margin:.65rem 0}.publication article a{text-underline-offset:3px;text-decoration:underline;text-decoration-color:color-mix(in srgb,currentColor 48%,transparent)}
-.publication article a:hover{color:var(--link-hover)}.publication .citation{font:600 .72rem/1 'IBM Plex Mono',monospace;padding:.25rem .17rem;text-decoration:none}.citation:before{content:'['}.citation:after{content:']'}
-.publication :is(li,a,h2):target{background:var(--raised);outline:1px solid var(--cyan);outline-offset:3px}
-.table-wrap{overflow:auto;margin:1.8rem 0;font-size:.9rem;line-height:1.55}.publication table{min-width:32rem;width:100%;text-align:left;border-collapse:collapse}.publication :is(th,td){padding:.85rem .75rem;vertical-align:top;border-bottom:1px solid var(--border)}.publication th{background:var(--surface);font-weight:600}.publication td:first-child{font-weight:500;min-width:8rem}
-.bibliography,.caption{font-size:.86rem;line-height:1.65}.bibliography small{display:block}.bibliography li{padding:.72rem .25rem;border-top:1px solid var(--border)}.back{padding:.35rem}.related a{border-top:1px solid var(--border)}
-.explorer{padding:1rem;background:var(--surface);border-block:1px solid var(--border);margin-bottom:1.4rem}.scope,.actions{display:flex;gap:.45rem;flex-wrap:wrap}.explorer button,.explorer input{font-size:.83rem;border:1px solid var(--border);min-height:44px;padding:.45rem .7rem}.explorer button:is(:hover,[aria-pressed=true]){border-color:currentColor;background:var(--raised)}.explorer input{flex:1;min-width:8rem;width:100%}.explorer #matched{margin:1rem 0 0}.scope button:nth-child(2),.oai{--tone:var(--oa)}.scope button:nth-child(3),.gdm{--tone:var(--dm)}.scope button{color:var(--tone,var(--ink))}
-.yearplot{display:flex;align-items:stretch;overflow-x:auto;margin:1.3rem 0 .4rem}.yearplot button{display:flex;flex-direction:column;justify-content:end;align-items:center;min-width:51px;flex:1;gap:.3rem;font: .76rem 'IBM Plex Mono',monospace;padding:.65rem .1rem;border-color:transparent;border-bottom-color:var(--border)}
-.yearplot .marks{display:grid;gap:3px;grid-template-columns:repeat(4,7px);align-content:end;min-height:110px}.marks i{background:var(--tone);height:7px;width:7px;border-radius:50%}.marks .gdm{border-radius:0;transform:rotate(45deg) scale(.83)}
-.events{margin-bottom:2rem}.milestone{position:relative}.milestone summary{cursor:pointer;list-style:none;display:grid;grid-template-columns:7.7rem 1fr 1.1rem;align-items:baseline;gap:.75rem;padding:1rem 0;border-top:1px solid var(--border)}.milestone summary::-webkit-details-marker{display:none}.milestone summary:after{content:'+';color:var(--tone)}.milestone[open] summary:after{content:'−'}.milestone time{padding-left:1rem;position:relative}.milestone time:before{content:'';position:absolute;left:1px;top:.3rem;background:var(--tone);width:.55rem;height:.55rem;border-radius:50%}.gdm time:before{transform:rotate(45deg);border-radius:0}.milestone small{color:var(--tone);display:block}.milestone b{font-weight:550;display:block;font-size:1rem;line-height:1.45;margin-top:.3rem}.milestone summary:hover b{color:var(--tone)}.milestone p{font-size:.97rem;padding-left:8.45rem}.milestone[open]{background:var(--surface)}
-@media(max-width:900px){.spread{display:block;max-width:43rem;margin:auto}.contents{display:none}.compact{display:block;border-block:1px solid var(--border);margin-bottom:2rem}.compact summary{padding:.85rem 0;cursor:pointer}.compact a{font-size:.94rem}.mast{padding-bottom:1.5rem}}
-@media(max-width:620px){.series{display:block}.series h3{padding-top:.25rem}.publication main{padding-inline:1.08rem}.publication article{font-size:1rem}.milestone summary{grid-template-columns:1fr 1rem;gap:.25rem}.milestone time{grid-column:1/-1}.milestone p{padding:0 .4rem .8rem 0}.explorer{padding:.75rem}.scope button,.explorer button{font-size:.76rem;padding-inline:.45rem}.yearplot button{min-width:48px}.publication .mast h1{font-size:2rem}.publication .mast p.folio{margin-top:1.5rem}}
-@media print{body.publication>main{display:block!important}.publication :is(.contents,.compact,.explorer,.related,.mast>a){display:none!important}.spread{display:block}.publication article{font-size:12pt}.publication .table-wrap{overflow:visible}.publication table{min-width:0;font-size:10pt}.milestone, tr,.bibliography li{break-inside:avoid}.publication article a{color:inherit}.publication .milestone summary:after{display:none}}
+/* ============================================================
+   Research reports: a cover, then one long sheet folded into
+   chapters. A red crane keeps the place in the contents.
+   ============================================================ */
+.study {
+  padding-bottom: clamp(40px, 6vw, 90px);
+}
+.publication :is(h2, h3, li, sup a, details) {
+  scroll-margin-top: calc(var(--head) + 24px);
+}
+
+/* ---------- Cover ---------- */
+.mast {
+  display: grid;
+  grid-template-columns: minmax(var(--g), 1fr) minmax(0, var(--wrap)) minmax(var(--g), 1fr);
+}
+.mast > * {
+  grid-column: 2;
+  grid-row: 1;
+}
+.mast-text {
+  width: 60%;
+  padding: clamp(40px, 5vw, 76px) 0 clamp(56px, 7vw, 112px);
+  align-self: center;
+}
+.mast-text > a {
+  display: inline-block;
+  font-weight: 600;
+  color: var(--red-ink);
+  text-underline-offset: 0.2em;
+}
+.mast-text .folio {
+  margin: clamp(30px, 4vw, 58px) 0 16px;
+  font: 500 18px/1.3 var(--display);
+  color: var(--red-ink);
+}
+.mast h1 {
+  font-size: clamp(40px, 5.9vw, 84px);
+  line-height: 0.98;
+  letter-spacing: -0.034em;
+}
+.mast h1 .line {
+  display: block;
+}
+:is(.study-openai, .study-deepmind, .study-anthropic) .mast h1 {
+  font-size: clamp(38px, 5.15vw, 74px);
+}
+.mast-text > p:not(.folio) {
+  margin: 24px 0 26px;
+  max-width: 34em;
+  font-size: clamp(19px, 1.65vw, 23px);
+  line-height: 1.5;
+}
+.mast-text > span.folio {
+  display: block;
+  margin: 0;
+  font: 400 17px/1.4 var(--text);
+  color: var(--soft);
+}
+.mast-art {
+  width: 44%;
+  height: clamp(390px, 40vw, 590px);
+  margin-left: auto;
+  align-self: center;
+}
+/* Each cover is folded its own way. */
+.study-openai .mast {
+  --folds:
+    linear-gradient(118deg, transparent 46%, var(--dim) 46%, transparent 66%),
+    linear-gradient(62deg, transparent 58%, var(--lit) 58%, transparent 82%), linear-gradient(118deg, var(--lit) 12%, transparent 46%);
+}
+.study-deepmind .mast {
+  --folds: conic-gradient(
+    from 196deg at 71% 46%,
+    var(--dim),
+    transparent 46deg,
+    var(--lit) 46deg,
+    transparent 104deg,
+    var(--dim) 104deg,
+    transparent 168deg,
+    var(--lit) 168deg,
+    transparent 236deg,
+    var(--dim) 236deg,
+    transparent 300deg,
+    var(--lit) 300deg,
+    transparent 360deg
+  );
+}
+.study-anthropic .mast {
+  --folds:
+    linear-gradient(180deg, transparent 33%, var(--dim) 33%, transparent 50%),
+    linear-gradient(180deg, transparent 66%, var(--lit) 66%, transparent 84%),
+    linear-gradient(90deg, transparent 58%, var(--dim) 58%, transparent 70%), linear-gradient(180deg, var(--lit), transparent 33%);
+}
+/* Two paths: a valley fold and a mountain fold, side by side. */
+.study-timeline .mast {
+  --folds:
+    linear-gradient(174deg, transparent 57%, var(--dim) 57%, transparent 72%),
+    linear-gradient(174deg, transparent 38%, var(--lit) 38%, transparent 57%), linear-gradient(6deg, var(--lit), transparent 30%);
+}
+/* The lead report has a dark cover, like its card. */
+.study-global .mast {
+  --ink: #fbfaf7;
+  --soft: #c3cdea;
+  --red-ink: #ffb3a5;
+  --cast: 6 10 28;
+  color: #fbfaf7;
+  background: #1c2a55;
+}
+.study-global .mast::before {
+  inset: 0;
+  background:
+    linear-gradient(101deg, transparent 52%, rgb(4 9 30 / 0.38) 52%, transparent 72%),
+    linear-gradient(101deg, rgba(255, 255, 255, 0.055), transparent 52%), linear-gradient(20deg, rgb(4 9 30 / 0.3), transparent 34%);
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+html[data-theme="dark"] .study-global .mast {
+  background: #263a74;
+}
+
+/* ---------- Contents, with the crane next to the chapter being read ---------- */
+.spread {
+  width: min(100% - 2 * var(--g), var(--wrap));
+  margin-inline: auto;
+  padding-top: clamp(30px, 3.6vw, 56px);
+  display: grid;
+  grid-template-columns: 262px minmax(0, 1fr);
+  gap: clamp(36px, 4.4vw, 68px);
+  align-items: start;
+}
+.publication .contents {
+  display: block;
+  position: sticky;
+  top: calc(var(--head) + 26px);
+  max-height: calc(100vh - var(--head) - 50px);
+  overflow: auto;
+  scrollbar-width: thin;
+  padding: 0 8px 12px 46px;
+  font-size: 16px;
+  line-height: 1.32;
+  color: var(--soft);
+}
+.contents::before {
+  content: "";
+  position: absolute;
+  left: 20px;
+  top: 6px;
+  height: calc(100% - 12px);
+  width: 2px;
+  background: repeating-linear-gradient(180deg, var(--blue) 0 7px, transparent 7px 12px);
+  opacity: 0.55;
+}
+.contents .folio {
+  display: block;
+  margin-bottom: 8px;
+  font: 700 21px/1.2 var(--display);
+  color: var(--ink);
+}
+.contents a {
+  display: block;
+  padding: 8px 0;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.contents a:hover {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.contents a[aria-current] {
+  color: var(--ink);
+  font-weight: 650;
+}
+.reader {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 42px;
+  height: 42px;
+  margin-top: -24px;
+  background: url(../assets/img/crane.png) center / contain no-repeat;
+  translate: 0 var(--y, 0);
+  transition: translate 0.7s var(--ease);
+}
+.compact {
+  display: none;
+}
+
+/* ---------- The sheet and its chapters ---------- */
+.publication article {
+  min-width: 0;
+  font-size: 19px;
+  line-height: 1.66;
+  overflow-wrap: anywhere;
+}
+.leaflet {
+  box-shadow: var(--up);
+}
+.part {
+  position: relative;
+  padding: clamp(28px, 3.4vw, 52px) clamp(24px, 6.4vw, 88px) clamp(30px, 3.8vw, 58px);
+  background: linear-gradient(180deg, var(--sheet), var(--sheet) 78%, var(--sheet-2));
+}
+.part:nth-child(even) {
+  background: linear-gradient(180deg, var(--sheet-3), var(--sheet-2) 130px, var(--sheet-2));
+}
+.part + .part::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  left: 0;
+  right: 0;
+  top: -1px;
+  height: 2px;
+  background: var(--valley);
+}
+.part:nth-child(odd)::before {
+  background: var(--mountain) !important;
+}
+.part-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(210px, 23vw, 310px);
+  align-items: center;
+  gap: clamp(16px, 2.4vw, 36px);
+  margin-bottom: 10px;
+}
+.part-head h2 {
+  font-size: clamp(30px, 3.25vw, 46px);
+  line-height: 1.03;
+  letter-spacing: -0.026em;
+}
+.part-head .pop {
+  height: clamp(210px, 21vw, 270px);
+  margin-right: calc(clamp(24px, 6.4vw, 88px) * -0.5);
+}
+.chronology .part-head:not(:has(.pop)) {
+  grid-template-columns: minmax(0, 1fr);
+  padding: 26px 0 14px;
+}
+.part > :is(p, ul, ol, .table-wrap, .explorer, .events) {
+  margin-bottom: 1.15em;
+}
+.part > :last-child {
+  margin-bottom: 0;
+}
+.part h3 {
+  clear: both;
+  margin: 1.75em 0 0.5em;
+  font-size: clamp(23px, 1.95vw, 28px);
+  line-height: 1.14;
+  letter-spacing: -0.014em;
+}
+.part-head + h3 {
+  margin-top: 0.4em;
+}
+.inset {
+  float: right;
+  width: clamp(200px, 21vw, 270px);
+  height: clamp(190px, 18vw, 230px);
+  margin: -26px -34px 6px 22px;
+}
+.part > :is(ul, ol):not(.bibliography) {
+  counter-reset: step;
+  list-style: none;
+  padding: 0;
+}
+.part > :is(ul, ol):not(.bibliography) > li {
+  position: relative;
+  margin: 0.75em 0;
+  padding-left: 42px;
+}
+.part > ul > li::before {
+  left: 4px;
+  top: 0.55em;
+  width: 14px;
+  height: 14px;
+}
+.part > ol:not(.bibliography) > li {
+  counter-increment: step;
+}
+.part > ol:not(.bibliography) > li::before {
+  content: counter(step);
+  left: 0;
+  top: 0;
+  width: auto;
+  height: auto;
+  background: none;
+  font: 700 1.25em/1.3 var(--display);
+  color: var(--red-ink);
+}
+.publication article :is(p, li) > a:not(.citation, .back, .bibliography a),
+.caption a {
+  color: var(--red-ink);
+  font-weight: 600;
+  text-underline-offset: 0.2em;
+}
+.citation {
+  display: inline-block;
+  padding: 0.3em 0.16em;
+  font: 600 12.5px/1 var(--text);
+  color: var(--blue-ink);
+  text-decoration: none;
+  font-variant-numeric: tabular-nums;
+}
+.citation:hover {
+  color: var(--red-ink);
+  text-decoration: underline;
+}
+.citation::before {
+  content: "[";
+}
+.citation::after {
+  content: "]";
+}
+.part sup {
+  position: static;
+  line-height: 0;
+  vertical-align: 0.3em;
+  font-size: inherit;
+  white-space: nowrap;
+}
+.publication :is(li, a, h2):target {
+  background: var(--inside);
+  box-shadow: 0 0 0 6px var(--inside);
+}
+.caption {
+  font-size: 17px;
+  line-height: 1.5;
+  color: var(--soft);
+}
+
+/* ---------- Tables ---------- */
+.part .table-wrap {
+  clear: both;
+  margin: 30px calc(clamp(24px, 6.4vw, 88px) * -0.5) 34px;
+  padding: 22px clamp(18px, 2.6vw, 36px) 8px;
+  background: var(--sheet);
+  box-shadow:
+    0 0 0 1px var(--line),
+    0 10px 18px rgb(var(--cast) / 0.07);
+  overflow-x: auto;
+}
+.part .table-wrap table {
+  font-size: 17px;
+  line-height: 1.45;
+  overflow-wrap: break-word;
+}
+.part .table-wrap thead th {
+  white-space: normal;
+}
+.part .table-wrap tbody tr:last-child td {
+  border-bottom: 0;
+}
+.part .table-wrap td:first-child {
+  font: 700 18px/1.3 var(--display);
+  min-width: 150px;
+}
+
+/* ---------- Milestones ---------- */
+.milestone {
+  --tone: var(--blue);
+  position: relative;
+}
+.milestone.gdm {
+  --tone: var(--red);
+}
+.milestone summary {
+  display: grid;
+  grid-template-columns: 26px 116px minmax(0, 1fr) 22px;
+  gap: 0 14px;
+  align-items: baseline;
+  padding: 15px 0 16px;
+  list-style: none;
+  border-bottom: 1px solid var(--line);
+}
+.milestone summary::-webkit-details-marker {
+  display: none;
+}
+/* A disc for one organisation and a diamond for the other, each with a fold through it. */
+.milestone summary::before,
+.marks i {
+  content: "";
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: linear-gradient(120deg, var(--tone) 52%, color-mix(in srgb, var(--tone) 72%, #fff) 52.5%);
+}
+.milestone.gdm summary::before,
+.marks .gdm {
+  border-radius: 0;
+  transform: rotate(45deg) scale(0.82);
+  background: linear-gradient(90deg, var(--tone) 50%, color-mix(in srgb, var(--tone) 70%, #fff) 50.5%);
+}
+.milestone summary::before {
+  align-self: start;
+  margin: 7px 0 0 4px;
+}
+.milestone::before {
+  content: "";
+  position: absolute;
+  left: 10px;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: repeating-linear-gradient(180deg, var(--blue) 0 7px, transparent 7px 12px);
+  opacity: 0.6;
+}
+.milestone.gdm::before {
+  background: repeating-linear-gradient(180deg, var(--red) 0 12px, transparent 12px 16px, var(--red) 16px 18px, transparent 18px 22px);
+}
+.milestone summary::before {
+  position: relative;
+  z-index: 1;
+  box-shadow: 0 0 0 5px var(--under-mark, var(--sheet-2));
+}
+.part:nth-child(odd) .milestone {
+  --under-mark: var(--sheet);
+}
+.milestone time {
+  font-size: 17px;
+  color: var(--soft);
+}
+.milestone small {
+  display: block;
+  font-size: 16px;
+  line-height: 1.35;
+  color: var(--soft);
+}
+.milestone b {
+  display: block;
+  margin-top: 2px;
+  font: 700 20px/1.22 var(--display);
+  letter-spacing: -0.008em;
+}
+.milestone summary::after {
+  content: "";
+  align-self: center;
+  width: 15px;
+  height: 10px;
+  background: var(--ink);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  transition:
+    rotate 0.35s var(--ease),
+    background-color 0.2s;
+}
+.milestone[open] summary::after {
+  rotate: 180deg;
+  background: var(--red);
+}
+.milestone summary:hover b {
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.2em;
+}
+.milestone[open] summary {
+  border-bottom-color: transparent;
+}
+.milestone p {
+  margin: -4px 36px 0 170px;
+  padding: 0 0 20px;
+  font-size: 17.5px;
+  line-height: 1.55;
+}
+.milestone[open] {
+  border-bottom: 1px solid var(--line);
+}
+.milestone p {
+  transform-origin: 50% 0;
+  animation: open-note 0.5s var(--ease);
+}
+@keyframes open-note {
+  from {
+    transform: perspective(900px) rotateX(-70deg);
+    opacity: 0;
+  }
+}
+
+/* ---------- The timeline explorer ---------- */
+.explorer {
+  padding: clamp(20px, 2.6vw, 34px);
+  background: var(--inside);
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 26px), calc(100% - 26px) 100%, 0 100%);
+}
+.scope {
+  display: flex;
+  flex-wrap: wrap;
+}
+.scope button {
+  flex: 1 1 auto;
+  min-height: 50px;
+  padding: 8px 20px;
+  text-align: center;
+  font-weight: 600;
+  background: var(--sheet);
+  box-shadow: inset 0 0 0 1px var(--line);
+  white-space: nowrap;
+  transition: background-color 0.2s;
+}
+.scope button + button {
+  margin-left: -1px;
+}
+.scope button:nth-child(2) {
+  color: var(--blue-ink);
+}
+.scope button:nth-child(3) {
+  color: var(--red-ink);
+}
+.scope button:hover {
+  background: var(--sheet-3);
+}
+.scope button[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--page);
+}
+.yearplot {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  align-items: stretch;
+  margin: 26px 0 14px;
+}
+.yearplot button {
+  --tone: var(--blue);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 8px;
+  min-height: 150px;
+  padding: 10px 2px 9px;
+  font: 600 17px/1 var(--text);
+  font-variant-numeric: tabular-nums;
+  border-bottom: 3px solid var(--ink);
+  transition: background-color 0.2s;
+}
+.yearplot button > :first-child {
+  font: 700 22px/1 var(--display);
+}
+.yearplot button:hover {
+  background: color-mix(in srgb, var(--sheet) 55%, transparent);
+}
+.yearplot button[aria-pressed="true"] {
+  background: var(--sheet);
+  box-shadow: inset 0 3px 0 var(--red);
+}
+.marks {
+  display: flex;
+  flex-wrap: wrap-reverse;
+  justify-content: center;
+  align-content: flex-start;
+  gap: 5px;
+  width: min(100%, 72px);
+}
+.marks i {
+  --tone: var(--blue);
+}
+.marks .gdm {
+  --tone: var(--red);
+}
+.explorer .caption {
+  color: var(--ink);
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px 22px;
+  align-items: center;
+  margin-top: 20px;
+}
+.explorer input {
+  flex: 1 1 260px;
+  min-height: 50px;
+  padding: 8px 14px;
+  color: var(--ink);
+  background: var(--sheet);
+  border: 0;
+  border-bottom: 2px solid var(--ink);
+  border-radius: 0;
+  outline-offset: 2px;
+}
+.explorer input::placeholder {
+  color: var(--soft);
+  opacity: 1;
+}
+.actions button {
+  min-height: 50px;
+  padding: 8px 20px;
+  text-align: center;
+  justify-content: center;
+  font-weight: 600;
+  color: var(--page);
+  background: var(--ink);
+}
+.actions button:hover {
+  background: var(--red);
+  color: #fff;
+}
+.actions button:disabled {
+  opacity: 0.5;
+}
+#matched {
+  margin-top: 16px;
+  font-weight: 600;
+}
+/* Two lanes: each organisation keeps its own side. One alone uses both. */
+.lane-art {
+  display: none;
+}
+@media (min-width: 1100px) {
+  .study-timeline .spread {
+    grid-template-columns: 214px minmax(0, 1fr);
+    gap: 44px;
+  }
+  .study-timeline .part {
+    padding-inline: clamp(24px, 4.4vw, 60px);
+  }
+  .study-timeline .events {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 44px;
+  }
+  .study-timeline .oai {
+    grid-column: 1;
+  }
+  .study-timeline .gdm {
+    grid-column: 2;
+  }
+  .study-timeline .part:has([data-lab]:not([data-lab=""])[aria-pressed="true"]) .milestone {
+    grid-column: auto;
+  }
+  .study-timeline
+    .part:has([data-lab=""][aria-pressed="true"]):has(input:placeholder-shown):not(:has(.yearplot [aria-pressed="true"]))
+    .lane-art {
+    display: block;
+    grid-column: 1;
+    grid-row: 1 / span 5;
+    min-height: 380px;
+    align-self: stretch;
+    margin: 10px 6px 0 -14px;
+  }
+  .study-timeline .milestone summary {
+    grid-template-columns: 26px minmax(0, 1fr) 22px;
+  }
+  .study-timeline .milestone summary > span {
+    grid-column: 2;
+  }
+  .study-timeline .milestone time {
+    grid-column: 2;
+  }
+  .study-timeline .milestone summary::after {
+    grid-area: 1 / 3 / span 2;
+  }
+  .study-timeline .milestone p {
+    margin: -4px 10px 0 40px;
+  }
+}
+
+/* ---------- References ---------- */
+.bibliography {
+  counter-reset: ref;
+  columns: 2;
+  column-gap: 40px;
+  margin-top: 26px;
+  font-size: 16px;
+  line-height: 1.45;
+}
+.bibliography li {
+  counter-increment: ref;
+  position: relative;
+  break-inside: avoid;
+  margin: 0;
+  padding: 13px 0 14px 42px;
+  border-top: 1px solid var(--line);
+  text-wrap: pretty;
+}
+.part .bibliography li::before {
+  content: counter(ref);
+  position: absolute;
+  left: 0;
+  top: 12px;
+  width: auto;
+  height: auto;
+  background: none;
+  font: 700 18px/1.3 var(--display);
+  color: var(--red-ink);
+  font-variant-numeric: tabular-nums;
+}
+.bibliography small {
+  display: block;
+  font-size: 15px;
+  color: var(--soft);
+}
+.publication .bibliography a {
+  font-weight: 400;
+  color: var(--blue-ink);
+}
+.publication .bibliography .back {
+  display: inline-block;
+  padding: 2px 8px;
+  text-decoration: none;
+  color: var(--red-ink);
+  font-weight: 700;
+}
+
+/* ---------- The other reports ---------- */
+.related {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: clamp(48px, 5.6vw, 84px);
+}
+.related h2 {
+  grid-column: 1 / -1;
+  font-size: clamp(30px, 3.25vw, 46px);
+}
+.next {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  --f: 24px;
+  padding: 0 18px 24px;
+  text-decoration: none;
+  transition:
+    --f 0.4s var(--ease),
+    translate 0.4s var(--ease);
+}
+.next::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background:
+    linear-gradient(225deg, transparent calc(50% - 0.5px), var(--inside) calc(50% + 0.5px)) 100% 0 / var(--f) var(--f) no-repeat,
+    linear-gradient(225deg, transparent calc(var(--f) * 0.7071 - 0.5px), var(--sheet) calc(var(--f) * 0.7071 + 0.5px));
+  filter: drop-shadow(0 1px 2px rgb(var(--cast) / 0.2)) drop-shadow(0 12px 18px rgb(var(--cast) / 0.12));
+}
+.next:hover,
+.next:focus-visible {
+  --f: 48px;
+  translate: 0 -5px;
+}
+.next .pop {
+  height: 176px;
+  margin: 8px -18px 6px;
+}
+.next b {
+  font: 700 19px/1.2 var(--display);
+  letter-spacing: -0.01em;
+}
+.related > a:last-child {
+  grid-column: 1 / -1;
+  justify-self: start;
+  margin-top: 14px;
+  color: var(--red-ink);
+  font-weight: 600;
+  text-underline-offset: 0.2em;
+}
+
+@media (max-width: 1099px) {
+  .spread,
+  .study-timeline .spread {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+  .publication .contents {
+    display: none;
+  }
+  .compact {
+    display: block;
+    margin-bottom: 26px;
+    background: var(--inside);
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 22px), calc(100% - 22px) 100%, 0 100%);
+  }
+  .compact summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 62px;
+    padding: 12px 26px;
+    font: 700 22px/1.2 var(--display);
+    list-style: none;
+  }
+  .compact summary::-webkit-details-marker {
+    display: none;
+  }
+  .compact summary::after {
+    content: "";
+    width: 26px;
+    height: 14px;
+    background: var(--red);
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
+    transition: rotate 0.35s var(--ease);
+  }
+  .compact[open] summary::after {
+    rotate: 180deg;
+  }
+  .compact a {
+    display: block;
+    padding: 11px 26px;
+    line-height: 1.35;
+    text-decoration: none;
+    border-top: 1px solid var(--line);
+  }
+  .compact a:last-child {
+    padding-bottom: 26px;
+  }
+  .compact a:hover {
+    background: color-mix(in srgb, var(--sheet) 50%, transparent);
+  }
+}
+@media (max-width: 760px) {
+  .mast > * {
+    grid-row: auto;
+  }
+  .mast-text,
+  .mast-art {
+    width: auto;
+  }
+  .mast-art {
+    order: -1;
+    height: clamp(270px, 74vw, 400px);
+    margin: 12px 0 0;
+  }
+  .mast-text {
+    padding: 12px 0 38px;
+  }
+  .mast-text .folio {
+    margin: 20px 0 12px;
+  }
+  .spread {
+    width: auto;
+    margin-inline: 12px;
+  }
+  .publication article {
+    font-size: 18px;
+    line-height: 1.6;
+  }
+  .part {
+    padding: 10px 20px 30px;
+  }
+  .part-head {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+    margin-bottom: 16px;
+  }
+  .part-head .pop {
+    order: -1;
+    height: 212px;
+    margin: 0;
+  }
+  .part-head:not(:has(.pop)) {
+    padding-top: 22px !important;
+  }
+  .inset {
+    float: none;
+    width: auto;
+    height: 210px;
+    margin: 4px 0 8px;
+  }
+  .part .table-wrap {
+    margin: 24px -10px 26px;
+    padding: 18px 16px 4px;
+  }
+  /* The first column becomes the heading of its row, so nothing has to be scrolled sideways. */
+  .part .table-wrap :is(table, thead, tbody) {
+    display: block;
+  }
+  .part .table-wrap tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 6px 18px;
+    padding: 15px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .part .table-wrap thead tr {
+    padding: 0 0 12px;
+    border-bottom: 2px solid var(--ink);
+  }
+  .part .table-wrap tbody tr:last-child {
+    border-bottom: 0;
+  }
+  .part .table-wrap tr > * {
+    width: auto;
+    padding: 0;
+    border: 0;
+    text-align: left !important;
+  }
+  .part .table-wrap tr > :first-child {
+    grid-column: 1 / -1;
+  }
+  .part .cols-2 tr > *,
+  .part .cols-4 tr > :nth-child(2) {
+    grid-column: 1 / -1;
+  }
+  .part .table-wrap table {
+    font-size: 16.5px;
+  }
+  .milestone summary {
+    grid-template-columns: 24px minmax(0, 1fr) 18px;
+    gap: 0 10px;
+  }
+  .milestone summary > :is(time, span) {
+    grid-column: 2;
+  }
+  .milestone summary::after {
+    grid-area: 1 / 3 / span 2;
+  }
+  .milestone p {
+    margin: -4px 20px 0 34px;
+  }
+  .explorer {
+    margin-inline: -20px;
+    padding: 20px 16px 34px;
+  }
+  .scope button {
+    padding: 8px 10px;
+    font-size: 16px;
+  }
+  .yearplot button {
+    min-height: 168px;
+    font-size: 14px;
+    padding-inline: 0;
+  }
+  .yearplot button > :first-child {
+    font-size: 19px;
+  }
+  .marks {
+    gap: 3px;
+    width: 34px;
+  }
+  .marks i {
+    width: 9px;
+    height: 9px;
+  }
+  .bibliography {
+    columns: 1;
+  }
+  .related {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .next .pop {
+    height: 150px;
+  }
+  .next {
+    padding-inline: 14px;
+  }
+  .next b {
+    font-size: 18px;
+  }
+}
+
+/* ---------- Print: the text, the tables and the sources ---------- */
+@media print {
+  body.publication > main:not(#print-container) {
+    display: block !important;
+  } /* the id outweighs the rule that hides everything but a memo */
+  .publication :is(.contents, .compact, .explorer, .related, .mast-text > a, .mast-art, .pop, .inset, .lane-art, footer) {
+    display: none !important;
+  }
+  .study-global .mast {
+    color: #111;
+    background: none !important;
+    --ink: #111;
+    --soft: #444;
+    --red-ink: #bf2b1a;
+    --blue-ink: #2653bb;
+  }
+  .mast,
+  .spread,
+  .part-head {
+    display: block;
+  }
+  .mast::before,
+  .part::before {
+    display: none !important;
+  }
+  .mast-text {
+    width: auto;
+    padding: 0 0 6mm;
+  }
+  .mast h1 {
+    font-size: 30pt;
+  }
+  .spread {
+    width: auto;
+    margin: 0;
+  }
+  .leaflet {
+    box-shadow: none;
+  }
+  .part {
+    padding: 0 0 6mm;
+    background: none !important;
+  }
+  .publication article {
+    font-size: 10.5pt;
+    line-height: 1.5;
+  }
+  .part-head h2 {
+    font-size: 19pt;
+  }
+  .part .table-wrap {
+    overflow: visible;
+    margin: 4mm 0;
+    padding: 0;
+    box-shadow: none;
+  }
+  .part .table-wrap table {
+    font-size: 9.5pt;
+  }
+  .milestone,
+  tr,
+  .bibliography li {
+    break-inside: avoid;
+  }
+  .milestone p {
+    animation: none;
+  }
+  .bibliography {
+    font-size: 9pt;
+  }
+  .publication article a {
+    color: inherit;
+  }
+  .milestone summary::after {
+    display: none;
+  }
+}

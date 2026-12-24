@@ -10,381 +10,400 @@
   <link rel="stylesheet" href="css/utilities.css" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400..700&family=Familjen+Grotesk:wght@400..700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/styles.css" />
   <script src="js/theme.js"></script>
-  <link rel="stylesheet" href="css/abyss.css" />
-  <link rel="stylesheet" href="css/control-effects.css" />
   <link rel="stylesheet" href="css/report-visuals.css" />
 
-  <script defer src="js/abyss.js"></script>
-  <script defer src="js/ocean.js"></script>
-  <script defer src="js/control-effects.js"></script>
+  <script defer src="js/paper.js"></script>
+  <script defer src="js/paper-crane.js"></script>
+  <script defer src="js/paper-land.js"></script>
+  <script defer src="js/paper-models.js"></script>
+  <script defer src="js/site.js"></script>
   <script defer src="js/report-visuals.js"></script>
   <script defer src="/_vercel/insights/script.js"></script>
 </head>
-<body class="bg-white text-[#111111] min-h-screen flex flex-col">
+<body class="tools-page">
 
   <!-- Minimal Standalone Header -->
-  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b hairline">
-    <div class="max-w-4xl mx-auto px-5 h-14 flex items-center justify-between">
-      <div class="flex items-center gap-3">
-        <a href="index.html" class="font-mono-label text-xs text-[#666666] hover:text-[#111111]">← Portfolio</a>
-        <span class="text-[#d4d4d4]">|</span>
-        <span class="font-mono-label text-xs uppercase tracking-wider text-[#111111] font-medium">FINANCE &amp; VC TOOLS</span>
+  <header>
+    <div>
+      <div class="tools-brand">
+        <a href="index.html" class="editorial-link">← Portfolio</a>
+        <span class="bar-mark">|</span>
+        <span class="tools-name">FINANCE &amp; VC TOOLS</span>
       </div>
-      <div class="hidden sm:flex items-center gap-4 text-xs font-mono-label text-[#666666]">
-        <a href="#valuation" class="hover:text-[#111111]">Valuation</a>
-        <a href="#captable" class="hover:text-[#111111]">Cap Table</a>
-        <a href="#returns" class="hover:text-[#111111]">ROI / IRR</a>
-        <a href="#scenarios" class="hover:text-[#111111]">Scenarios</a>
-        <a href="#fund" class="hover:text-[#111111]">Fund</a>
-        <a href="#unitecon" class="hover:text-[#111111]">Unit Econ</a>
+      <div class="tools-nav">
+        <a href="#valuation" class="nav-link">Valuation</a>
+        <a href="#captable" class="nav-link">Cap Table</a>
+        <a href="#returns" class="nav-link">ROI / IRR</a>
+        <a href="#scenarios" class="nav-link">Scenarios</a>
+        <a href="#fund" class="nav-link">Fund</a>
+        <a href="#unitecon" class="nav-link">Unit Econ</a>
       </div>
     </div>
   </header>
 
-  <main class="flex-1 w-full max-w-4xl mx-auto px-5 py-10 sm:py-12 space-y-10">
+  <main class="tools">
 
-    <div class="border-b hairline pb-6">
-      <p class="font-mono-label text-xs uppercase tracking-widest text-[#666666] mb-1">STANDALONE SUITE</p>
-      <h1 class="text-2xl sm:text-3xl font-semibold text-[#111111]">Finance &amp; VC Tools</h1>
-      <p class="text-sm text-[#444444] mt-2 max-w-2xl leading-relaxed">
+    <div class="hero tools-hero" data-paper-area>
+      <div>
+      <p class="kicker">STANDALONE SUITE</p>
+      <h1>Finance &amp; VC Tools</h1>
+      <p class="lead">
         Interactive calculators for startup valuation, equity dilution, cap table modeling, ROI / IRR / MOIC, fundraising scenarios, VC fund multiples, and SaaS unit economics. All outputs recalculate automatically.
       </p>
+      </div>
+      <div class="tools-art" data-paper="adder"></div>
     </div>
 
     <!-- 1. STARTUP VALUATION (PRE-MONEY & POST-MONEY) -->
-    <section id="valuation" class="scroll-mt-20">
-      <div class="flex flex-wrap items-baseline justify-between gap-2 mb-3">
-        <h2 class="text-lg font-semibold text-[#111111]">01. Startup Valuation &amp; Entry Ownership</h2>
-        <span class="font-mono-label text-xs text-[#666666]">Pre-Money · Post-Money · Option Pool</span>
+    <section id="valuation" class="calc" data-paper-area>
+      <div class="calc-head">
+        <h2>01. Startup Valuation &amp; Entry Ownership</h2>
+        <span class="soft">Pre-Money · Post-Money · Option Pool</span>
       </div>
-      <div class="box p-5">
-        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-5">
+      <div class="calc-sheet opens">
+        <div class="calc-open">
+        <div class="calc-art"><div class="calc-scene" data-paper="valuation"></div></div>
+        <div class="calc-fields">
           <div>
-            <label for="val-pre" class="block font-mono-label text-[11px] text-[#666666] mb-1">Pre-Money (€M)</label>
+            <label for="val-pre">Pre-Money (€M)</label>
             <input id="val-pre" type="number" value="8.0" min="0" step="0.5" oninput="calcValuation()" class="field-input" />
           </div>
           <div>
-            <label for="val-raise" class="block font-mono-label text-[11px] text-[#666666] mb-1">Round Size (€M)</label>
+            <label for="val-raise">Round Size (€M)</label>
             <input id="val-raise" type="number" value="2.0" min="0" step="0.2" oninput="calcValuation()" class="field-input" />
           </div>
           <div>
-            <label for="val-check" class="block font-mono-label text-[11px] text-[#666666] mb-1">Your Check (€M)</label>
+            <label for="val-check">Your Check (€M)</label>
             <input id="val-check" type="number" value="0.5" min="0" step="0.1" oninput="calcValuation()" class="field-input" />
           </div>
           <div>
-            <label for="val-pool" class="block font-mono-label text-[11px] text-[#666666] mb-1">Post-Round ESOP (%)</label>
+            <label for="val-pool">Post-Round ESOP (%)</label>
             <input id="val-pool" type="number" value="10" min="0" max="50" step="1" oninput="calcValuation()" class="field-input" />
           </div>
         </div>
-        <div class="grid grid-cols-2 sm:grid-cols-5 gap-3 pt-4 border-t hairline">
-          <div class="box-white p-3">
-            <div class="font-mono-label text-[11px] text-[#666666]">Post-Money</div>
-            <div id="out-val-post" class="text-base font-semibold mt-0.5">€10.00M</div>
+        </div>
+        <div class="strip results n5">
+          <div class="fig">
+            <div class="fig-label">Post-Money</div>
+            <div id="out-val-post" class="fig-num">€10.00M</div>
           </div>
-          <div class="box-white p-3">
-            <div class="font-mono-label text-[11px] text-[#666666]">Round Dilution</div>
-            <div id="out-val-round-pct" class="text-base font-semibold mt-0.5">20.00%</div>
+          <div class="fig">
+            <div class="fig-label">Round Dilution</div>
+            <div id="out-val-round-pct" class="fig-num">20.00%</div>
           </div>
-          <div class="box-white p-3">
-            <div class="font-mono-label text-[11px] text-[#666666]">Your Ownership</div>
-            <div id="out-val-check-pct" class="text-base font-semibold mt-0.5">5.00%</div>
+          <div class="fig">
+            <div class="fig-label">Your Ownership</div>
+            <div id="out-val-check-pct" class="fig-num">5.00%</div>
           </div>
-          <div class="box-white p-3">
-            <div class="font-mono-label text-[11px] text-[#666666]">Founders / Existing</div>
-            <div id="out-val-founder-pct" class="text-base font-semibold mt-0.5">70.00%</div>
+          <div class="fig">
+            <div class="fig-label">Founders / Existing</div>
+            <div id="out-val-founder-pct" class="fig-num">70.00%</div>
           </div>
-          <div class="box-white p-3 col-span-2 sm:col-span-1">
-            <div class="font-mono-label text-[11px] text-[#666666]">Effective Pre ex-Pool</div>
-            <div id="out-val-eff-pre" class="text-base font-semibold mt-0.5">€7.00M</div>
+          <div class="fig">
+            <div class="fig-label">Effective Pre ex-Pool</div>
+            <div id="out-val-eff-pre" class="fig-num">€7.00M</div>
           </div>
         </div>
       </div>
     </section>
 
     <!-- 2. EQUITY, DILUTION & CAP TABLE SIMULATOR -->
-    <section id="captable" class="scroll-mt-20">
-      <div class="flex flex-wrap items-baseline justify-between gap-2 mb-3">
-        <h2 class="text-lg font-semibold text-[#111111]">02. Multi-Round Cap Table &amp; Dilution Simulator</h2>
-        <span class="font-mono-label text-xs text-[#666666]">Seed → Series A</span>
+    <section id="captable" class="calc flip" data-paper-area>
+      <div class="calc-head">
+        <h2>02. Multi-Round Cap Table &amp; Dilution Simulator</h2>
+        <span class="soft">Seed → Series A</span>
       </div>
-      <div class="box p-5">
-        <div class="grid grid-cols-2 sm:grid-cols-5 gap-3 mb-5">
+      <div class="calc-sheet opens">
+        <div class="calc-open">
+        <div class="calc-art"><div class="calc-scene" data-paper="captable"></div></div>
+        <div class="calc-fields">
           <div>
-            <label for="cap-shares" class="block font-mono-label text-[11px] text-[#666666] mb-1">Founder Shares (M)</label>
+            <label for="cap-shares">Founder Shares (M)</label>
             <input id="cap-shares" type="number" value="10" min="0.1" step="1" oninput="calcCapTable()" class="field-input" />
           </div>
           <div>
-            <label for="cap-seed-pre" class="block font-mono-label text-[11px] text-[#666666] mb-1">Seed Pre (€M)</label>
+            <label for="cap-seed-pre">Seed Pre (€M)</label>
             <input id="cap-seed-pre" type="number" value="6.0" min="0.5" step="0.5" oninput="calcCapTable()" class="field-input" />
           </div>
           <div>
-            <label for="cap-seed-raise" class="block font-mono-label text-[11px] text-[#666666] mb-1">Seed Raise (€M)</label>
+            <label for="cap-seed-raise">Seed Raise (€M)</label>
             <input id="cap-seed-raise" type="number" value="1.5" min="0" step="0.25" oninput="calcCapTable()" class="field-input" />
           </div>
           <div>
-            <label for="cap-esop" class="block font-mono-label text-[11px] text-[#666666] mb-1">Seed ESOP (%)</label>
+            <label for="cap-esop">Seed ESOP (%)</label>
             <input id="cap-esop" type="number" value="10" min="0" max="40" step="1" oninput="calcCapTable()" class="field-input" />
           </div>
-          <div class="col-span-2 sm:col-span-1">
-            <label for="cap-a-pre" class="block font-mono-label text-[11px] text-[#666666] mb-1">Series A Pre (€M)</label>
+          <div>
+            <label for="cap-a-pre">Series A Pre (€M)</label>
             <input id="cap-a-pre" type="number" value="24.0" min="1" step="1" oninput="calcCapTable()" class="field-input" />
           </div>
-          <div class="col-span-2 sm:col-span-1">
-            <label for="cap-a-raise" class="block font-mono-label text-[11px] text-[#666666] mb-1">Series A Raise (€M)</label>
+          <div>
+            <label for="cap-a-raise">Series A Raise (€M)</label>
             <input id="cap-a-raise" type="number" value="6.0" min="0" step="0.5" oninput="calcCapTable()" class="field-input" />
           </div>
-          <div class="col-span-2 sm:col-span-4 flex items-end">
-            <p id="cap-pps-note" class="font-mono-label text-xs text-[#666666] pb-2"></p>
-          </div>
+          <p id="cap-pps-note"></p>
+        </div>
         </div>
 
-        <div class="overflow-x-auto border hairline bg-white">
-          <table class="w-full text-left text-xs border-collapse">
-            <thead class="bg-[#fafafa] border-b hairline font-mono-label text-[11px] text-[#666666]">
+        <div class="table-wrap calc-table">
+          <table>
+            <thead>
               <tr>
-                <th class="p-2.5">Stakeholder</th>
-                <th class="p-2.5">Shares (M)</th>
-                <th class="p-2.5">Post-Seed %</th>
-                <th class="p-2.5">Post-Series A %</th>
-                <th class="p-2.5">Implied Series A Value</th>
+                <th>Stakeholder</th>
+                <th>Shares (M)</th>
+                <th>Post-Seed %</th>
+                <th>Post-Series A %</th>
+                <th>Implied Series A Value</th>
               </tr>
             </thead>
-            <tbody id="cap-table-body" class="divide-y divide-[#e5e5e5]"></tbody>
+            <tbody id="cap-table-body"></tbody>
           </table>
         </div>
       </div>
     </section>
 
     <!-- 3. INVESTMENT RETURN CALCULATIONS (ROI, IRR, MOIC) -->
-    <section id="returns" class="scroll-mt-20">
-      <div class="flex flex-wrap items-baseline justify-between gap-2 mb-3">
-        <h2 class="text-lg font-semibold text-[#111111]">03. Investment Returns (ROI, IRR &amp; MOIC)</h2>
-        <span class="font-mono-label text-xs text-[#666666]">Cashflow IRR Solver</span>
+    <section id="returns" class="calc" data-paper-area>
+      <div class="calc-head">
+        <h2>03. Investment Returns (ROI, IRR &amp; MOIC)</h2>
+        <span class="soft">Cashflow IRR Solver</span>
       </div>
-      <div class="box p-5">
-        <div class="grid grid-cols-2 sm:grid-cols-5 gap-3 mb-5">
+      <div class="calc-sheet opens">
+        <div class="calc-open">
+        <div class="calc-art"><div class="calc-scene" data-paper="returns"></div></div>
+        <div class="calc-fields">
           <div>
-            <label for="ret-init" class="block font-mono-label text-[11px] text-[#666666] mb-1">Initial Check (€M)</label>
+            <label for="ret-init">Initial Check (€M)</label>
             <input id="ret-init" type="number" value="1.0" min="0.01" step="0.1" oninput="calcReturns()" class="field-input" />
           </div>
           <div>
-            <label for="ret-follow" class="block font-mono-label text-[11px] text-[#666666] mb-1">Follow-On (€M)</label>
+            <label for="ret-follow">Follow-On (€M)</label>
             <input id="ret-follow" type="number" value="0.5" min="0" step="0.1" oninput="calcReturns()" class="field-input" />
           </div>
           <div>
-            <label for="ret-follow-yr" class="block font-mono-label text-[11px] text-[#666666] mb-1">Follow-On Year</label>
+            <label for="ret-follow-yr">Follow-On Year</label>
             <input id="ret-follow-yr" type="number" value="2" min="0.5" max="15" step="0.5" oninput="calcReturns()" class="field-input" />
           </div>
           <div>
-            <label for="ret-exit" class="block font-mono-label text-[11px] text-[#666666] mb-1">Exit Proceeds (€M)</label>
+            <label for="ret-exit">Exit Proceeds (€M)</label>
             <input id="ret-exit" type="number" value="7.5" min="0" step="0.5" oninput="calcReturns()" class="field-input" />
           </div>
-          <div class="col-span-2 sm:col-span-1">
-            <label for="ret-years" class="block font-mono-label text-[11px] text-[#666666] mb-1">Exit Year</label>
+          <div>
+            <label for="ret-years">Exit Year</label>
             <input id="ret-years" type="number" value="6" min="1" max="20" step="0.5" oninput="calcReturns()" class="field-input" />
           </div>
         </div>
-        <div class="grid grid-cols-2 sm:grid-cols-5 gap-3 pt-4 border-t hairline">
-          <div class="box-white p-3">
-            <div class="font-mono-label text-[11px] text-[#666666]">Total Invested</div>
-            <div id="out-ret-inv" class="text-base font-semibold mt-0.5">€1.50M</div>
+        </div>
+        <div class="strip results n5">
+          <div class="fig">
+            <div class="fig-label">Total Invested</div>
+            <div id="out-ret-inv" class="fig-num">€1.50M</div>
           </div>
-          <div class="box-white p-3">
-            <div class="font-mono-label text-[11px] text-[#666666]">Net Profit</div>
-            <div id="out-ret-profit" class="text-base font-semibold mt-0.5">€6.00M</div>
+          <div class="fig">
+            <div class="fig-label">Net Profit</div>
+            <div id="out-ret-profit" class="fig-num">€6.00M</div>
           </div>
-          <div class="box-white p-3">
-            <div class="font-mono-label text-[11px] text-[#666666]">MOIC</div>
-            <div id="out-ret-moic" class="text-base font-semibold mt-0.5">5.00x</div>
+          <div class="fig">
+            <div class="fig-label">MOIC</div>
+            <div id="out-ret-moic" class="fig-num">5.00x</div>
           </div>
-          <div class="box-white p-3">
-            <div class="font-mono-label text-[11px] text-[#666666]">Total ROI</div>
-            <div id="out-ret-roi" class="text-base font-semibold mt-0.5">400.0%</div>
+          <div class="fig">
+            <div class="fig-label">Total ROI</div>
+            <div id="out-ret-roi" class="fig-num">400.0%</div>
           </div>
-          <div class="box-white p-3 col-span-2 sm:col-span-1">
-            <div class="font-mono-label text-[11px] text-[#666666]">Annualized IRR</div>
-            <div id="out-ret-irr" class="text-base font-semibold mt-0.5">34.5%</div>
+          <div class="fig">
+            <div class="fig-label">Annualized IRR</div>
+            <div id="out-ret-irr" class="fig-num">34.5%</div>
           </div>
         </div>
       </div>
     </section>
 
     <!-- 4. OWNERSHIP & FUNDRAISING SCENARIOS -->
-    <section id="scenarios" class="scroll-mt-20">
-      <div class="flex flex-wrap items-baseline justify-between gap-2 mb-3">
-        <h2 class="text-lg font-semibold text-[#111111]">04. Ownership &amp; Exit Scenario Matrix</h2>
-        <span class="font-mono-label text-xs text-[#666666]">Downside · Base · Upside</span>
+    <section id="scenarios" class="calc flip" data-paper-area>
+      <div class="calc-head">
+        <h2>04. Ownership &amp; Exit Scenario Matrix</h2>
+        <span class="soft">Downside · Base · Upside</span>
       </div>
-      <div class="box p-5">
-        <div class="grid grid-cols-2 sm:grid-cols-6 gap-3 mb-5">
+      <div class="calc-sheet opens">
+        <div class="calc-open">
+        <div class="calc-art"><div class="calc-scene" data-paper="scenarios"></div></div>
+        <div class="calc-fields">
           <div>
-            <label for="sc-entry-own" class="block font-mono-label text-[11px] text-[#666666] mb-1">Entry Own (%)</label>
+            <label for="sc-entry-own">Entry Own (%)</label>
             <input id="sc-entry-own" type="number" value="8.0" min="0.1" max="100" step="0.5" oninput="calcScenarios()" class="field-input" />
           </div>
           <div>
-            <label for="sc-check" class="block font-mono-label text-[11px] text-[#666666] mb-1">Check (€M)</label>
+            <label for="sc-check">Check (€M)</label>
             <input id="sc-check" type="number" value="1.0" min="0.05" step="0.1" oninput="calcScenarios()" class="field-input" />
           </div>
           <div>
-            <label for="sc-dil" class="block font-mono-label text-[11px] text-[#666666] mb-1">Future Dilution (%)</label>
+            <label for="sc-dil">Future Dilution (%)</label>
             <input id="sc-dil" type="number" value="35" min="0" max="95" step="1" oninput="calcScenarios()" class="field-input" />
           </div>
           <div>
-            <label for="sc-down" class="block font-mono-label text-[11px] text-[#666666] mb-1">Downside Exit (€M)</label>
+            <label for="sc-down">Downside Exit (€M)</label>
             <input id="sc-down" type="number" value="40" min="0" step="5" oninput="calcScenarios()" class="field-input" />
           </div>
           <div>
-            <label for="sc-base" class="block font-mono-label text-[11px] text-[#666666] mb-1">Base Exit (€M)</label>
+            <label for="sc-base">Base Exit (€M)</label>
             <input id="sc-base" type="number" value="150" min="0" step="10" oninput="calcScenarios()" class="field-input" />
           </div>
           <div>
-            <label for="sc-up" class="block font-mono-label text-[11px] text-[#666666] mb-1">Upside Exit (€M)</label>
+            <label for="sc-up">Upside Exit (€M)</label>
             <input id="sc-up" type="number" value="400" min="0" step="25" oninput="calcScenarios()" class="field-input" />
           </div>
         </div>
-        <div class="overflow-x-auto border hairline bg-white">
-          <table class="w-full text-left text-xs border-collapse">
-            <thead class="bg-[#fafafa] border-b hairline font-mono-label text-[11px] text-[#666666]">
+        </div>
+        <div class="table-wrap calc-table">
+          <table>
+            <thead>
               <tr>
-                <th class="p-2.5">Scenario</th>
-                <th class="p-2.5">Exit Valuation</th>
-                <th class="p-2.5">Exit Ownership</th>
-                <th class="p-2.5">Investor Proceeds</th>
-                <th class="p-2.5">Multiple on Check</th>
+                <th>Scenario</th>
+                <th>Exit Valuation</th>
+                <th>Exit Ownership</th>
+                <th>Investor Proceeds</th>
+                <th>Multiple on Check</th>
               </tr>
             </thead>
-            <tbody id="scenario-body" class="divide-y divide-[#e5e5e5]"></tbody>
+            <tbody id="scenario-body"></tbody>
           </table>
         </div>
       </div>
     </section>
 
     <!-- 5. VC FUND PERFORMANCE -->
-    <section id="fund" class="scroll-mt-20">
-      <div class="flex flex-wrap items-baseline justify-between gap-2 mb-3">
-        <h2 class="text-lg font-semibold text-[#111111]">05. VC Fund Performance Metrics</h2>
-        <span class="font-mono-label text-xs text-[#666666]">DPI · RVPI · TVPI · Carry Pool</span>
+    <section id="fund" class="calc" data-paper-area>
+      <div class="calc-head">
+        <h2>05. VC Fund Performance Metrics</h2>
+        <span class="soft">DPI · RVPI · TVPI · Carry Pool</span>
       </div>
-      <div class="box p-5">
-        <div class="grid grid-cols-2 sm:grid-cols-5 gap-3 mb-5">
+      <div class="calc-sheet opens">
+        <div class="calc-open">
+        <div class="calc-art"><div class="calc-scene" data-paper="fund"></div></div>
+        <div class="calc-fields">
           <div>
-            <label for="fn-size" class="block font-mono-label text-[11px] text-[#666666] mb-1">Committed (€M)</label>
+            <label for="fn-size">Committed (€M)</label>
             <input id="fn-size" type="number" value="50" min="1" step="5" oninput="calcFund()" class="field-input" />
           </div>
           <div>
-            <label for="fn-paid" class="block font-mono-label text-[11px] text-[#666666] mb-1">Paid-In / Called (€M)</label>
+            <label for="fn-paid">Paid-In / Called (€M)</label>
             <input id="fn-paid" type="number" value="40" min="0.1" step="1" oninput="calcFund()" class="field-input" />
           </div>
           <div>
-            <label for="fn-dist" class="block font-mono-label text-[11px] text-[#666666] mb-1">Distributed (€M)</label>
+            <label for="fn-dist">Distributed (€M)</label>
             <input id="fn-dist" type="number" value="25" min="0" step="1" oninput="calcFund()" class="field-input" />
           </div>
           <div>
-            <label for="fn-nav" class="block font-mono-label text-[11px] text-[#666666] mb-1">Residual NAV (€M)</label>
+            <label for="fn-nav">Residual NAV (€M)</label>
             <input id="fn-nav" type="number" value="75" min="0" step="1" oninput="calcFund()" class="field-input" />
           </div>
-          <div class="col-span-2 sm:col-span-1">
-            <label for="fn-carry" class="block font-mono-label text-[11px] text-[#666666] mb-1">Carry (%)</label>
+          <div>
+            <label for="fn-carry">Carry (%)</label>
             <input id="fn-carry" type="number" value="20" min="0" max="50" step="1" oninput="calcFund()" class="field-input" />
           </div>
         </div>
-        <div class="grid grid-cols-2 sm:grid-cols-5 gap-3 pt-4 border-t hairline">
-          <div class="box-white p-3">
-            <div class="font-mono-label text-[11px] text-[#666666]">DPI</div>
-            <div id="out-fn-dpi" class="text-base font-semibold mt-0.5">0.63x</div>
+        </div>
+        <div class="strip results n5">
+          <div class="fig">
+            <div class="fig-label">DPI</div>
+            <div id="out-fn-dpi" class="fig-num">0.63x</div>
           </div>
-          <div class="box-white p-3">
-            <div class="font-mono-label text-[11px] text-[#666666]">RVPI</div>
-            <div id="out-fn-rvpi" class="text-base font-semibold mt-0.5">1.88x</div>
+          <div class="fig">
+            <div class="fig-label">RVPI</div>
+            <div id="out-fn-rvpi" class="fig-num">1.88x</div>
           </div>
-          <div class="box-white p-3">
-            <div class="font-mono-label text-[11px] text-[#666666]">TVPI (Gross)</div>
-            <div id="out-fn-tvpi" class="text-base font-semibold mt-0.5">2.50x</div>
+          <div class="fig">
+            <div class="fig-label">TVPI (Gross)</div>
+            <div id="out-fn-tvpi" class="fig-num">2.50x</div>
           </div>
-          <div class="box-white p-3">
-            <div class="font-mono-label text-[11px] text-[#666666]">Called %</div>
-            <div id="out-fn-called" class="text-base font-semibold mt-0.5">80.0%</div>
+          <div class="fig">
+            <div class="fig-label">Called %</div>
+            <div id="out-fn-called" class="fig-num">80.0%</div>
           </div>
-          <div class="box-white p-3 col-span-2 sm:col-span-1">
-            <div class="font-mono-label text-[11px] text-[#666666]">Est. GP Carry</div>
-            <div id="out-fn-carry" class="text-base font-semibold mt-0.5">€12.00M</div>
+          <div class="fig">
+            <div class="fig-label">Est. GP Carry</div>
+            <div id="out-fn-carry" class="fig-num">€12.00M</div>
           </div>
         </div>
       </div>
     </section>
 
     <!-- 6. STARTUP FINANCIAL PROJECTIONS & UNIT ECONOMICS -->
-    <section id="unitecon" class="scroll-mt-20">
-      <div class="flex flex-wrap items-baseline justify-between gap-2 mb-3">
-        <h2 class="text-lg font-semibold text-[#111111]">06. Startup Projections &amp; Unit Economics</h2>
-        <span class="font-mono-label text-xs text-[#666666]">ARR Growth · LTV:CAC · Payback · Runway</span>
+    <section id="unitecon" class="calc flip" data-paper-area>
+      <div class="calc-head">
+        <h2>06. Startup Projections &amp; Unit Economics</h2>
+        <span class="soft">ARR Growth · LTV:CAC · Payback · Runway</span>
       </div>
-      <div class="box p-5">
-        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-5">
+      <div class="calc-sheet opens">
+        <div class="calc-open">
+        <div class="calc-art"><div class="calc-scene" data-paper="uniteconomics"></div></div>
+        <div class="calc-fields">
           <div>
-            <label for="ue-arr" class="block font-mono-label text-[11px] text-[#666666] mb-1">Starting ARR (€)</label>
+            <label for="ue-arr">Starting ARR (€)</label>
             <input id="ue-arr" type="number" value="400000" min="0" step="25000" oninput="calcUnitEcon()" data-watch="out-ue-arr24" class="field-input" />
           </div>
           <div>
-            <label for="ue-growth" class="block font-mono-label text-[11px] text-[#666666] mb-1">Monthly Growth (%)</label>
+            <label for="ue-growth">Monthly Growth (%)</label>
             <input id="ue-growth" type="number" value="8" min="0" max="100" step="0.5" oninput="calcUnitEcon()" data-watch="out-ue-arr24" class="field-input" />
           </div>
           <div>
-            <label for="ue-acv" class="block font-mono-label text-[11px] text-[#666666] mb-1">ACV (€)</label>
+            <label for="ue-acv">ACV (€)</label>
             <input id="ue-acv" type="number" value="24000" min="100" step="500" oninput="calcUnitEcon()" class="field-input" />
           </div>
           <div>
-            <label for="ue-gm" class="block font-mono-label text-[11px] text-[#666666] mb-1">Gross Margin (%)</label>
+            <label for="ue-gm">Gross Margin (%)</label>
             <input id="ue-gm" type="number" value="78" min="1" max="100" oninput="calcUnitEcon()" class="field-input" />
           </div>
           <div>
-            <label for="ue-churn" class="block font-mono-label text-[11px] text-[#666666] mb-1">Monthly Churn (%)</label>
+            <label for="ue-churn">Monthly Churn (%)</label>
             <input id="ue-churn" type="number" value="1.5" min="0.1" max="50" step="0.1" oninput="calcUnitEcon()" class="field-input" />
           </div>
           <div>
-            <label for="ue-cac" class="block font-mono-label text-[11px] text-[#666666] mb-1">Blended CAC (€)</label>
+            <label for="ue-cac">Blended CAC (€)</label>
             <input id="ue-cac" type="number" value="16000" min="100" step="500" oninput="calcUnitEcon()" class="field-input" />
           </div>
           <div>
-            <label for="ue-burn" class="block font-mono-label text-[11px] text-[#666666] mb-1">Monthly Burn (€)</label>
+            <label for="ue-burn">Monthly Burn (€)</label>
             <input id="ue-burn" type="number" value="75000" min="0" step="5000" oninput="calcUnitEcon()" class="field-input" />
           </div>
           <div>
-            <label for="ue-cash" class="block font-mono-label text-[11px] text-[#666666] mb-1">Cash Balance (€)</label>
+            <label for="ue-cash">Cash Balance (€)</label>
             <input id="ue-cash" type="number" value="1500000" min="0" step="50000" oninput="calcUnitEcon()" class="field-input" />
           </div>
         </div>
-        <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-3 pt-4 border-t hairline">
-          <div class="box-white p-3">
-            <div class="font-mono-label text-[11px] text-[#666666]">12-Mo ARR</div>
-            <div id="out-ue-arr12" class="text-sm font-semibold mt-0.5">€1.01M</div>
+        </div>
+        <div class="strip results n6">
+          <div class="fig">
+            <div class="fig-label">12-Mo ARR</div>
+            <div id="out-ue-arr12" class="fig-num">€1.01M</div>
           </div>
-          <div class="box-white p-3">
-            <div class="font-mono-label text-[11px] text-[#666666]">24-Mo ARR</div>
-            <div id="out-ue-arr24" class="text-sm font-semibold mt-0.5">€2.54M</div>
+          <div class="fig">
+            <div class="fig-label">24-Mo ARR</div>
+            <div id="out-ue-arr24" class="fig-num">€2.54M</div>
           </div>
-          <div class="box-white p-3">
-            <div class="font-mono-label text-[11px] text-[#666666]">Gross LTV</div>
-            <div id="out-ue-ltv" class="text-sm font-semibold mt-0.5">€104,000</div>
+          <div class="fig">
+            <div class="fig-label">Gross LTV</div>
+            <div id="out-ue-ltv" class="fig-num">€104,000</div>
           </div>
-          <div class="box-white p-3">
-            <div class="font-mono-label text-[11px] text-[#666666]">LTV : CAC</div>
-            <div id="out-ue-ratio" class="text-sm font-semibold mt-0.5">6.5x</div>
+          <div class="fig">
+            <div class="fig-label">LTV : CAC</div>
+            <div id="out-ue-ratio" class="fig-num">6.5x</div>
           </div>
-          <div class="box-white p-3">
-            <div class="font-mono-label text-[11px] text-[#666666]">CAC Payback</div>
-            <div id="out-ue-payback" class="text-sm font-semibold mt-0.5">10.3 mo</div>
+          <div class="fig">
+            <div class="fig-label">CAC Payback</div>
+            <div id="out-ue-payback" class="fig-num">10.3 mo</div>
           </div>
-          <div class="box-white p-3">
-            <div class="font-mono-label text-[11px] text-[#666666]">Runway</div>
-            <div id="out-ue-runway" class="text-sm font-semibold mt-0.5">20.0 mo</div>
+          <div class="fig">
+            <div class="fig-label">Runway</div>
+            <div id="out-ue-runway" class="fig-num">20.0 mo</div>
           </div>
         </div>
-        <div class="mt-6 pt-4 border-t hairline">
-          <div class="font-mono-label text-[11px] text-[#666666] mb-2 uppercase tracking-wider">24-Month Projected ARR (€K)</div>
+        <div class="calc-chart">
+          <div class="kicker">24-Month Projected ARR (€K)</div>
           <div id="ue-visual-chart"></div>
         </div>
       </div>
@@ -392,8 +411,8 @@
 
   </main>
 
-  <footer class="border-t hairline py-6 mt-8">
-    <div class="max-w-4xl mx-auto px-5 flex flex-wrap items-center justify-between gap-3 text-xs text-[#666666]">
+  <footer>
+    <div class="foot-line">
       <span>Ruben Legrandjacques · Finance &amp; VC Tools</span>
       <a href="index.html" class="editorial-link">← Return to Portfolio</a>
     </div>
@@ -407,6 +426,8 @@
 
   <script>
     function num(id) { return Number(document.getElementById(id)?.value) || 0; }
+    // The paper object next to a calculator follows its numbers.
+    function fold(name, goal) { window.Site?.set(name, { goal }); }
 
     function calcValuation() {
       const pre = Math.max(0, num('val-pre'));
@@ -424,6 +445,8 @@
       document.getElementById('out-val-check-pct').textContent = `${checkPct.toFixed(2)}%`;
       document.getElementById('out-val-founder-pct').textContent = `${founderPct.toFixed(2)}%`;
       document.getElementById('out-val-eff-pre').textContent = `€${effPre.toFixed(2)}M`;
+      const mine = Math.min(checkPct, roundPct);
+      fold('valuation', [founderPct, pool * 100, roundPct - mine, mine].map(v => v / Math.max(1, founderPct + pool * 100 + roundPct)));
     }
 
     function calcCapTable() {
@@ -448,8 +471,8 @@
       const postATotalShares = postSeedTotalShares + aShares;
 
       const seedPps = seedPost / postSeedTotalShares;
-      document.getElementById('cap-pps-note').textContent =
-        `Seed PPS: €${seedPps.toFixed(2)} · Seed Post: €${seedPost.toFixed(2)}M · Series A PPS: €${aPps.toFixed(2)} · Series A Post: €${aPost.toFixed(2)}M`;
+      document.getElementById('cap-pps-note').innerHTML =
+        `<span class="keep">Seed PPS: €${seedPps.toFixed(2)} ·</span> <span class="keep">Seed Post: €${seedPost.toFixed(2)}M ·</span> <span class="keep">Series A PPS: €${aPps.toFixed(2)} ·</span> <span class="keep">Series A Post: €${aPost.toFixed(2)}M</span>`;
 
       const rows = [
         { name: 'Founders', shares: founderShares },
@@ -464,22 +487,24 @@
         const valA = (pA / 100) * aPost;
         return `
           <tr>
-            <td class="p-2.5 font-medium text-[#111111]">${r.name}</td>
-            <td class="p-2.5 font-mono-label">${r.shares.toFixed(2)}M</td>
-            <td class="p-2.5 font-mono-label">${pSeed.toFixed(2)}%</td>
-            <td class="p-2.5 font-mono-label">${pA.toFixed(2)}%</td>
-            <td class="p-2.5 font-mono-label">€${valA.toFixed(2)}M</td>
+            <td class="name">${r.name}</td>
+            <td>${r.shares.toFixed(2)}M</td>
+            <td>${pSeed.toFixed(2)}%</td>
+            <td>${pA.toFixed(2)}%</td>
+            <td>€${valA.toFixed(2)}M</td>
           </tr>
         `;
       }).join('') + `
-        <tr class="bg-[#fafafa] font-semibold border-t border-[#111111]">
-          <td class="p-2.5">Total</td>
-          <td class="p-2.5 font-mono-label">${postATotalShares.toFixed(2)}M</td>
-          <td class="p-2.5 font-mono-label">100.00%</td>
-          <td class="p-2.5 font-mono-label">100.00%</td>
-          <td class="p-2.5 font-mono-label">€${aPost.toFixed(2)}M</td>
+        <tr class="total">
+          <td class="name">Total</td>
+          <td>${postATotalShares.toFixed(2)}M</td>
+          <td>100.00%</td>
+          <td>100.00%</td>
+          <td>€${aPost.toFixed(2)}M</td>
         </tr>
       `;
+      const later = postSeedTotalShares / postATotalShares;
+      fold('captable', [founderSeedPct, esopPct, seedInvPct, founderSeedPct * later, esopPct * later, seedInvPct * later, 1 - later, Math.sqrt(seedPost / aPost)]);
     }
 
     function solveIRR(flows) {
@@ -515,6 +540,8 @@
       document.getElementById('out-ret-moic').textContent = `${moic.toFixed(2)}x`;
       document.getElementById('out-ret-roi').textContent = `${roi.toFixed(1)}%`;
       document.getElementById('out-ret-irr').textContent = irr === null ? 'N/A' : `${(irr * 100).toFixed(1)}%`;
+      const most = Math.max(init, follow, exitVal);
+      fold('returns', [init / most, follow / most, exitVal / most, Math.min(1, followYr / exitYr)]);
     }
 
     function calcScenarios() {
@@ -534,14 +561,16 @@
         const mult = proceeds / check;
         return `
           <tr>
-            <td class="p-2.5 font-medium text-[#111111]">${c.label}</td>
-            <td class="p-2.5 font-mono-label">€${c.val.toFixed(1)}M</td>
-            <td class="p-2.5 font-mono-label">${(exitOwn * 100).toFixed(2)}%</td>
-            <td class="p-2.5 font-mono-label">€${proceeds.toFixed(2)}M</td>
-            <td class="p-2.5 font-mono-label font-semibold">${mult.toFixed(2)}x</td>
+            <td class="name">${c.label}</td>
+            <td>€${c.val.toFixed(1)}M</td>
+            <td>${(exitOwn * 100).toFixed(2)}%</td>
+            <td>€${proceeds.toFixed(2)}M</td>
+            <td class="strong">${mult.toFixed(2)}x</td>
           </tr>
         `;
       }).join('');
+      const best = Math.max(1, ...cases.map(c => c.val));
+      fold('scenarios', cases.map(c => c.val / best));
     }
 
     function calcFund() {
@@ -563,6 +592,8 @@
       document.getElementById('out-fn-tvpi').textContent = `${tvpi.toFixed(2)}x`;
       document.getElementById('out-fn-called').textContent = `${calledPct.toFixed(1)}%`;
       document.getElementById('out-fn-carry').textContent = `€${estCarry.toFixed(2)}M`;
+      const tallest = Math.max(size, paid, dist + nav);
+      fold('fund', [size, paid, dist, nav].map(v => v / tallest));
     }
 
     function calcUnitEcon() {
@@ -591,6 +622,8 @@
       document.getElementById('out-ue-ratio').textContent = `${ratio.toFixed(1)}x`;
       document.getElementById('out-ue-payback').textContent = `${payback.toFixed(1)} mo`;
       document.getElementById('out-ue-runway').textContent = runway;
+      const cost = Math.min(2, 20 / Math.max(ratio, 1e-6), 20);
+      fold('uniteconomics', ratio >= 1 ? [cost, cost * ratio] : [Math.min(20, 2 / Math.max(ratio, .1)), Math.min(20, 2 / Math.max(ratio, .1)) * ratio]);
     }
 
     document.addEventListener('DOMContentLoaded', () => {
